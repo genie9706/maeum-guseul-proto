@@ -1151,59 +1151,110 @@ html.hm-tipseen .hm-tip{display:none}
 #s-rec.empty .rc-day{display:none}
 #s-rec.empty .rc-none{display:block}
 
-/* 05-02 / 05-04 리포트 */
-.rr-in{position:relative;width:440px;height:960px}
+/* 05-02 월간 / 05-04 주간 / 05-06 기록 없는 달 / 05-07 기록 없는 주 */
+.rr-in{position:relative;width:440px;min-height:100%;padding:216px 20px 160px}
 .rr-tabs{position:absolute;left:28px;top:72px}
-.rr-sub{position:absolute;left:28px;top:111px;font-size:13px;font-weight:500;line-height:normal;color:#6f6c7d;white-space:nowrap}
-.rr-sub em{font-style:normal;color:#9a97a6}
-.rr-seg{position:absolute;left:20px;top:146px;width:400px;height:44px;border-radius:100px;background:#f3f1f6;display:flex;padding:4px}
-.rr-seg .pill{position:absolute;left:4px;top:4px;width:196px;height:32px;border-radius:100px;background:#fff;box-shadow:0 2px 8px rgba(31,26,51,.08);transition:transform .28s cubic-bezier(.22,1,.36,1)}
-.rr-seg button{position:relative;flex:1;height:32px;font-size:14px;font-weight:500;line-height:normal;color:#57546a;transition:color .2s}
+.rr-seg{position:absolute;left:20px;top:120px;width:400px;height:44px;border-radius:100px;background:#f3f1f6;display:flex;padding:4px}
+.rr-seg .pill{position:absolute;left:4px;top:6px;width:196px;height:32px;border-radius:100px;background:#fff;box-shadow:0 2px 8px rgba(31,26,51,.08);transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.rr-seg button{position:relative;flex:1;height:32px;align-self:center;font-size:14px;font-weight:500;line-height:normal;color:#57546a;transition:color .2s}
 #s-rec-report.month .rr-seg .pill{transform:translateX(196px)}
 #s-rec-report.week .rr-seg [data-m=week],#s-rec-report.month .rr-seg [data-m=month]{font-weight:700;color:var(--ink)}
-.rr-month,.rr-week{position:absolute;left:0;top:0;width:440px;transition:opacity .25s}
-#s-rec-report.week .rr-month,#s-rec-report.month .rr-week{opacity:0;pointer-events:none}
-.rr-card{position:absolute;left:20px;width:400px;border-radius:24px;background:#fff;filter:drop-shadow(0 8px 14px rgba(38,26,64,.06))}
-.rr-card p,.rr-card b,.rr-card span{position:absolute;line-height:normal;white-space:nowrap}
-.rr-card .big{left:24px;top:52px;font-size:30px;font-weight:700;color:var(--ink)}
-.rr-card .of{left:76px;top:64px;font-size:16px;font-weight:500;color:#57546a}
-.rr-avg{top:210px;height:320px}
-.rr-avg .cap{left:24px;top:22px;font-size:16px;font-weight:700;line-height:1.35;letter-spacing:-.01em;color:#57546a}
-.rr-avg .say{left:105px;top:67px;font-size:13px;font-weight:500;color:#57546a}
-.rr-bar{position:absolute;width:30px;border-radius:15px;transition:height .4s cubic-bezier(.22,1,.36,1),top .4s cubic-bezier(.22,1,.36,1)}
-.rr-bl,.rr-bc{position:absolute;transform:translateX(-50%);font-size:12px;font-weight:500;line-height:normal;color:#57546a;white-space:nowrap;text-align:center}
-.rr-bl.top,.rr-bc.top{font-weight:700;color:var(--ink)}
-.rr-wk{top:546px;height:178px;cursor:pointer}
-.rr-wk .cap2{left:24px;top:22px;font-size:15px;font-weight:700;color:#57546a}
-.rr-wk .say{left:0;right:0;top:140px;text-align:center;font-size:13px;font-weight:500;color:#57546a}
-.rr-wl{position:absolute;top:62px;transform:translateX(-50%);font-size:12px;font-weight:500;line-height:normal;color:#57546a}
-.rr-wl.on{color:var(--ink)}
-.rr-wd{position:absolute;top:88px;width:34px;height:34px;border-radius:50%;background:#f3f1f6}
-.rr-ring{position:absolute;top:84px;width:42px;height:42px;border-radius:50%;border:2px solid var(--rose)}
+.rr-nav{position:absolute;left:20px;top:168px;width:400px;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 8px}
+.rr-nav .tt{display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+.rr-nav .tt b{font-size:20px;font-weight:700;line-height:24px;color:var(--ink)}
+.rr-nav .tt span{font-size:13px;font-weight:500;line-height:16px;color:#737083}
+.rr-nav>span{display:flex;margin-top:-4px;margin-bottom:-4px}
+.rr-flow{display:flex;flex-direction:column;gap:14px;transition:opacity .2s}
+#s-rec-report.v-month-empty .rr-flow{gap:8px}
+#s-rec-report.v-week-empty .rr-flow{gap:10px}
+#s-rec-report.v-week-empty .rr-empty{order:1} /* 05-07: 요일별 마음 아래 */
+.rr-flow.swap{opacity:0}
+.rr-card{position:relative;width:400px;border-radius:24px;background:#fff;filter:drop-shadow(0 8px 14px rgba(38,26,64,.06))}
+.rr-card .ttl{font-size:18px;font-weight:700;line-height:22px;color:#1f1d2b;white-space:nowrap}
 
-.rr-wcard{top:210px;height:362px}
-.rr-card .ttl{left:24px;top:22px;font-size:18px;font-weight:700;color:var(--ink)}
-.rr-wcard .say2{left:120px;top:68px;font-size:13px;font-weight:500;color:#57546a}
-.rw-l{position:absolute;top:120px;transform:translateX(-50%);font-size:12px;font-weight:500;line-height:normal;color:#57546a}
-.rw-n{position:absolute;top:196px;transform:translateX(-50%);font-size:12px;font-weight:500;line-height:normal;color:var(--dim)}
-.rw-o{position:absolute;top:146px;width:40px;height:40px}
-.rw-o img{position:absolute;left:-12px;top:-9.6px;width:64px;height:64px}
-.rw-o.e{border-radius:50%;background:#f3f1f6}
-.rw-ring{position:absolute;top:142px;width:48px;height:48px;border-radius:50%;border:2px solid var(--rose)}
-.rw-ratio{position:absolute;left:24px;top:242px;width:352px;height:10px;border-radius:100px;overflow:hidden;display:flex;gap:2px;background:#f3f1f6}
-.rw-ratio i{height:10px;flex:none}
-.rw-legend{position:absolute;left:24px;top:264px;display:flex;gap:14px;align-items:center}
-.rw-legend span{position:static!important;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#57546a}
-.rw-legend i{width:8px;height:8px;border-radius:50%}
-.rw-left{position:absolute;left:24px;top:298px;width:352px;height:40px;border-radius:12px;background:#f6f4fa;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:13px;font-weight:500;line-height:normal;color:var(--dim);white-space:nowrap}
-.rw-left:active{background:#efecf5}
-.rw-left span{position:static!important}
-.rr-most{top:588px;height:222px}
-.rr-most .o{left:24px;top:66px;width:72px;height:72px}
-.rr-most .o img{position:absolute;left:-21.6px;top:-17.28px;width:115.2px;height:115.2px}
-.rr-most .nm{left:112px;top:74px;font-size:22px;font-weight:700;color:var(--ink)}
-.rr-most .sb{left:112px;top:106px;font-size:13px;font-weight:500;color:#57546a}
-.rr-most .line{left:24px;top:154px;width:352px;height:44px;border-radius:12px;padding:0 14px;display:flex;align-items:center;font-size:13px;font-weight:500;color:var(--dim)}
+/* 이달의 마음 / 가장 많았던 마음 */
+.rr-top{display:flex;gap:24px;align-items:center;padding:20px 24px}
+.rr-top .o{position:relative;flex:none;width:68px;height:68px}
+.rr-top .o img{position:absolute;left:-20.4px;top:-16.32px;width:108.8px;height:108.8px}
+.rr-top .tx{display:flex;flex-direction:column;gap:4px;white-space:nowrap}
+.rr-top .tx b{font-size:20px;font-weight:700;line-height:24px;color:#1f1d2b}
+.rr-top .tx em{font-style:normal}
+.rr-top .tx>span{font-size:13px;font-weight:500;line-height:16px;color:#57546a}
+
+/* 감정 흐름 */
+.rr-flowcard{padding:20px;display:flex;flex-direction:column;gap:24px}
+.rr-flowcard .hd{display:flex;justify-content:space-between;align-items:center;white-space:nowrap}
+.rr-flowcard .hd b{font-size:18px;font-weight:700;line-height:22px;color:#1f1d2b}
+.rr-flowcard .hd span{font-size:12px;font-weight:500;line-height:14px;color:#737083}
+.rr-graph{position:relative;width:360px;height:98px}
+.rr-graph .ln{position:absolute;left:18px;width:334px;height:1px;background:#f1eef5}
+.rr-graph .mk{position:absolute;left:2px;width:6px;height:6px;border-radius:50%}
+.rr-graph svg{position:absolute;left:0;top:0;overflow:visible}
+.rr-graph .dt{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%}
+.rr-graph .dt.now{width:12px;height:12px;margin:-8px 0 0 -8px;border:2px solid #fff;box-sizing:content-box;box-shadow:0 1px 4px rgba(168,79,112,.35)}
+.rr-graph .lb{position:absolute;top:80px;transform:translateX(-50%);font-size:12px;font-weight:500;line-height:14px;color:#9a97a8;white-space:nowrap}
+.rr-graph .lb.end{transform:none}
+.rr-graph .lb.now{transform:none;left:auto!important;right:0;font-weight:700;color:var(--rose)}
+
+/* 주별로 보기 */
+.rr-weeks{padding:20px;display:flex;flex-direction:column;gap:24px}
+#rrWeeks{display:flex;flex-direction:column;gap:4px}
+#s-rec-report.v-month-empty .rr-weeks{gap:4px}
+.rr-wr{display:flex;gap:10px;align-items:center;width:360px;height:40px;padding:0 6px 0 10px;border-radius:12px;text-align:left}
+button.rr-wr:active{background:#f6f4fa}
+.rr-wr.now{background:#fbf5f8}
+.rr-wr.now:active{background:#f6e9ef}
+.rr-wr .pd{flex:none;width:96px;display:flex;flex-direction:column;white-space:nowrap}
+.rr-wr .pd b{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700;line-height:17px;color:#1f1d2b}
+.rr-wr .pd i{font-style:normal;padding:1px 6px;border-radius:100px;background:#f7dde8;font-size:12px;font-weight:700;line-height:14px;color:var(--rose)}
+.rr-wr .pd small{font-size:12px;font-weight:500;line-height:14px;color:#9a97a8}
+.rr-wr.yet .pd b{color:#9a97a8}
+.rr-wr.zero .pd b{color:#57546a}
+.rr-wr .ds{flex:none;display:flex;gap:5px;align-items:center;height:20px}
+.rr-wr .ds>i{flex:none;width:16px;height:16px;border-radius:50%;background:#ece9f1}
+.rr-wr .ds>i.out{background:none}
+.rr-wr .ds>i.yet{background:#f6f4f9}
+.rr-wr.now .ds>i.yet{background:#fff}
+.rr-wr .ds .ob{position:relative;flex:none;width:19.04px;height:19.04px}
+.rr-wr .ds .ob img{position:absolute;left:-3.28px;top:-2.32px;width:25.6px;height:25.6px}
+.rr-wr .sp{flex:1}
+.rr-wr .n{font-size:13px;font-weight:500;line-height:16px;color:#57546a;white-space:nowrap}
+.rr-wr.yet .n,.rr-wr.zero .n{color:#9a97a8}
+.rr-wr .cv{font-size:14px;font-weight:500;line-height:17px;color:#9a97a8}
+.rr-wr.yet .cv{display:none}
+
+/* 빈 상태 (기록 없는 달 · 주) */
+.rr-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 8px 32px;text-align:center}
+.rr-empty .ill{position:relative;width:200px;height:150px}
+.rr-empty .ill img{position:absolute;left:0;top:-24px;width:200px;height:198px}
+.rr-empty b{font-size:18px;font-weight:700;line-height:26px;color:var(--ink)}
+.rr-empty p{font-size:14px;font-weight:400;line-height:1.5;color:#57546a}
+
+/* 요일별 마음 */
+.rr-days{padding:20px;display:flex;flex-direction:column;gap:24px}
+#s-rec-report.v-week-empty .rr-days{gap:14px}
+.rw-row{display:flex;justify-content:space-between;width:360px}
+.rw-d{display:flex;flex-direction:column;gap:6px;align-items:center;white-space:nowrap}
+.rw-d .w{font-size:12px;font-weight:500;line-height:14px;color:#57546a}
+.rw-d .n{font-size:12px;font-weight:500;line-height:14px;color:#737083}
+.rw-d.today .n{font-weight:700;color:var(--rose)}
+.rw-d .ob{position:relative;width:44px;height:44px}
+.rw-d .ob img{position:absolute;left:-7.6px;top:-5.38px;width:59.2px;height:59.2px}
+.rw-d .ob.none::after{content:"";position:absolute;left:3.5px;top:3.5px;width:37px;height:37px;border-radius:50%;background:#f3f1f5}
+.rw-d .ob.yet::after{background:#f9f8fb}
+.rw-ratio{display:flex;gap:2px;width:360px;height:10px;margin-top:-10px;border-radius:100px;overflow:hidden}
+.rw-ratio i{height:100%;min-width:1px}
+#s-rec-report.v-week-empty .rw-ratio{display:none}
+
+/* 하루 한 줄 */
+.rr-lines{padding:20px;display:flex;flex-direction:column;gap:24px}
+#rwLines{display:flex;flex-direction:column;gap:12px}
+.rw-li{display:flex;gap:12px;align-items:center;width:360px;height:38px}
+.rw-li .ob{position:relative;flex:none;width:35.7px;height:35.7px}
+.rw-li .ob img{position:absolute;left:-6.15px;top:-4.35px;width:48px;height:48px}
+.rw-li .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.rw-li .tx b{font-size:14px;font-weight:700;line-height:17px;color:#1f1d2b;white-space:nowrap}
+.rw-li .tx span{font-size:13px;font-weight:500;line-height:16px;color:#737083;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* 05-03 지난 일기 보기 */
 .rd-title{position:absolute;left:0;right:0;top:75px;text-align:center;font-size:18px;font-weight:700;line-height:normal;color:var(--ink);white-space:nowrap;pointer-events:none}
@@ -3324,7 +3375,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- part: 50-record -->
 <!-- 05 내 기록: s-rec = 05-01 캘린더 / 05-05 기록 없는 날 (고른 날에 따라 아래 카드가 바뀜)
-     s-rec-report = 05-02 월간 / 05-04 주간 (위 토글), s-rec-diary = 05-03 지난 일기 보기. 동작은 parts/50-record.js -->
+     s-rec-report = 05-02 월간 / 05-04 주간 / 05-06 기록 없는 달 / 05-07 기록 없는 주 (위 토글 + ‹ ›), s-rec-diary = 05-03 지난 일기 보기. 동작은 parts/50-record.js -->
 <section class="screen hidden" id="s-rec">
   <img class="rc-glow" style="left:-247px;top:-138px;width:544px;height:544px" src="assets/record/glow-1.svg" alt="">
   <img class="rc-glow" style="left:167px;top:113px;width:519px;height:519px" src="assets/record/glow-2.svg" alt="">
@@ -3376,39 +3427,47 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <div class="rc-scroll">
     <div class="rr-in" id="rrIn">
       <div class="rc-tabs rr-tabs"><button class="off" data-rc-go="cal">캘린더</button><b>리포트</b></div>
-      <p class="rr-sub"><span id="rrRange">12월 1일 – 16일</span> <em id="rrCount">· 14일 기록</em></p>
       <div class="rr-seg" id="rrSeg"><i class="pill"></i><button data-m="week">주간</button><button data-m="month">월간</button></div>
-
-      <!-- 05-02 월간 -->
-      <div class="rr-month">
-        <div class="rr-card rr-avg">
-          <p class="cap" id="rrCap">이번 달 마음 평균</p>
-          <b class="big" id="rrAvg">3.6</b><span class="of">/ 5</span><span class="say" id="rrAvgSay">좋은 편이에요</span>
-          <div id="rrBars"></div>
-        </div>
-        <div class="rr-card rr-wk" id="rrWk">
-          <p class="cap2">이번 주</p>
-          <div id="rrWkDots"></div>
-          <p class="say" id="rrWkSay">이번 주에 4일 마음을 남겼어요</p>
-        </div>
+      <!-- 달 이동 (월간) / 주 이동 (주간) -->
+      <div class="rr-nav">
+        <p class="tt"><b id="rrTitle">2026년 12월</b><span id="rrRange"></span></p>
+        <span><button class="rc-round" id="rrPrev" aria-label="이전"><span>‹</span></button><button class="rc-round" id="rrNext" aria-label="다음"><span>›</span></button></span>
       </div>
 
-      <!-- 05-04 주간 -->
-      <div class="rr-week">
-        <div class="rr-card rr-wcard">
-          <p class="ttl">이번 주 마음</p>
-          <b class="big" id="rwDays">4일</b><span class="of">/ 7일</span><span class="say2" id="rwSay">꾸준히 남기고 있어요</span>
-          <div id="rwOrbs"></div>
-          <div class="rw-ratio" id="rwRatio"></div>
-          <div class="rw-legend" id="rwLegend"></div>
-          <button class="rw-left" id="rwLeft"><span id="rwLeftTx">목 · 금 · 토, 남은 3일도 마음을 남겨 보세요</span><span>›</span></button>
+      <div class="rr-flow">
+        <!-- 05-02 월간 -->
+        <div class="rr-card rr-top" data-v="month">
+          <span class="o"><img id="rrTopOrb" src="assets/record/orb-pyeongon.svg" alt=""></span>
+          <p class="tx"><b><span id="rrTopCap">이달의 마음은</span> <em id="rrTopName">평온</em></b><span id="rrTopSub">14일 기록 · 평온 5일</span></p>
         </div>
-        <div class="rr-card rr-most">
-          <p class="ttl">가장 많았던 마음</p>
-          <span class="o"><img id="rwMostOrb" src="assets/record/orb-pyeongon.svg" alt=""></span>
-          <b class="nm" id="rwMostName">평온</b>
-          <span class="sb" id="rwMostSub">4일 중 2일 · 50%</span>
-          <p class="line" id="rwMostLine">차분하게 하루를 보낸 날이 많았던 한 주였어요</p>
+        <div class="rr-card rr-flowcard" data-v="month">
+          <p class="hd"><b>감정 흐름</b><span id="rrFlowRange">12월 1일 – 오늘</span></p>
+          <div class="rr-graph" id="rrGraph"></div>
+        </div>
+        <!-- 05-06 / 05-07 빈 상태 -->
+        <div class="rr-card rr-empty" data-v="month-empty week-empty">
+          <span class="ill"><img src="assets/record/empty-sleep.svg" alt=""></span>
+          <b id="rrEmptyT">11월에는 남긴 마음이 없어요</b>
+          <p id="rrEmptyD">오늘의 마음을 고르면 여기에 한 달이 모여요</p>
+        </div>
+        <div class="rr-card rr-weeks" data-v="month month-empty">
+          <p class="ttl">주별로 보기</p>
+          <div id="rrWeeks"></div>
+        </div>
+
+        <!-- 05-04 주간 -->
+        <div class="rr-card rr-days" data-v="week week-empty">
+          <p class="ttl">요일별 마음</p>
+          <div class="rw-row" id="rwRow"></div>
+          <div class="rw-ratio" id="rwRatio"></div>
+        </div>
+        <div class="rr-card rr-lines" data-v="week">
+          <p class="ttl">하루 한 줄</p>
+          <div id="rwLines"></div>
+        </div>
+        <div class="rr-card rr-top" data-v="week">
+          <span class="o"><img id="rwMostOrb" src="assets/record/orb-gippeum.svg" alt=""></span>
+          <p class="tx"><b>가장 많았던 마음은 <em id="rwMostName">기쁨</em></b><span id="rwMostSub">6일 기록 · 기쁨 2일</span></p>
         </div>
       </div>
     </div>
@@ -6447,27 +6506,21 @@ draw(); drawMe();
 <script data-part="50-record">
 /* ===== 05 내 기록 =====
    s-rec        05-01 캘린더 (날을 누르면 아래 카드가 그날로) / 05-05 기록 없는 날 (같은 화면, 카드만 바뀜)
-   s-rec-report 05-02 월간 / 05-04 주간 (위 토글, ST.rec_mode 'month'|'week')
+   s-rec-report 05-02 월간 / 05-04 주간 (위 토글, ST.rec_mode 'month'|'week') · 기록이 없으면 05-06 기록 없는 달 / 05-07 기록 없는 주
    s-rec-diary  05-03 지난 일기 보기
    오늘 칸 = ST.emo (+ ST.diarySaved 면 ST.diary, 시간 ST.home_diaryAt). 지난 날은 보기용 예시 기록.
-   상태 키: ST.rec_sel(고른 날 'YYYY-MM-DD'), ST.rec_ym(보는 달 'YYYY-MM'), ST.rec_mode
+   상태 키: ST.rec_sel(고른 날 'YYYY-MM-DD'), ST.rec_ym(캘린더 달 'YYYY-MM'), ST.rec_rym(리포트 달), ST.rec_wk(리포트 주 월요일), ST.rec_mode
    확인용: /#s-rec, ?rec=demo (오늘=2026-12-16, 설렘+일기 → 피그마와 같은 모습), ?rec=empty (05-05),
-          ?recToday=2026-12-18 (오늘 날짜 바꾸기), #s-rec-report (&rr=week), #s-rec-diary (&rd=2026-12-10) */
+          ?recToday=2026-12-18 (오늘 날짜 바꾸기), #s-rec-report (&rr=week, &rm=2026-11 리포트 달, &rw=2026-12-07 리포트 주), #s-rec-diary (&rd=2026-12-10) */
 (function(){
 const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search);
 const WD='일월화수목금토';
 const K=EMO.map(e=>e.k);
 const NAME=k=>EMO_BY(k).n;
-/* 기둥·점 색 (피그마 05-02 기둥 위쪽 색) / 진한 글자색 (설렘만 피그마 변수, 나머지는 맞춰 정함) */
+/* 연한 감정색 (05-03 빛·점) / 진한 글자색 (설렘만 피그마 변수, 나머지는 맞춰 정함) */
 const LIGHT={pyeongon:'#9fe0c6',gippeum:'#ffc98f',seollem:'#f89ecc',seulpeum:'#9cc8f5',buran:'#c6b4f4',hwanam:'#f59aa6'};
-const GRAD={pyeongon:['#9fe0c6','#5fb7a6'],gippeum:['#ffc98f','#f39a7a'],seollem:['#f89ecc','#d75f9d'],seulpeum:['#9cc8f5','#6f8fe0'],buran:['#c6b4f4','#8c79d8'],hwanam:['#f59aa6','#dd5572']};
 const DARK={seollem:'#b4507f',gippeum:'#b8702a',pyeongon:'#2f8a6c',seulpeum:'#4a72b5',hwanam:'#c0455c',buran:'#7158c2'};
-const SCORE={gippeum:5,seollem:4,pyeongon:4,seulpeum:2,buran:2,hwanam:1};
-const LINE={
-  pyeongon:'차분하게 하루를 보낸 날이 많았던 한 주였어요', gippeum:'웃을 일이 많았던 한 주였어요',
-  seollem:'두근거리는 일이 많았던 한 주였어요', seulpeum:'마음이 조금 무거웠던 한 주였어요. 잘 버텼어요',
-  hwanam:'속상한 일이 많았던 한 주였어요. 고생 많았어요', buran:'걱정이 많았던 한 주였어요. 천천히 쉬어 가요'};
 const SAMPLE={
   seollem:['퇴근길에 첫눈이 내렸다.\n내일이 괜히 기다려진다.\n\n버스 창밖으로 흩날리는 눈을 보다가 내일 만날 사람을 생각했다. 오랜만이라 무슨 말을 할지 벌써 고민이 된다. 그래도 이 설렘이 오래 갔으면 좋겠다.','새로 산 운동화를 처음 신고 나갔다. 별일 아닌데 하루 종일 발걸음이 가벼웠다.'],
   gippeum:['발표가 생각보다 잘 끝났다. 끝나고 혼자 편의점에서 아이스크림을 먹었는데 그게 오늘의 행복.','친구가 갑자기 커피를 사 줬다. 작은 일인데 하루가 환해졌다.'],
@@ -6477,10 +6530,17 @@ const SAMPLE={
   buran:['내일 면접이 있다. 준비는 했는데 자꾸 마음이 떨린다.','해야 할 일이 너무 많아서 어디서부터 시작할지 모르겠다.'],
 };
 const FIGMA_TEXT=SAMPLE.seollem[0];
-/* 피그마 05-01 의 12월 1~15일 그대로 (5·11일은 기록 없음) */
+/* 12월 1~15일: 피그마 05-02 · 05-04 리포트(2026.12.29 수정) 그대로 (5·11일은 기록 없음).
+   05-01 캘린더 시안과는 9·10·14·15일이 다름 (캘린더: 9 기쁨 · 10 설렘 · 14 평온 · 15 슬픔) → 새로 고친 리포트 쪽을 따름 */
 const FIG={'2026-12-01':'pyeongon','2026-12-02':'seollem','2026-12-03':'pyeongon','2026-12-04':'hwanam','2026-12-05':null,
-  '2026-12-06':'pyeongon','2026-12-07':'seulpeum','2026-12-08':'gippeum','2026-12-09':'gippeum','2026-12-10':'seollem','2026-12-11':null,'2026-12-12':'gippeum',
-  '2026-12-13':'buran','2026-12-14':'pyeongon','2026-12-15':'seulpeum'};
+  '2026-12-06':'pyeongon','2026-12-07':'seulpeum','2026-12-08':'gippeum','2026-12-09':'seollem','2026-12-10':'pyeongon','2026-12-11':null,'2026-12-12':'gippeum',
+  '2026-12-13':'buran','2026-12-14':'seulpeum','2026-12-15':'pyeongon'};
+/* 피그마 05-04 '하루 한 줄' 의 일기 첫 줄 (12월 2주) */
+const FIG_TEXT={'2026-12-07':'비가 와서 그런지 하루 종일 마음이 가라앉았다.','2026-12-08':'오랜만에 친구랑 저녁을 먹고 실컷 웃었다.',
+  '2026-12-09':'다음 주 여행 계획을 세우다 보니 두근거린다.','2026-12-10':'따뜻한 차 한 잔으로 조용히 하루를 마무리했다.',
+  '2026-12-12':'늦잠 자고 산책까지 하니 기분이 좋다.','2026-12-13':'내일 발표 생각에 잠이 잘 안 온다.'};
+/* 2026년 11월은 한 달 쉰 달 (기록 없음) → 리포트 05-06 기록 없는 달 · 05-07 기록 없는 주 를 볼 수 있게 */
+const GAP=['2026-11-01','2026-11-30'];
 const START='2026-10-01'; // 이 날부터 기록이 있음 (이전 달로는 못 감)
 
 /* 오늘: ?recToday=YYYY-MM-DD 또는 ?rec=demo|empty 면 피그마 날짜(12월 16일) */
@@ -6507,12 +6567,13 @@ function rec(k){
     return {k:ST.emo, text:ST.diarySaved?(ST.diary||''):'', at, today:true};
   }
   if(k>TK()||k<START) return null;
+  if(k>=GAP[0]&&k<=GAP[1]) return null;
   let e;
   if(k in FIG) e=FIG[k];
   else { const h=hash(k); e=(h%100)<14?null:K[(h>>>8)%6]; }
   if(!e) return null;
   const h=hash(k+'t'); const at=parse(k); at.setHours(18+(h%5),(h>>>4)%60);
-  return {k:e, text:SAMPLE[e][(h>>>9)%2], at, s1:(h>>>3)%6, s2:(h>>>6)%3};
+  return {k:e, text:FIG_TEXT[k]||SAMPLE[e][(h>>>9)%2], at, s1:(h>>>3)%6, s2:(h>>>6)%3};
 }
 const status=k=>k===TK()?'today':(k>TK()?'fut':(k<START?'pre':'past'));
 
@@ -6587,85 +6648,153 @@ function moveMonth(n){
   calRender();
 }
 
-/* ---------- 05-02 월간 / 05-04 주간 ---------- */
-function monthRange(){
-  const first=ymDate(ST.rec_ym), y=first.getFullYear(), m=first.getMonth();
-  const last=ST.rec_ym===TK().slice(0,7)?TODAY.getDate():new Date(y,m+1,0).getDate();
-  const ks=[]; for(let d=1;d<=last;d++) ks.push(key(new Date(y,m,d)));
-  return {y,m,last,ks};
-}
-function weekKeys(){ const s=new Date(TODAY); s.setDate(s.getDate()-s.getDay()); return [...Array(7)].map((_,i)=>{ const d=new Date(s); d.setDate(s.getDate()+i); return d; }); }
+/* ---------- 05-02 월간 / 05-04 주간 / 05-06 기록 없는 달 / 05-07 기록 없는 주 ----------
+   주는 월요일 시작 (시나리오). 보는 달 ST.rec_rym ('YYYY-MM', 캘린더의 ST.rec_ym 과 따로), 보는 주 ST.rec_wk (그 주 월요일 'YYYY-MM-DD').
+   작은 구슬은 표정 없는 글래스 구슬(assets/intro-*.svg), '이달의 마음'·'가장 많았던 마음'은 표정 있는 구슬(assets/record/orb-*.svg). */
+const DOT={gippeum:'#ffb877',seollem:'#f48fc0',pyeongon:'#7dd3b0',seulpeum:'#86b8f0',buran:'#b5a1f0',hwanam:'#ee8a94'}; // 피그마 감정 흐름 점 · 감정 비율 막대
+const ROW=['gippeum','seollem','pyeongon','seulpeum','buran','hwanam']; // 감정 흐름 줄 (위 → 아래)
+const NAMEC={...DARK,pyeongon:'#3e9c7c'}; // '이달의 마음은 평온' 글자색 (평온만 피그마 값)
+const WDM='월화수목금토일';
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const addD=(d,n)=>{ const x=new Date(d); x.setDate(x.getDate()+n); return x; };
+const monOf=d=>addD(d,-((d.getDay()+6)%7));
+const thisMon=()=>key(monOf(TODAY));
+const mdot=d=>`${d.getMonth()+1}.${d.getDate()}`;
+const minYm=()=>START.slice(0,7), maxYm=()=>TK().slice(0,7);
+const minWk=()=>key(monOf(parse(START))), maxWk=()=>thisMon();
+const orbS=k=>`<span class="ob"><img src="assets/intro-${k}.svg" alt=""></span>`;
+function monthWeeks(ym){ const f=ymDate(ym), l=new Date(f.getFullYear(),f.getMonth()+1,0), out=[]; for(let w=monOf(f);w<=l;w=addD(w,7)) out.push(w); return out; }
+const overlaps=(mk,ym)=>[...Array(7)].some((_,i)=>key(addD(parse(mk),i)).slice(0,7)===ym);
 function count(ks){ const c={}; K.forEach(k=>c[k]=0); let n=0; ks.forEach(k=>{ const r=rec(k); if(r){ c[r.k]++; n++; } }); return {c,n}; }
+
 function reportRender(){
-  const sec=$('s-rec-report');
-  sec.classList.toggle('week',ST.rec_mode==='week'); sec.classList.toggle('month',ST.rec_mode==='month');
-  if(ST.rec_mode==='month'){
-    const {m,last,ks}=monthRange(), {c,n}=count(ks);
-    $('rrRange').textContent=`${m+1}월 1일 – ${last}일`; $('rrCount').textContent=`· ${n}일 기록`;
-    $('rrCap').textContent=ST.rec_ym===TK().slice(0,7)?'이번 달 마음 평균':`${m+1}월 마음 평균`;
-    const sum=ks.reduce((a,k)=>{ const r=rec(k); return a+(r?SCORE[r.k]:0); },0);
-    const avg=n?sum/n:0;
-    $('rrAvg').textContent=n?avg.toFixed(1):'–';
-    $('rrAvgSay').textContent=!n?'아직 기록이 없어요':avg>=3.5?'좋은 편이에요':avg>=2.5?'보통이에요':'조금 지친 한 달이었어요';
-    const order=[...K].sort((a,b)=>c[b]-c[a]||K.indexOf(a)-K.indexOf(b)), max=Math.max(1,...K.map(k=>c[k]));
-    let h='';
-    order.forEach((k,i)=>{
-      const x=38.34+i*58.66, cx=53.33+i*58.67, ht=c[k]?Math.max(28,Math.round(140*c[k]/max)):0, top=268-ht;
-      const g=GRAD[k], first=i===0&&c[k]>0;
-      h+=c[k]?`<i class="rr-bar" style="left:${x}px;top:${top}px;height:${ht}px;background:linear-gradient(${g[0]},${g[1]})"></i>`
-             :`<i class="rr-bar" style="left:${x}px;top:240px;height:28px;background:#f3f1f6"></i>`;
-      h+=`<span class="rr-bc${first?' top':''}" style="left:${cx}px;top:${(c[k]?top:240)-18}px">${c[k]}일</span>`;
-      h+=`<span class="rr-bl${first?' top':''}" style="left:${cx}px;top:278px">${NAME(k)}</span>`;
-    });
-    $('rrBars').innerHTML=h;
-    const wk=weekKeys(); let wh='', wn=0;
-    wk.forEach((d,i)=>{
-      const k=key(d), r=rec(k), cx=49.14+i*50.29, on=k===TK(); if(r) wn++;
-      wh+=`<span class="rr-wl${on?' on':''}" style="left:${cx}px">${WD[i]}</span>`;
-      if(on) wh+=`<i class="rr-ring" style="left:${cx-21}px"></i>`;
-      wh+=`<i class="rr-wd" style="left:${cx-17}px;${r?'background:'+LIGHT[r.k]:''}"></i>`;
-    });
-    $('rrWkDots').innerHTML=wh;
-    $('rrWkSay').textContent=wn?`이번 주에 ${wn}일 마음을 남겼어요`:'이번 주에는 아직 남긴 마음이 없어요';
-  } else {
-    const wk=weekKeys(), ks=wk.map(key), {c,n}=count(ks);
-    const a=wk[0], b=wk[6];
-    $('rrRange').textContent=`${md(a)} – ${a.getMonth()===b.getMonth()?b.getDate()+'일':md(b)}`; $('rrCount').textContent=`· ${n}일 기록`;
-    $('rwDays').textContent=`${n}일`;
-    $('rwSay').textContent=n>=4?'꾸준히 남기고 있어요':n?'조금씩 남기고 있어요':'이번 주 첫 마음을 남겨 보세요';
-    $('rwSay').style.left=(n>=10?136:120)+'px';
-    let h='';
-    wk.forEach((d,i)=>{
-      const k=ks[i], r=rec(k), x=20+i*52, cx=x+20;
-      h+=`<span class="rw-l" style="left:${cx}px">${WD[i]}</span>`;
-      h+=r?`<span class="rw-o" style="left:${x}px"><img src="assets/record/orb-${r.k}.svg" alt=""></span>`:`<i class="rw-o e" style="left:${x}px"></i>`;
-      if(k===TK()) h+=`<i class="rw-ring" style="left:${x-4}px"></i>`;
-      h+=`<span class="rw-n" style="left:${cx}px">${d.getDate()}</span>`;
-    });
-    $('rwOrbs').innerHTML=h;
-    const used=[...K].filter(k=>c[k]).sort((x,y)=>c[y]-c[x]||K.indexOf(x)-K.indexOf(y));
-    const W=352-2*Math.max(0,used.length-1);
-    $('rwRatio').innerHTML=used.map(k=>`<i style="width:${(W*c[k]/n).toFixed(2)}px;background:${LIGHT[k]}"></i>`).join('');
-    $('rwLegend').innerHTML=used.map(k=>`<span><i style="background:${LIGHT[k]}"></i>${NAME(k)} ${c[k]}일</span>`).join('');
-    const left=wk.filter(d=>key(d)>TK()).map(d=>WD[d.getDay()]);
-    const todayEmpty=!rec(TK());
-    $('rwLeft').style.display=(left.length||todayEmpty)?'':'none';
-    $('rwLeftTx').textContent=todayEmpty?'오늘 마음을 아직 남기지 않았어요':`${left.join(' · ')}, 남은 ${left.length}일도 마음을 남겨 보세요`;
-    const top=used[0];
-    $('rwMostOrb').src=top?`assets/record/orb-${top}.svg`:'assets/record/orb-sleep.svg';
-    $('rwMostName').textContent=top?NAME(top):'아직 없어요';
-    $('rwMostSub').textContent=top?`${n}일 중 ${c[top]}일 · ${Math.round(c[top]/n*100)}%`:'마음을 남기면 여기에 보여요';
-    const ln=$('rwMostLine'); ln.textContent=top?LINE[top]:'오늘의 마음부터 골라 볼까요?';
-    ln.style.background=top?`color-mix(in srgb, ${LIGHT[top]} 20%, #fff)`:'#f6f4fa';
-  }
+  const sec=$('s-rec-report'), wk=ST.rec_mode==='week';
+  if(!ST.rec_rym) ST.rec_rym=TK().slice(0,7);
+  if(wk&&!ST.rec_wk) ST.rec_wk=defaultWeek();
+  sec.classList.toggle('week',wk); sec.classList.toggle('month',!wk);
+  const view=wk?weekRender():monthRender();
+  ['month','month-empty','week','week-empty'].forEach(v=>sec.classList.toggle('v-'+v,v===view));
+  sec.querySelectorAll('.rr-flow>[data-v]').forEach(c=>c.style.display=c.dataset.v.split(' ').includes(view)?'':'none');
 }
-$('rrSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(ST.rec_mode===b.dataset.m) return; ST.rec_mode=b.dataset.m; reportRender(); });
-$('rrWk').onclick=()=>{ ST.rec_mode='week'; reportRender(); };
-$('rwLeft').onclick=()=>goTab('today');
+function monthRender(){
+  const ym=ST.rec_rym, f=ymDate(ym), y=f.getFullYear(), m=f.getMonth(), isNow=ym===TK().slice(0,7);
+  const last=isNow?TODAY.getDate():new Date(y,m+1,0).getDate();
+  const ks=[...Array(last)].map((_,i)=>key(new Date(y,m,i+1))), {c,n}=count(ks);
+  $('rrTitle').textContent=`${y}년 ${m+1}월`; $('rrRange').textContent='';
+  $('rrPrev').disabled=ym<=minYm(); $('rrNext').disabled=ym>=maxYm();
+  $('rrPrev').setAttribute('aria-label','이전 달'); $('rrNext').setAttribute('aria-label','다음 달');
+  const box=$('rrWeeks');
+  box.innerHTML=monthWeeks(ym).map((w,i)=>weekRow(w,i,ym,!n)).join('');
+  box.querySelectorAll('button.rr-wr').forEach(b=>b.onclick=()=>{ ST.rec_wk=b.dataset.w; ST.rec_mode='week'; reportRender(); });
+  if(!n){ // 05-06
+    $('rrEmptyT').textContent=isNow?'이번 달에는 아직 남긴 마음이 없어요':`${m+1}월에는 남긴 마음이 없어요`;
+    $('rrEmptyD').textContent='오늘의 마음을 고르면 여기에 한 달이 모여요';
+    return 'month-empty';
+  }
+  const top=[...K].sort((a,b)=>c[b]-c[a]||K.indexOf(a)-K.indexOf(b))[0];
+  $('rrTopOrb').src=`assets/record/orb-${top}.svg`;
+  $('rrTopCap').textContent=isNow?'이달의 마음은':`${m+1}월의 마음은`;
+  $('rrTopName').textContent=NAME(top); $('rrTopName').style.color=NAMEC[top];
+  $('rrTopSub').textContent=`${n}일 기록 · ${NAME(top)} ${c[top]}일`;
+  $('rrFlowRange').textContent=`${m+1}월 1일 – ${isNow?'오늘':last+'일'}`;
+  graph(ks,isNow);
+  return 'month';
+}
+/* 감정 흐름: 1일~오늘(지난 달은 말일), 감정은 줄 높이, 기록 없는 날은 건너뛰고 선을 이음 */
+function graph(ks,isNow){
+  const N=ks.length, X=i=>N>1?18+i*334/(N-1):352, Y=k=>8+12*ROW.indexOf(k);
+  let h=ROW.map((k,i)=>`<i class="ln" style="top:${8+12*i}px"></i><i class="mk" style="top:${5+12*i}px;background:${DOT[k]}"></i>`).join('');
+  const pts=[]; ks.forEach((k,i)=>{ const r=rec(k); if(r) pts.push({x:X(i),y:Y(r.k),k:r.k,now:isNow&&i===N-1}); });
+  if(pts.length>1) h+=`<svg width="360" height="98" viewBox="0 0 360 98"><polyline points="${pts.map(p=>p.x.toFixed(2)+','+p.y).join(' ')}" fill="none" stroke="#d8d2e6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+  pts.forEach(p=>h+=`<i class="dt${p.now?' now':''}" style="left:${p.x.toFixed(2)}px;top:${p.y}px;background:${DOT[p.k]}"></i>`);
+  for(let d=1;d<=N;d+=7){ // 1일 · 8일 · 15일 … (오늘 글자와 겹치면 왼쪽으로 붙임, 피그마 15일처럼)
+    const x=X(d-1), w=d<10?18:25, lim=isNow?326:360;
+    if(x-w/2>lim-w-1) h+=(lim-w-(x-w/2)>-20)?`<span class="lb end" style="left:${lim-w}px">${d}일</span>`:'';
+    else h+=`<span class="lb" style="left:${x.toFixed(2)}px">${d}일</span>`;
+  }
+  if(isNow) h+=`<span class="lb now">오늘</span>`;
+  $('rrGraph').innerHTML=h;
+}
+/* 주별로 보기 한 줄: 지난 주·이번 주는 누르면 그 주(05-04/05-07), 안 온 주는 '아직'(못 누름) */
+function weekRow(mon,i,ym,empty){
+  const mk=key(mon), now=mk===thisMon(), yet=mk>thisMon(), inM=[]; let ds='', n=0;
+  for(let j=0;j<7;j++){
+    const d=addD(mon,j), k=key(d);
+    if(k.slice(0,7)!==ym){ ds+='<i class="out"></i>'; continue; }
+    inM.push(d);
+    if(k>TK()){ ds+='<i class="yet"></i>'; continue; }
+    const r=rec(k); if(r){ n++; ds+=orbS(r.k); } else ds+='<i></i>';
+  }
+  const a=inM[0], b=inM[inM.length-1], range=a===b?mdot(a):`${mdot(a)} – ${mdot(b)}`;
+  const cls=`rr-wr${now?' now':''}${yet?' yet':''}${empty&&!yet?' zero':''}`;
+  const inner=`<span class="pd"><b>${i+1}주${now?'<i>이번 주</i>':''}</b>${empty?`<small>${range}</small>`:''}</span><span class="ds">${ds}</span><span class="sp"></span><span class="n">${yet?'아직':n+'일'}</span><span class="cv">›</span>`;
+  return yet?`<div class="${cls}" aria-label="${i+1}주 아직">${inner}</div>`:`<button class="${cls}" data-w="${mk}" aria-label="${i+1}주 ${range} ${n}일 기록">${inner}</button>`;
+}
+function weekRender(){
+  const mon=parse(ST.rec_wk), days=[...Array(7)].map((_,i)=>addD(mon,i)), ks=days.map(key), {c,n}=count(ks);
+  const wi=monthWeeks(ST.rec_rym).findIndex(w=>key(w)===ST.rec_wk);
+  $('rrTitle').textContent=`${ymDate(ST.rec_rym).getMonth()+1}월 ${wi+1}주`;
+  $('rrRange').textContent=`${mdot(days[0])} – ${mdot(days[6])} · ${n?n+'일 기록':'기록 없음'}`;
+  $('rrPrev').disabled=ST.rec_wk<=minWk(); $('rrNext').disabled=ST.rec_wk>=maxWk();
+  $('rrPrev').setAttribute('aria-label','이전 주'); $('rrNext').setAttribute('aria-label','다음 주');
+  $('rwRow').innerHTML=days.map((d,i)=>{
+    const k=ks[i], r=rec(k);
+    return `<div class="rw-d${k===TK()?' today':''}"><span class="w">${WDM[i]}</span>${r?orbS(r.k):`<span class="ob none${k>TK()?' yet':''}"></span>`}<span class="n">${d.getDate()}</span></div>`;
+  }).join('');
+  if(!n){ // 05-07
+    $('rrEmptyT').textContent='이 주에는 남긴 마음이 없어요';
+    $('rrEmptyD').textContent='다른 주를 넘겨 보거나, 오늘의 마음을 남겨 보세요';
+    return 'week-empty';
+  }
+  const firstAt=k=>ks.findIndex(x=>{ const r=rec(x); return r&&r.k===k; });
+  const used=K.filter(k=>c[k]).sort((a,b)=>c[b]-c[a]||firstAt(a)-firstAt(b));
+  $('rwRatio').innerHTML=used.map(k=>`<i style="flex:${c[k]} 0 0;background:${DOT[k]}"></i>`).join('');
+  $('rwLines').innerHTML=days.map((d,i)=>{
+    const r=rec(ks[i]); if(!r) return '';
+    const line=(r.text||'').split('\n').find(t=>t.trim())||'아직 일기를 남기지 않았어요';
+    return `<div class="rw-li">${orbS(r.k)}<p class="tx"><b>${WDM[i]} · ${NAME(r.k)}</b><span>${esc(line)}</span></p></div>`;
+  }).join('');
+  const top=used[0]; // ③ 가장 많았던 마음 (시나리오에만 있음 · 피그마 05-04 엔 없음)
+  $('rwMostOrb').src=`assets/record/orb-${top}.svg`;
+  $('rwMostName').textContent=NAME(top); $('rwMostName').style.color=NAMEC[top];
+  $('rwMostSub').textContent=`${n}일 기록 · ${NAME(top)} ${c[top]}일`;
+  return 'week';
+}
+/* 주간 탭을 누르면: 보던 주가 이 달에 걸치면 그대로, 이번 달이면 이번 주, 아니면 그 달 1주 */
+function defaultWeek(){
+  if(ST.rec_wk&&overlaps(ST.rec_wk,ST.rec_rym)) return ST.rec_wk;
+  if(ST.rec_rym===TK().slice(0,7)) return thisMon();
+  const w=key(monthWeeks(ST.rec_rym)[0]); return w<minWk()?minWk():w;
+}
+function stepReport(n){
+  if(ST.rec_mode==='month'){
+    const d=ymDate(ST.rec_rym); d.setMonth(d.getMonth()+n); const ym=key(d).slice(0,7);
+    if(ym<minYm()||ym>maxYm()) return; ST.rec_rym=ym;
+  } else {
+    const w=key(addD(parse(ST.rec_wk),7*n)); if(w<minWk()||w>maxWk()) return;
+    ST.rec_wk=w; if(!overlaps(w,ST.rec_rym)) ST.rec_rym=w.slice(0,7);
+  }
+  reportRender();
+}
+$('rrPrev').onclick=()=>stepReport(-1);
+$('rrNext').onclick=()=>stepReport(1);
+$('rrSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(ST.rec_mode===b.dataset.m) return;
+  ST.rec_mode=b.dataset.m; if(ST.rec_mode==='week') ST.rec_wk=defaultWeek();
+  reportRender();
+});
+/* 찾기: 기록이 없는 가장 가까운 지난 달 / 주 (05-06 · 05-07 기본값) */
+function monthEmpty(ym){ const f=ymDate(ym), l=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(); return !count([...Array(l)].map((_,i)=>`${ym}-${pad(i+1)}`)).n; }
+function emptyMonth(){ for(let d=ymDate(TK().slice(0,7));;){ d.setMonth(d.getMonth()-1); const ym=key(d).slice(0,7); if(ym<minYm()) return null; if(monthEmpty(ym)) return ym; } }
+function emptyWeek(){ for(let w=parse(thisMon());;){ w=addD(w,-7); const k=key(w); if(k<minWk()) return null; if(!count([...Array(7)].map((_,i)=>key(addD(w,i)))).n) return k; } }
+function isEmptyWeek(k){ return k>=minWk()&&k<=maxWk()&&!count([...Array(7)].map((_,i)=>key(addD(parse(k),i)))).n; }
 
 /* 캘린더 ↔ 리포트: 같은 탭 안 전환 (기록은 쌓지 않음) */
 function swap(id){ if(cur===id) return; go(id,{fade:true}); hist.pop(); }
-document.querySelectorAll('[data-rc-go]').forEach(b=>b.onclick=()=>swap(b.dataset.rcGo==='report'?'s-rec-report':'s-rec'));
+document.querySelectorAll('[data-rc-go]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.rcGo==='report'){ ST.rec_rym=ST.rec_ym; ST.rec_mode='month'; swap('s-rec-report'); } // 05-01 리포트 → 05-02 (캘린더에서 보던 달)
+  else swap('s-rec');
+});
 document.querySelectorAll('[data-rc-set]').forEach(b=>b.onclick=()=>later('06-01'));
 
 /* ---------- 05-03 지난 일기 ---------- */
@@ -6694,7 +6823,7 @@ const _goTab=goTab;
 goTab=function(k){
   if(k!=='record') return _goTab(k);
   if(cur==='s-rec'||cur==='s-rec-report') return;
-  ST.rec_ym=TK().slice(0,7); ST.rec_sel=TK();
+  ST.rec_ym=TK().slice(0,7); ST.rec_sel=TK(); ST.rec_rym=null; ST.rec_wk=null; ST.rec_mode='month';
   go('s-rec',{fade:true}); hist.length=0;
 };
 
@@ -6707,13 +6836,35 @@ window.recRender=()=>{ if(cur==='s-rec') calRender(); if(cur==='s-rec-report') r
 /* 들어오는 번호 */
 ROUTES['05-01']=o=>openRec(o&&o.date);
 ROUTES['05-05']=o=>openRec(o&&o.date);
-ROUTES['05-02']=()=>{ ST.rec_mode='month'; cur==='s-rec-report'?reportRender():go('s-rec-report',{fade:true}); };
-ROUTES['05-04']=()=>{ ST.rec_mode='week'; cur==='s-rec-report'?reportRender():go('s-rec-report',{fade:true}); };
+const showReport=()=>cur==='s-rec-report'?reportRender():go('s-rec-report',{fade:true});
+const okYm=ym=>ym&&ym>=minYm()&&ym<=maxYm();
+const okWk=w=>w&&w>=minWk()&&w<=maxWk();
+/* o={ym:'YYYY-MM'} 그 달 · o={week:'YYYY-MM-DD'} 그 날이 든 주 */
+ROUTES['05-02']=o=>{ ST.rec_mode='month'; ST.rec_rym=okYm(o&&o.ym)?o.ym:TK().slice(0,7); showReport(); };
+ROUTES['05-04']=o=>{ ST.rec_mode='week'; const w=o&&o.week&&key(monOf(parse(o.week)));
+  if(okWk(w)){ ST.rec_wk=w; ST.rec_rym=okYm(o.ym)&&overlaps(w,o.ym)?o.ym:o.week.slice(0,7); } else { ST.rec_rym=TK().slice(0,7); ST.rec_wk=thisMon(); }
+  showReport(); };
+ROUTES['05-06']=o=>{ const ym=okYm(o&&o.ym)?o.ym:(emptyMonth()||minYm()); ROUTES['05-02']({ym}); };
+ROUTES['05-07']=o=>{ const w=o&&o.week&&key(monOf(parse(o.week)));
+  if(isEmptyWeek(w)) return ROUTES['05-04']({week:w,ym:o.ym});
+  const e=emptyWeek(); if(e) return ROUTES['05-04']({week:e}); toast('기록이 없는 주가 없어요'); };
 ROUTES['05-03']=o=>openDiary((o&&o.date)||ST.rec_sel||TK());
+
+/* 시나리오 시트에 리포트 빈 상태 바로 보기 (피그마 05-06 = 11월, 05-07 = 11월 3주) */
+(function(){
+  const sh=document.querySelector('#scn .sheet'), close=sh&&sh.querySelector('.close'); if(!close) return;
+  const h=document.createElement('p'); h.className='sd'; h.style.margin='18px 0 0'; h.textContent='05 내 기록 · 리포트 빈 상태 바로 보기'; sh.insertBefore(h,close);
+  const add=(t,d,fn)=>{ const b=document.createElement('button'); b.innerHTML=`${t} <span>${d}</span>`; b.onclick=()=>{ closeScn(); fn(); }; sh.insertBefore(b,close); };
+  const open=()=>{ if(cur!=='s-rec-report') jumpTo('s-rec-report'); else reportRender(); };
+  add('05-06 리포트 · 기록 없는 달','월간 · 기록이 하나도 없는 달 (2026년 11월)',()=>{ ST.rec_mode='month'; ST.rec_rym=okYm('2026-11')&&monthEmpty('2026-11')?'2026-11':(emptyMonth()||minYm()); open(); });
+  add('05-07 리포트 · 기록 없는 주','주간 · 기록이 없는 주 (11월 3주)',()=>{ const w=isEmptyWeek('2026-11-09')?'2026-11-09':emptyWeek(); if(!w){ toast('기록이 없는 주가 없어요'); return; } ST.rec_mode='week'; ST.rec_wk=w; ST.rec_rym=w.slice(0,7); open(); });
+})();
 
 /* 확인용 주소 */
 ST.rec_sel=ST.rec_sel||TK();
 if(q.get('rr')) ST.rec_mode=q.get('rr')==='week'?'week':'month';
+if(q.get('rm')) ST.rec_rym=q.get('rm');                       // 리포트 달 (예: rm=2026-11 → 05-06)
+if(q.get('rw')){ ST.rec_wk=key(monOf(parse(q.get('rw')))); if(!ST.rec_rym||!overlaps(ST.rec_wk,ST.rec_rym)) ST.rec_rym=q.get('rw').slice(0,7); } // 리포트 주
 if(q.get('rd')) diaryKey=q.get('rd');
 if(q.get('rsel')) { ST.rec_sel=q.get('rsel'); ST.rec_ym=ST.rec_sel.slice(0,7); }
 liveOrb(document.getElementById('rdOrb')); // 둥둥 뜰 때 바닥 그림자 제자리 (base liveOrb)
