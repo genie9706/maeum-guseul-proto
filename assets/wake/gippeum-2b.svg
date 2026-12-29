@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" overflow="visible" style="display: block;" width="170" height="171" viewBox="0 0 170 171" fill="none">
+<style>@media (max-width:88.39px){.gl-big{display:none}}</style><g id="구슬 감정 모션">
+
+<g id="글래스 · 바닥 그림자" class="gl-big" filter="url(#gl1f358_flb)"><ellipse cx="85" cy="149.5" rx="37" ry="4.5" fill="url(#gl1f358_fl)" /></g><g id="구슬" opacity="0.94" filter="url(#filter0_di_0_1851)">
+<circle cx="85" cy="85" r="50" fill="url(#paint1_radial_0_1851)" />
+</g>
+<g id="색 구슬" opacity="0.564" filter="url(#filter1_di_0_1851)">
+<circle cx="85" cy="85" r="50" fill="url(#paint2_radial_0_1851)" />
+</g>
+<g id="글래스 · 위쪽 반사광" transform="rotate(-41.7464 61.702 62.729)"><g mask="url(#gl1f358_rmA)"><g filter="url(#gl1f358_rmAb)"><ellipse cx="61.702" cy="62.729" rx="20.738" ry="14.076" fill="url(#gl1f358_rf)" /></g></g><g mask="url(#gl1f358_rmB)"><g filter="url(#gl1f358_rmBb)"><ellipse cx="61.702" cy="62.729" rx="20.738" ry="14.076" fill="url(#gl1f358_rf)" /></g></g></g><g id="표정">
+<g id="눈">
+<path id="감은 눈 L" d="M77.8457 81.952C78.5349 81.3145 79.6105 81.3565 80.248 82.0457C80.8855 82.7349 80.8435 83.8105 80.1543 84.448C77.2888 87.0986 74.2293 88.6004 71 88.6004C67.7707 88.6004 64.7112 87.0986 61.8457 84.448C61.1565 83.8105 61.1145 82.7349 61.752 82.0457C62.3895 81.3565 63.4651 81.3145 64.1543 81.952C66.6221 84.2347 68.896 85.2 71 85.2C73.104 85.2 75.3779 84.2347 77.8457 81.952Z" fill="#5B5570" />
+<path id="감은 눈 R" d="M105.846 81.952C106.535 81.3145 107.611 81.3565 108.248 82.0457C108.886 82.7349 108.844 83.8105 108.154 84.448C105.289 87.0986 102.229 88.6004 99 88.6004C95.7707 88.6004 92.7112 87.0986 89.8457 84.448C89.1565 83.8105 89.1145 82.7349 89.752 82.0457C90.3895 81.3565 91.4651 81.3145 92.1543 81.952C94.6221 84.2347 96.896 85.2 99 85.2C101.104 85.2 103.378 84.2347 105.846 81.952Z" fill="#5B5570" />
+<g id="왼눈" opacity="0">
+<g clip-path="url(#clip0_0_1851)">
+<path id="흰자" d="M71 98C78.1797 98 84 92.1797 84 85C84 77.8203 78.1797 72 71 72C63.8203 72 58 77.8203 58 85C58 92.1797 63.8203 98 71 98Z" fill="white" />
+<path id="눈동자" d="M71 93C75.4183 93 79 89.4183 79 85C79 80.5817 75.4183 77 71 77C66.5817 77 63 80.5817 63 85C63 89.4183 66.5817 93 71 93Z" fill="#512E14" />
+</g>
+</g>
+<g id="오른눈" opacity="0">
+<g clip-path="url(#clip1_0_1851)">
+<path id="흰자_2" d="M99 98C106.18 98 112 92.1797 112 85C112 77.8203 106.18 72 99 72C91.8203 72 86 77.8203 86 85C86 92.1797 91.8203 98 99 98Z" fill="white" />
+<path id="눈동자_2" d="M99 93C103.418 93 107 89.4183 107 85C107 80.5817 103.418 77 99 77C94.5817 77 91 80.5817 91 85C91 89.4183 94.5817 93 99 93Z" fill="#512E14" />
+</g>
+</g>
+</g>
+<path id="부위 1" opacity="0.5" d="M70.5 60.5623C73.7977 60.5623 77.6596 61.8417 79.4668 65.0945C80.0703 66.1808 79.679 67.5506 78.5928 68.1541C77.5065 68.7576 76.1367 68.3663 75.5332 67.2801C74.8404 66.033 72.9523 65.0623 70.5 65.0623C68.0477 65.0623 66.1596 66.033 65.4668 67.2801C64.8633 68.3663 63.4935 68.7576 62.4072 68.1541C61.321 67.5506 60.9297 66.1808 61.5332 65.0945C63.3404 61.8417 67.2023 60.5623 70.5 60.5623Z" fill="#F29A55" />
+<path id="부위 2" opacity="0.5" d="M99.5 60.5623C102.798 60.5623 106.66 61.8417 108.467 65.0945C109.07 66.1808 108.679 67.5506 107.593 68.1541C106.507 68.7576 105.137 68.3663 104.533 67.2801C103.84 66.033 101.952 65.0623 99.5 65.0623C97.0477 65.0623 95.1596 66.033 94.4668 67.2801C93.8633 68.3663 92.4935 68.7576 91.4072 68.1541C90.321 67.5506 89.9297 66.1808 90.5332 65.0945C92.3404 61.8417 96.2023 60.5623 99.5 60.5623Z" fill="#F29A55" />
+<path id="부위 3" opacity="0.5" d="M84.9989 104.8C83.0543 104.8 81.2376 103.929 79.5692 102.445C78.9913 101.932 78.9393 101.048 79.453 100.47C79.9667 99.892 80.8507 99.84 81.4286 100.354C82.7601 101.537 83.9434 101.999 84.9989 101.999C86.0543 101.999 87.2376 101.537 88.5692 100.354C89.1471 99.84 90.0311 99.892 90.5448 100.47C91.0585 101.048 91.0065 101.932 90.4286 102.445C88.7601 103.929 86.9434 104.8 84.9989 104.8Z" fill="#512E14" />
+</g>
+<circle id="글래스 · 유리 테두리" cx="85" cy="85" r="49.5" stroke="url(#gl1f358_rim)" stroke-opacity="0.7" stroke-width="1" fill="none" /><g id="글래스 · 아래 고인 빛" style="mix-blend-mode:overlay"><g mask="url(#gl1f358_pmA)"><ellipse cx="85" cy="108.324" rx="37" ry="24.124" fill="url(#gl1f358_pl)" /></g><g mask="url(#gl1f358_pmB)"><g filter="url(#gl1f358_pmBb)"><ellipse cx="85" cy="108.324" rx="37" ry="24.124" fill="url(#gl1f358_pl)" /></g></g></g><g id="글래스 · 반짝이" class="gl-big" filter="url(#gl1f358_spb)" opacity="0.564"><circle cx="111" cy="107" r="2" fill="white" /></g></g>
+<defs>
+<filter id="filter0_di_0_1851" x="-40" y="-40" width="250" height="250" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="6" />
+<feGaussianBlur stdDeviation="15" />
+<feColorMatrix type="matrix" values="0 0 0 0 0.7 0 0 0 0 0.66 0 0 0 0 0.82 0 0 0 0 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1851" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1851" result="shape" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset />
+<feGaussianBlur stdDeviation="7" />
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.7 0" />
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_0_1851" />
+</filter>
+<filter id="filter1_di_0_1851" x="-40" y="-40" width="250" height="250" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="6" />
+<feGaussianBlur stdDeviation="15" />
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.72549 0 0 0 0 0.541176 0 0 0 0 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1851" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1851" result="shape" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset />
+<feGaussianBlur stdDeviation="7" />
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.7 0" />
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_0_1851" />
+</filter>
+<radialGradient id="paint0_radial_0_1851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(85 85) scale(85)">
+<stop stop-color="#FFC98F" stop-opacity="0.55" />
+<stop offset="0.42" stop-color="#FFC98F" stop-opacity="0.27" />
+<stop offset="0.72" stop-color="#FFC98F" stop-opacity="0.08" />
+<stop offset="1" stop-color="#FFC98F" stop-opacity="0" />
+</radialGradient>
+<radialGradient id="paint1_radial_0_1851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(85 85) rotate(-15) scale(51.7638)">
+<stop stop-color="white" stop-opacity="0.95" />
+<stop offset="0.3" stop-color="#FCFBFE" />
+<stop offset="0.72" stop-color="#ECE8F3" />
+<stop offset="1" stop-color="#C9C1DA" stop-opacity="0.8" />
+</radialGradient>
+<radialGradient id="paint2_radial_0_1851" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(85 85) rotate(-15) scale(50.2281)">
+<stop stop-color="white" stop-opacity="0.95" />
+<stop offset="0.3" stop-color="#FFF4DA" />
+<stop offset="0.72" stop-color="#FFC98F" />
+<stop offset="1" stop-color="#F39A7A" stop-opacity="0.8" />
+</radialGradient>
+<clipPath id="clip0_0_1851">
+<rect x="58" y="84.995" width="26" height="0.01" rx="0.005" fill="white" />
+</clipPath>
+<clipPath id="clip1_0_1851">
+<rect x="86" y="84.995" width="26" height="0.01" rx="0.005" fill="white" />
+</clipPath>
+<radialGradient id="gl1f358_fl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(85 149.5) scale(37 4.5)"><stop stop-color="#E0ABA3" stop-opacity="0.45" /><stop stop-color="#E0ABA3" offset="1" stop-opacity="0" /></radialGradient><filter id="gl1f358_flb" x="44" y="141" width="82" height="17" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.25" /></filter><linearGradient id="gl1f358_rf" x1="61.702" y1="48.653" x2="61.702" y2="76.805" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity="0.9" /><stop stop-color="white" offset="1" stop-opacity="0" /></linearGradient><linearGradient id="gl1f358_rmAg" x1="61.702" y1="48.653" x2="61.702" y2="76.805" gradientUnits="userSpaceOnUse"><stop stop-color="white" /><stop stop-color="white" offset="1" stop-opacity="0" /></linearGradient><mask id="gl1f358_rmA" maskUnits="userSpaceOnUse" x="24.964" y="32.653" width="73.476" height="60.152"><rect x="24.964" y="32.653" width="73.476" height="60.152" fill="url(#gl1f358_rmAg)" /></mask><linearGradient id="gl1f358_rmBg" x1="61.702" y1="48.653" x2="61.702" y2="76.805" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity="0" /><stop stop-color="white" offset="1" /></linearGradient><mask id="gl1f358_rmB" maskUnits="userSpaceOnUse" x="24.964" y="32.653" width="73.476" height="60.152"><rect x="24.964" y="32.653" width="73.476" height="60.152" fill="url(#gl1f358_rmBg)" /></mask><filter id="gl1f358_rmAb" x="24.964" y="32.653" width="73.476" height="60.152" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.5" /></filter><filter id="gl1f358_rmBb" x="24.964" y="32.653" width="73.476" height="60.152" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.95" /></filter><linearGradient id="gl1f358_rim" x1="47.678" y1="49.852" x2="120.265" y2="122.935" gradientUnits="userSpaceOnUse"><stop stop-color="#FCEFDE" /><stop stop-color="#FCEFDE" offset="1" stop-opacity="0.4" /></linearGradient><radialGradient id="gl1f358_pl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(85 108.324) scale(37 24.124)"><stop stop-color="#51302F" stop-opacity="0.75" /><stop stop-color="#51302F" offset="1" stop-opacity="0" /></radialGradient><linearGradient id="gl1f358_pmAg" x1="85" y1="84.2" x2="85" y2="132.448" gradientUnits="userSpaceOnUse"><stop stop-color="white" /><stop stop-color="white" offset="1" stop-opacity="0" /></linearGradient><mask id="gl1f358_pmA" maskUnits="userSpaceOnUse" x="40" y="76.2" width="90" height="64.248"><rect x="40" y="76.2" width="90" height="64.248" fill="url(#gl1f358_pmAg)" /></mask><linearGradient id="gl1f358_pmBg" x1="85" y1="84.2" x2="85" y2="132.448" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity="0" /><stop stop-color="white" offset="1" /></linearGradient><mask id="gl1f358_pmB" maskUnits="userSpaceOnUse" x="40" y="76.2" width="90" height="64.248"><rect x="40" y="76.2" width="90" height="64.248" fill="url(#gl1f358_pmBg)" /></mask><filter id="gl1f358_pmBb" x="40" y="76.2" width="90" height="64.248" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2" /></filter><filter id="gl1f358_spb" x="105" y="101" width="12" height="12" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2" /></filter></defs>
+</svg>
