@@ -6315,8 +6315,15 @@ $('c4WhoDim').onclick=e=>{ if(e.target===e.currentTarget) closeDim(e.currentTarg
 $('c4WhoGo').onclick=()=>{ ST.chatReq=true; ST.home_chatWho=whoDraft; ST.chatGuideSeen=true; if(window.chatRender) chatRender(); closeDim($('c4WhoDim')); };
 
 /* 04-02 첫마디 보내기 */
-const CHIPS={gippeum:['발표 고생 많았어요','무슨 아이스크림이었어요?','저도 오늘 그런 날이에요','이야기 더 듣고 싶어요']};
-const CHIPS_ANY=['마음이 전해졌어요','오늘 하루 어땠어요?','저도 비슷한 마음이에요','이야기 더 듣고 싶어요'];
+/* 추천 첫마디: AI 없이 고정 문구, 상대 감정 기준 4개 (오너 결정·냉철이 확정 2026-12-29) */
+const CHIPS={
+  seollem:['설레는 일이 있나 봐요','두근거리는 마음, 같이 나눠요','기대되는 이야기 들려줄래요?','오늘 마음이 반짝이는 것 같아요'],
+  gippeum:['좋은 일 있었나 봐요','기쁜 마음이 여기까지 전해져요','오늘 웃을 일이 있었군요','그 기분 같이 나누고 싶어요'],
+  pyeongon:['마음이 편안한 하루였나 봐요','잔잔한 마음이 좋아 보여요','오늘은 쉬어 가는 날인가요?','편안한 이야기 같이 나눠요'],
+  seulpeum:['오늘 많이 힘들었죠','괜찮다면 이야기 들어 줄게요','혼자 견디지 않아도 돼요','천천히 말해도 괜찮아요'],
+  hwanam:['속상한 일이 있었나 봐요','그런 날도 있죠, 이야기 들을게요','털어놓고 싶으면 들을게요','오늘 정말 답답했겠어요'],
+  buran:['마음이 많이 복잡했죠','걱정되는 마음, 같이 나눠요','괜찮아요, 천천히 이야기해요','오늘 하루 버티느라 애썼어요']};
+const CHIPS_ANY=CHIPS.pyeongon;
 let F={k:'gippeum',q:'',chip:-1,chips:[]};
 function drawFirst(){
   $('c4Chips').innerHTML=F.chips.map((t,i)=>`<button data-i="${i}" class="${i===F.chip?'on':''}">${esc(t)}</button>`).join('');
@@ -6327,7 +6334,7 @@ function drawFirst(){
 function openFirst(o={}){
   if((ST.chat_left||0)<=0){ openNoLeft(); return; }
   const k=o.k||'gippeum';
-  F={k,q:o.q||o.quote||PEER[k].q,chips:o.chips||CHIPS[k]||CHIPS_ANY,chip:-1};
+  F={k,q:o.q||o.quote||PEER[k].q,chips:CHIPS[k]||CHIPS_ANY,chip:-1};
   $('c4FName').textContent=NAME(k);
   orbIn($('c4FOrb'),k,28);
   $('c4FQuote').textContent=`“${F.q.replace(/\n/g,' ')}”`;
