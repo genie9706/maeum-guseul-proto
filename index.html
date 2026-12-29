@@ -214,6 +214,12 @@ body.mobile #viewport{display:block}
 #s-login.failing p.abs[data-b],#s-login.failing .sns{translate:0 -26px}
 /* 시나리오 (프로토타입 도구) */
 #scnBtn{position:absolute;right:14px;top:18px;z-index:35;font-size:11px;font-weight:700;color:var(--rose);background:rgba(255,255,255,.85);border:1px solid #f1dce5;border-radius:100px;padding:5px 10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+/* 소리 켜기/끄기 (스플래시·로그인에만 보임, 시나리오 버튼과 같은 결) */
+#sndBtn{position:absolute;left:14px;top:14px;z-index:35;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);border:1px solid #f1dce5;box-shadow:0 2px 8px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;color:#7e7c88;transition:opacity .3s ease}
+#sndBtn svg{width:17px;height:17px;display:block}
+#sndBtn .x{display:none}
+#sndBtn.off .w{display:none}#sndBtn.off .x{display:inline}
+#sndBtn.gone{opacity:0;pointer-events:none}
 #scn{align-items:flex-end}
 .sheet{width:100%;background:#fff;border-radius:24px 24px 0 0;padding:26px 20px 30px;transform:translateY(100%);transition:transform .3s cubic-bezier(.22,1,.36,1)}
 #scn.show .sheet{transform:none}
@@ -4503,6 +4509,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <button class="btn-pop" onclick="closeDup()">확인</button>
 </div></div>
 <div id="loginFail">로그인을 끝내지 못했어요. 다시 시도해 주세요.</div>
+<button id="sndBtn" aria-label="소리 끄기" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z" fill="currentColor" fill-opacity=".15"/><g class="w"><path d="M15 9.2a4 4 0 0 1 0 5.6"/><path d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/></g><g class="x"><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></g></svg></button>
 <button id="scnBtn" onclick="openScn()" aria-label="시나리오">시나리오</button>
 <div id="scn" class="dim"><div class="sheet">
   <p class="st">어떤 상황을 볼까요?</p>
@@ -4531,7 +4538,7 @@ const ST={emo:null, diary:'', diarySaved:false, changes:0, plus:false, adFree:fa
 const EMO_BY=k=>EMO.find(e=>e.k===k);
 /* 화면이 보일 때 부르는 함수: ON_SHOW['s-화면']=()=>{...} */
 const ON_SHOW={};
-function runShow(id){ try{ ON_SHOW[id]&&ON_SHOW[id](); }catch(e){ console.error(e); } }
+function runShow(id){ try{ window.SND&&SND.onScreen(id); }catch(e){} try{ ON_SHOW[id]&&ON_SHOW[id](); }catch(e){ console.error(e); } }
 /* 섹션 사이 연결: 피그마 화면 번호('03-01' 등)로 부름. 그 화면을 만든 파트가 ROUTES['03-01']=(...)=>{...} 를 등록.
    아직 없으면 안내 토스트. 예: later('03-01',{k:'gippeum'}) */
 const ROUTES={};
@@ -4771,19 +4778,143 @@ function pick(e){
   g.style.opacity=.55; document.getElementById('glowSleep').style.opacity=.3;
   document.getElementById('wakeBtn').disabled=false;
 }
+/* ===== 소리 (모션 봇이 만든 소리 · assets/sound) =====
+   - 스플래시 배경음(32.4초 루프 = 구슬 순환 세 바퀴, 0초 = 설렘, 구슬이 바뀔 때마다 반짝 음):
+     브라우저는 누르기 전엔 소리를 못 내서, 스플래시에서 처음 누를 때 시작 + 그 순간 구슬 순환을 설렘부터 다시.
+     로그인까지 이어지고, 로그인을 떠나면 1초 동안 줄어들며 꺼짐. 끊김 없는 반복을 위해 Web Audio(loop) 로 틂.
+   - 깨어남 소리: playWake 첫 프레임(WK t=0)에 바로. 모션보다 길어도 끝까지. 새 깨어남이 오면 앞 소리는 0.2초 동안 줄임(한 번에 하나).
+     섞인 구슬(mixWake)은 아직 소리 없음.
+   - 소리 켜기/끄기(#sndBtn, 스플래시·로그인 왼쪽 위): localStorage 'mg.sound' 에 기억. 끄면 어떤 소리도 안 남.
+   - 소리를 못 불러오거나 풀지 못해도 다른 건 그대로(소리만 빠짐). 볼륨은 1(파일이 이미 맞춰져 있음). */
+const SND=(()=>{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  const KEY='mg.sound', BGM='bgm_splash_loop', BGM_LEN=32.4, BGM_SCREENS=['s-splash','s-login'];
+  let on=true; try{ on=localStorage.getItem(KEY)!=='off'; }catch(e){}
+  let ctx=null, dec=null, bgm=null, bgmWant=false, wk=null;
+  const buf={}, pend={};
+  const log=(...a)=>{ if(window.SND_LOG) SND_LOG.push(a); };
+  // 누르기 전에도 미리 풀어 둠(OfflineAudioContext 는 제스처가 필요 없음) → 깨어남 때 지연 없음
+  function decoder(){ if(ctx) return ctx; if(!dec&&OAC){ try{ dec=new OAC(2,1,48000); }catch(e){ dec=null; } } return dec; }
+  function decode(ab){ const c=decoder(); if(!c) return Promise.reject(new Error('Web Audio 없음'));
+    return new Promise((res,rej)=>{ try{ const p=c.decodeAudioData(ab,res,rej); if(p&&p.catch) p.catch(rej); }catch(e){ rej(e); } }); }
+  function load(name){
+    if(!pend[name]) pend[name]=fetch(`assets/sound/${name}.m4a`).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.arrayBuffer(); })
+      .then(decode).then(b=>(buf[name]=b)).catch(e=>{ console.warn('[sound] '+name+' 소리 없이 계속',e&&e.message||e); return null; });
+    return pend[name];
+  }
+  // AAC 앞 무음(priming)을 브라우저가 안 잘라 줬을 때만 그만큼 건너뜀 (크롬·사파리는 잘라 줌)
+  function lead(b,len){ const extra=b.length-Math.round(len*b.sampleRate), pr=Math.round(2112*b.sampleRate/48000); return extra>=pr&&extra<0.1*b.sampleRate ? pr/b.sampleRate : 0; }
+  // 제스처 안에서 불러야 함 (iOS 사파리는 touchend/click 안에서 resume 해야 풀림)
+  function unlock(){
+    if(!AC) return;
+    if(!ctx){ try{ ctx=new AC(); }catch(e){ ctx=null; return; } }
+    if(ctx.state!=='running'){
+      try{ const p=ctx.resume(); p&&p.catch&&p.catch(()=>{}); }catch(e){}
+      try{ const s=ctx.createBufferSource(); s.buffer=ctx.createBuffer(1,1,22050); s.connect(ctx.destination); s.start(0); }catch(e){} // 예전 iOS: 빈 소리 한 번
+    }
+  }
+  function running(){
+    if(!ctx) return Promise.reject(new Error('잠김'));
+    if(ctx.state==='running') return Promise.resolve();
+    return Promise.race([ctx.resume(), new Promise((_,rej)=>setTimeout(()=>rej(new Error('잠김')),3000))])
+      .then(()=>{ if(ctx.state!=='running') throw new Error('잠김'); });
+  }
+  function fadeOut(node,sec){ if(!node||!ctx) return; const t=ctx.currentTime;
+    try{ const g=node.g.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value,t); g.linearRampToValueAtTime(0,t+sec); node.src.stop(t+sec+0.05); }catch(e){ try{ node.src.stop(); }catch(_){} } }
+  /* 배경음 */
+  function startBgm(){
+    if(!on||bgmWant||bgm||!BGM_SCREENS.includes(cur)) return;
+    bgmWant=true;
+    Promise.all([load(BGM),running()]).then(([b])=>{
+      bgmWant=false;
+      if(!b||!on||bgm||!BGM_SCREENS.includes(cur)) return;
+      const src=ctx.createBufferSource(), g=ctx.createGain();
+      const off=lead(b,BGM_LEN);
+      src.buffer=b; src.loop=true; src.loopStart=off; src.loopEnd=off+Math.min(BGM_LEN,b.duration-off);
+      src.connect(g); g.connect(ctx.destination);
+      const t0=ctx.currentTime; src.start(t0,off);
+      bgm={src,g,t0};
+      introRestart();                                   // 배경음 0초 = 설렘
+      log('bgm',{ctxT:t0,perf:performance.now(),introIdx});
+    }).catch(()=>{ bgmWant=false; });
+  }
+  function stopBgm(sec){ if(!bgm) return; fadeOut(bgm,sec); bgm=null; log('bgmFade',{sec,ctxT:ctx&&ctx.currentTime}); }
+  // 배경음이 돌고 있으면 0초부터 지난 시간(귀에 들리는 시각 기준), 아니면 null → 구슬 순환이 여기에 맞춤
+  function bgmClock(){ if(!bgm||!ctx||ctx.state!=='running') return null; return Math.max(0,ctx.currentTime-bgm.t0-(ctx.outputLatency||ctx.baseLatency||0)); }
+  /* 깨어남 */
+  function wake(k){
+    const perf=performance.now();
+    if(!on||!ctx||ctx.state!=='running'){ log('wake-skip',{k,on,state:ctx&&ctx.state}); return; }
+    const b=buf['sfx_wake_'+k]; if(!b){ log('wake-nobuf',{k}); return; }
+    if(wk){ fadeOut(wk,0.2); wk=null; }                 // 앞 깨어남 소리는 0.2초 동안 줄임 → 한 번에 하나
+    try{
+      const src=ctx.createBufferSource(), g=ctx.createGain(); src.buffer=b; src.connect(g); g.connect(ctx.destination);
+      const t=ctx.currentTime; src.start(t,lead(b,Math.round(b.duration*10)/10));
+      const me=wk={src,g}; src.onended=()=>{ if(wk===me) wk=null; };
+      log('wake',{k,ctxT:t,perf});
+    }catch(e){ console.warn('[sound] 깨어남 소리 건너뜀',e); }
+  }
+  /* 켜기/끄기 */
+  const btn=document.getElementById('sndBtn');
+  function paintBtn(){ if(!btn) return; btn.classList.toggle('off',!on); btn.setAttribute('aria-pressed',on?'true':'false'); btn.setAttribute('aria-label',on?'소리 끄기':'소리 켜기'); }
+  function setOn(v){
+    on=!!v; try{ localStorage.setItem(KEY,on?'on':'off'); }catch(e){}
+    paintBtn();
+    if(!on){ stopBgm(0.3); if(wk){ fadeOut(wk,0.2); wk=null; } }
+    else startBgm();
+  }
+  if(btn) btn.addEventListener('click',e=>{ e.stopPropagation(); unlock(); setOn(!on); });
+  paintBtn();
+  /* 화면이 바뀔 때 (runShow·riseToLogin) */
+  function onScreen(id){
+    if(btn) btn.classList.toggle('gone',!BGM_SCREENS.includes(id));
+    if(!BGM_SCREENS.includes(id)) stopBgm(1);           // 로그인을 떠나면 1초 동안 줄어들며 꺼짐
+    else if(id==='s-splash' && ctx && ctx.state==='running') startBgm(); // 처음부터 다시 보기 등으로 돌아왔을 때 (이미 풀려 있으면 바로)
+  }
+  /* 첫 터치: 어디를 눌러도 소리를 풀고, 스플래시(·로그인)면 배경음 시작. 소리 버튼은 자기 처리에 맡김 */
+  const gesture=e=>{
+    unlock();
+    if(btn&&e.target&&btn.contains(e.target)) return;
+    if(BGM_SCREENS.includes(cur)) startBgm();
+  };
+  ['touchend','click','keydown'].forEach(t=>document.addEventListener(t,gesture,true));
+  // 미리 받아서 풀어 둠
+  load(BGM); EMO.forEach(e=>load('sfx_wake_'+e.k));
+  return {wake,bgmClock,onScreen,setOn,isOn:()=>on,startBgm,stopBgm,_ctx:()=>ctx};
+})();
+window.SND=SND;
 /* ===== 인트로 구슬: 설렘→기쁨→평온→슬픔→화남→불안, 0.9초마다 (0.6초 전환) ===== */
 document.querySelectorAll('.intro-orb.cycle').forEach(box=>{
   const face=box.querySelector('.face');
   EMO.forEach((e,i)=>{const im=document.createElement('img');im.className='c'+(i===0?' on':'');im.src=`assets/intro-${e.k}.svg`;im.alt='';box.insertBefore(im,face);});
 });
-let introIdx=0;
-setInterval(()=>{
-  introIdx=(introIdx+1)%EMO.length;
+let introIdx=0, introTimer=0;
+const INTRO_MS=1800;
+function introPaint(){
   document.querySelectorAll('.intro-orb.cycle').forEach(box=>{
     if(box.closest('#s-motion.step2')) return;
     box.querySelectorAll('img.c').forEach((im,i)=>im.classList.toggle('on',i===introIdx));
   });
-},1800);
+}
+/* 1.8초마다 다음 구슬. 배경음이 돌고 있으면 배경음 시계(1.8초마다 반짝 음)에 맞춰 다음 순간을 잡음 → 오래 틀어 둬도 어긋나지 않음 */
+function introTick(){
+  const t=window.SND?SND.bgmClock():null;
+  if(t!=null){
+    const n=Math.floor(t/(INTRO_MS/1000)+0.05);
+    introIdx=n%EMO.length; introPaint();
+    const w=Math.max(50,((n+1)*INTRO_MS/1000-t)*1000);
+    introAt=performance.now()+w; introTimer=setTimeout(introTick,w);
+    return;
+  }
+  introIdx=(introIdx+1)%EMO.length; introPaint();
+  introAt=Math.max(introAt+INTRO_MS,performance.now()+50);   // setInterval 처럼 일정한 박자 (밀림 없이)
+  introTimer=setTimeout(introTick,introAt-performance.now());
+}
+let introAt=performance.now()+INTRO_MS;
+introTimer=setTimeout(introTick,INTRO_MS);
+/* 배경음 0초 = 설렘: 배경음이 시작하는 순간 순환을 설렘부터 다시 */
+function introRestart(){ clearTimeout(introTimer); introIdx=0; introPaint(); introAt=performance.now()+INTRO_MS; introTimer=setTimeout(introTick,INTRO_MS); }
 
 /* ===== 오늘 구슬: 피그마 '구슬 감정 모션' 7단계 =====
    01 눈 감음(흰 구슬) → 02 색 물듦 → 03 빛 퍼짐 → 04 반쯤 뜸 → 05 거의 뜸 → 06 활짝 → 07 깨어남
@@ -4947,6 +5078,8 @@ async function playWake(k){
   const bg=document.getElementById('glowColor'); bg.style.transition='none';
   wakeAnims.push(bg.animate([{opacity:.55},{opacity:1}],{duration:2400,delay:300,easing:'ease-in-out',fill:'both'}));
   const t0=performance.now();
+  try{ SND.wake(k); }catch(e){}            // 깨어남 소리: 첫 프레임(WK t=0)과 같은 순간
+  if(window.SND_LOG) SND_LOG.push(['playWake-t0',{k,perf:t0}]);
   const loop=async now=>{
     const i=Math.max(0,Math.min(VID_N-1,Math.floor((performance.now()-t0)/1000*VID_FPS)));
     x.clearRect(0,0,450,450); x.drawImage(frames[i],0,0);
