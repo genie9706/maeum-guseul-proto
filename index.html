@@ -573,7 +573,7 @@ html.hm-tipseen .hm-tip{display:none}
 .sq-orb .vc{position:absolute;left:-11px;top:-22px;width:74px;height:46px;pointer-events:none;z-index:2}
 .sq-orb .ch{position:absolute;left:32.17px;top:34px;width:24.45px;height:24.45px;pointer-events:none;z-index:2}
 .sq-orb::after{content:'';position:absolute;inset:-4px} /* 누르는 영역 60×60 */
-/* 누를 때 찌그러짐은 parts/45-poke.js (가로 1.03 · 세로 0.94, 떼면 바로 03) */
+.sq-orb:active>.b{transform:scale(.94)}
 .sq-orb.gone{opacity:0;transform:scale(.6);pointer-events:none}
 @keyframes sqFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
 /* 바닥 그림자는 제자리, 뜨면 옅고 작게. 박자는 구슬마다 다른 float 시간·지연을 그대로 물려받음
@@ -1087,9 +1087,7 @@ html.hm-tipseen .hm-tip{display:none}
 <style data-part="45-poke">
 /* ===== 45 구슬 누르기 "띠용" (parts/45-poke.js) =====
    누르는 영역은 원래 구슬 크기(동그라미) 그대로 — 찌그러짐은 안쪽 그림에만 줌 */
-#bigOrb{border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.ob-orb{border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.ob-orb>*{pointer-events:none}
+#s-home>#bigOrb{border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* "어지러워" 말풍선 (내 구슬만) */
 .pk-dizzy{position:absolute;left:50%;top:-26px;z-index:5;transform:translateX(-50%);padding:5px 11px;border-radius:100px;background:#fff;box-shadow:0 4px 12px rgba(38,26,64,.12);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;pointer-events:none;animation:pkDizzy 1.6s ease both}
 @keyframes pkDizzy{0%{opacity:0;translate:0 6px}15%,80%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -4px}}
@@ -6698,7 +6696,8 @@ function paint(h,st){
   const ident=Math.abs(st.sx-1)<1e-4&&Math.abs(st.sy-1)<1e-4&&Math.abs(st.dy)<1e-3&&Math.abs(st.rot%360)<1e-3;
   const r=st.rot*Math.PI/180, co=Math.cos(r), si=Math.sin(r);
   kids(h).forEach(c=>{
-    if(ident){ c.style.translate=c.style.rotate=c.style.scale=''; return; }
+    if(ident){ c.style.translate=c.style.rotate=c.style.scale=''; c.style.willChange=''; return; }
+    if(!c.style.willChange) c.style.willChange='translate, scale, rotate';
     let o=c._pkO;
     if(!o||o.w!==c.offsetWidth||o.l!==c.offsetLeft){ const to=getComputedStyle(c).transformOrigin.split(' ').map(parseFloat);
       o=c._pkO={x:c.offsetLeft+(to[0]||0), y:c.offsetTop+(to[1]||0), w:c.offsetWidth, l:c.offsetLeft}; }
@@ -6864,20 +6863,15 @@ async function sleepEyes(h){
 }
 
 /* ---------- 누르기 ---------- */
-function kindOf(h){
-  if(h===orb){
-    if(!woke && h.querySelector('.ly.sleep')) return 'sleep';                 // 깨우기 전(s-today): 눌러도 깨어나지 않음
-    if(h.classList.contains('floating') && !busy() && !h.querySelector('.wakevid')) return 'mine';
-    return null;                                                               // 깨어나는 중·마음 바꾸는 중
-  }
-  if(h.classList.contains('ob-orb')) return h.closest('#s-orb-me')?'mine':'other';
-  if(h.classList.contains('sq-orb')) return h.classList.contains('gone')?null:'small';
-  return null;
+function kindOf(h){                 // 오너 결정(12-29): 띠용은 오늘 홈 큰 구슬에서만
+  if(h!==orb || cur!=='s-home' || h.parentElement.id!=='s-home') return null;
+  if(h.classList.contains('floating') && !busy() && !h.querySelector('.wakevid')) return 'mine';
+  return null;                                                                 // 깨어나는 중·마음 바꾸는 중
 }
 let act=null, dizzyLock=0, taps=[], arriveAt=0;
 document.addEventListener('pointerdown',e=>{
   if(e.button>0||!e.isPrimary) return;
-  const h=e.target.closest&&e.target.closest('#bigOrb,.ob-orb,.sq-orb'); if(!h) return;
+  const h=e.target.closest&&e.target.closest('#bigOrb'); if(!h) return;
   const kind=kindOf(h); if(!kind) return;
   try{ SND.unlock(); }catch(_){}
   const st=S(h); st.pAmp=kind==='small'?.5:1;
@@ -6903,18 +6897,6 @@ function release(e,cancel){
 window.addEventListener('pointerup',e=>release(e,false),true);
 window.addEventListener('pointercancel',e=>release(e,true),true);
 
-/* ---------- 광장에서 눌러 03 으로 왔을 때: 큰 구슬이 나타나며 한 번 튕김 ---------- */
-['s-orb','s-orb-me'].forEach(id=>{
-  const prev=ON_SHOW[id];
-  ON_SHOW[id]=function(){
-    const r=prev&&prev.apply(this,arguments);
-    if(arriveAt&&NOW()-arriveAt<1500){ arriveAt=0;
-      const h=document.querySelector('#'+id+' .ob-orb');
-      if(h&&!RM()) setTimeout(()=>{ if(cur!==id) return; stop(h); run(h,bounceTrack(1,false)); glowPulse(h); },260);
-    }
-    return r;
-  };
-});
 window.orbPoke={stop,DIZZY:()=>DIZZY};
 })();
 
