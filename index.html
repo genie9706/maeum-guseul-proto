@@ -104,6 +104,11 @@ body.mobile #viewport{display:block}
 .off .chk{background:#fff;box-shadow:inset 0 0 0 1.5px #d6d2de}
 .off .chk img{filter:brightness(0) invert(.82)}
 .terms .chev{width:6.6px;height:11.6px;margin-right:6px}
+/* 약관 줄: 왼쪽(체크+글)은 체크, 오른쪽 › 는 본문 열기 (2026-12-29 사용성 테스트) */
+.terms .row.item .tg{flex:1;display:flex;align-items:center;gap:12px;height:100%;text-align:left;font:inherit;color:inherit}
+.terms .row.item .chev-hit{flex:none;width:44px;height:52px;margin-right:-13px;display:flex;align-items:center;justify-content:center}
+.terms .row.item .chev-hit .chev{margin:0}
+#termsDoc .pd{text-align:left}
 
 /* 알림 */
 .bell-badge{position:absolute;left:263px;top:224px;width:40px;height:40px;border-radius:24px;background:var(--rose);border:3px solid #fff;display:flex;align-items:center;justify-content:center}
@@ -854,6 +859,11 @@ html.hm-tipseen .hm-tip{display:none}
 .c4-from{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border:1px solid var(--line);border-radius:16px;background:#fff}
 .c4-from span:last-child{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:500;line-height:normal;color:#57546a;white-space:nowrap}
 .c4-from span:last-child b{font-size:13px;font-weight:500;color:var(--ink)}
+/* 대화방 위 일기 카드: 화면 안에서 두 줄까지, 넘치면 … (양옆 잘림 막기) */
+.c4-from{max-width:100%;box-sizing:border-box}
+.c4-from span:last-child{min-width:0;white-space:normal}
+.c4-from span:last-child b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;word-break:keep-all;overflow-wrap:anywhere;line-height:1.45}
+.c4-chip.c4-gap{margin:6px 0}
 .c4-chip{align-self:center;margin:32px 0;height:24px;padding:5px 12px;border-radius:100px;background:#f3f1f5;font-size:12px;font-weight:500;line-height:normal;color:#737083;white-space:nowrap}
 .c4-list{display:flex;flex-direction:column;gap:16px}
 .c4-m{display:flex;align-items:flex-end;gap:8px;width:400px}
@@ -1545,6 +1555,9 @@ button.set-row:active{background:#faf9fc}
 .set-pf-photo:active{transform:scale(.97)}
 .set-pf-photo .ph{position:absolute;inset:0;border-radius:60px;background:var(--s-gray);overflow:hidden}
 .set-pf-photo .ph img.orb{position:absolute;left:-35.47px;top:-29.38px;width:190.94px;height:190.94px}
+/* 새로 가입한 사람: 오늘 감정 구슬·잠든 구슬 (구슬 지름·가운데를 시안 구슬과 같게) */
+.set-av img.orb.sleep{height:auto}
+.set-pf-photo .ph img.orb.my{left:-44px;top:-36.2px;width:208px;height:auto}
 .set-pf-photo .ph img.pic{position:absolute;inset:0;width:120px;height:120px;object-fit:cover}
 .set-pf-photo .cam{position:absolute;left:86px;top:86px;width:36px;height:36px;border-radius:18px;background:var(--ink);border:3px solid #fff;display:flex;align-items:center;justify-content:center}
 .set-pf-photo .cam img{width:24px;height:24px}
@@ -2471,6 +2484,9 @@ button.set-row:active{background:#faf9fc}
 .nobg .dk-room .light{mix-blend-mode:normal;background:radial-gradient(230px 230px at 50% 67%,rgba(var(--lt),.55) 0%,rgba(var(--lt),.2) 50%,rgba(var(--lt),0) 100%)}
 .nobg .dk-sq{opacity:0}
 .nobg .dk-title{color:#1f1d2b}
+/* 밝은 방: 제목 진하게, 위쪽 어둡게 깐 그라데이션은 빼서 방이 밝게 보이게 (뒤로 화살표는 js 에서 back-dark) */
+.lightbg .dk-title{color:#1f1d2b}
+.lightbg .dk-fade-t{opacity:0}
 
 </style>
 <style data-part="97-widget">
@@ -2532,6 +2548,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 #stage .hm-skin .fade{position:absolute;left:0;right:0;top:57.5%;height:42.9%;background:linear-gradient(180deg,rgba(251,250,254,0) 0%,rgba(251,250,254,.75) 55%,#fbfafe 100%)}
 #stage .hm-skin .dark{position:absolute;left:0;right:0;top:0;height:260px;background:linear-gradient(180deg,rgba(41,33,66,.32) 0%,rgba(41,33,66,.1) 60%,rgba(41,33,66,0) 100%)}
 #stage .skin>.date,#stage .skin>.today-title{color:#fff}
+/* 밝은 방(기본·하얀 등): 진한 글자, 위쪽 어둡게 깐 그라데이션 뺌 */
+#stage .skin.skin-light>.date,#stage .skin.skin-light>.today-title{color:var(--ink)}
+#stage .skin.skin-light>.hm-skin .dark{opacity:0}
 /* 깨우기 넘김: 두 화면 모두 같은 배경 → 홈 배경은 바로 보이고, 오늘 배경은 바로 숨김 */
 #s-home.hm-w>.hm-skin{opacity:1!important;transition:none!important}
 #s-today.hm-wout>.hm-skin{visibility:hidden}
@@ -2619,9 +2638,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <p class="desc" style="top:196px;color:#57546a">편하게 마음을 나눌 수 있도록 꼭 필요한 약속이에요</p>
   <div class="terms" id="terms">
     <button class="row all" data-k="all"><span class="chk big"><img src="assets/check-mark.svg" alt=""></span><span class="lbl">모두 동의</span></button>
-    <button class="row item" data-k="req1"><span class="chk sm"><img src="assets/check-mark.svg" alt=""></span><span class="lbl">(필수) 이용약관 동의</span><img class="chev" src="assets/chevron.svg" alt=""></button>
-    <button class="row item" data-k="req2"><span class="chk sm"><img src="assets/check-mark.svg" alt=""></span><span class="lbl">(필수) 개인정보 처리방침 동의</span><img class="chev" src="assets/chevron.svg" alt=""></button>
-    <button class="row item" data-k="opt"><span class="chk sm"><img src="assets/check-mark.svg" alt=""></span><span class="lbl">(선택) 알림 수신 동의</span><img class="chev" src="assets/chevron.svg" alt=""></button>
+    <div class="row item" data-k="req1"><button class="tg" type="button" role="checkbox"><span class="chk sm"><img src="assets/check-mark.svg" alt=""></span><span class="lbl">(필수) 이용약관 동의</span></button><button class="chev-hit" type="button" data-doc="terms" aria-label="이용약관 보기"><img class="chev" src="assets/chevron.svg" alt=""></button></div>
+    <div class="row item" data-k="req2"><button class="tg" type="button" role="checkbox"><span class="chk sm"><img src="assets/check-mark.svg" alt=""></span><span class="lbl">(필수) 개인정보 처리방침 동의</span></button><button class="chev-hit" type="button" data-doc="privacy" aria-label="개인정보 처리방침 보기"><img class="chev" src="assets/chevron.svg" alt=""></button></div>
+    <div class="row item" data-k="opt"><button class="tg" type="button" role="checkbox"><span class="chk sm"><img src="assets/check-mark.svg" alt=""></span><span class="lbl">(선택) 알림 수신 동의</span></button><button class="chev-hit" type="button" data-doc="noti" aria-label="알림 수신 안내 보기"><img class="chev" src="assets/chevron.svg" alt=""></button></div>
   </div>
   <p class="abs" style="left:28px;top:518px;font-size:12px;font-weight:500;color:var(--dim)">알림 수신은 설정에서 언제든 바꿀 수 있어요</p>
   <button class="btn-main" id="termsGo" data-b="48" onclick="go('s-age')">동의하고 시작하기</button>
@@ -2641,8 +2660,8 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <hr>
     <div class="nk"><i class="ill"><img class="full" src="assets/noti/ill-diary.png" alt=""></i><p><b>일기 쓰는 시간</b><span>정한 시간에 오늘 마음을 물어봐요</span></p></div>
   </div>
-  <button class="btn-main" data-b="84" onclick="toast('알림을 켰어요');go('s-motion',{fade:true})">알림 받기</button>
-  <button class="link" data-b="48" style="color:#57546a" onclick="go('s-motion',{fade:true})">나중에 할게요</button>
+  <button class="btn-main" data-b="84" onclick="signupDone(true);toast('알림을 켰어요');go('s-motion',{fade:true})">알림 받기</button>
+  <button class="link" data-b="48" style="color:#57546a" onclick="signupDone(false);go('s-motion',{fade:true})">나중에 할게요</button>
 </section>
 
 <!-- 00-07 나이 확인 -->
@@ -3112,6 +3131,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <div class="c4-pop">
       <p class="t">요청을 취소할까요?</p>
       <p class="d">보낸 대화 요청이 사라지고<br>대화 탭의 보낸 요청에서도 빠져요.</p>
+      <p class="n">오늘 쓴 요청 1번은 돌아오지 않아요.</p>
       <div class="bs"><button class="sub" data-act="no">아니요</button><button class="main" data-act="yes">요청 취소</button></div>
     </div>
   </div>
@@ -3173,6 +3193,16 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     </div>
   </div>
 
+  <!-- 신고 확인 (사유 고른 뒤 한 번 더) -->
+  <div class="c4-dim c4-cdim" id="c4RepAsk">
+    <div class="c4-pop">
+      <p class="t">신고할까요?</p>
+      <p class="d">신고하면 대화가 바로 끝나고<br>서로의 구슬이 더 이상 보이지 않아요.</p>
+      <p class="n" id="c4RepAskR"></p>
+      <div class="bs"><button class="sub" data-act="no">취소</button><button class="main warn" data-act="ok">신고하기</button></div>
+    </div>
+  </div>
+
   <!-- 04-12 신고 접수 -->
   <div class="c4-dim c4-cdim" id="c4RepDone">
     <div class="c4-pop">
@@ -3188,7 +3218,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <div class="c4-pop">
       <p class="t" id="c4BlockT">평온 구슬을 차단할까요?</p>
       <p class="d">차단하면 대화가 바로 끝나고<br>광장에서도 서로 보이지 않아요.<br>상대에게는 알리지 않아요.</p>
-      <div class="bs"><button class="main" data-act="ok">확인</button></div>
+      <div class="bs"><button class="sub" data-act="no">취소</button><button class="main warn" data-act="ok">차단하기</button></div>
     </div>
   </div>
 
@@ -3330,6 +3360,15 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       <div class="ob-reasons" id="obReasons"></div>
       <p class="ob-note">신고하면 이 구슬은 바로 보이지 않고<br>나에게 대화를 요청할 수도 없어요</p>
       <button class="ob-warn" id="obReportGo" disabled>신고하기</button>
+    </div>
+  </div>
+  <!-- 신고 확인 (사유 고른 뒤 한 번 더) -->
+  <div class="ob-pdim" id="obRepAsk">
+    <div class="ob-pop">
+      <p class="pt">신고할까요?</p>
+      <p class="pd">신고하면 이 구슬은 광장에서 바로 사라지고<br>나에게 대화를 요청할 수도 없어요.</p>
+      <p class="pd" id="obRepAskR" style="margin-top:10px;font-size:12px;color:#737083"></p>
+      <div class="pb"><button class="no" data-act="no">취소</button><button class="warn" data-act="ok">신고하기</button></div>
     </div>
   </div>
   <!-- 03-07 신고 접수됨 -->
@@ -4525,6 +4564,11 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <p class="pd">이 기기에서는 로그아웃됐어요.<br>내가 한 게 아니라면 다시 로그인해 주세요.</p>
   <button class="btn-pop" onclick="closeDup()">확인</button>
 </div></div>
+<div id="termsDoc" class="dim" onclick="if(event.target===this)this.classList.remove('show')"><div class="pop">
+  <p class="pt">(선택) 알림 수신 동의</p>
+  <p class="pd">대화 요청이 왔을 때, 요청이 수락됐을 때, 정한 일기 쓰는 시간에 알림을 보내요.<br>동의하지 않아도 마음구슬을 모두 쓸 수 있고, 설정에서 언제든 바꿀 수 있어요.</p>
+  <button class="btn-pop" onclick="document.getElementById('termsDoc').classList.remove('show')">확인</button>
+</div></div>
 <div id="loginFail">로그인을 끝내지 못했어요. 다시 시도해 주세요.</div>
 <button id="sndBtn" aria-label="소리 끄기" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z" fill="currentColor" fill-opacity=".15"/><g class="w"><path d="M15 9.2a4 4 0 0 1 0 5.6"/><path d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/></g><g class="x"><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></g></svg></button>
 <button id="scnBtn" onclick="openScn()" aria-label="시나리오">시나리오</button>
@@ -4626,6 +4670,7 @@ document.querySelectorAll('#scn button[data-s]').forEach(b=>b.onclick=()=>{
   toast('로그인 버튼을 눌러 보세요');
 });
 function jumpTo(id){ // 바로 그 화면으로 (기록 정리)
+  navSettle(true);
   document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));
   document.getElementById(id).classList.remove('hidden'); hist.length=0; if(id!=='s-splash') hist.push('s-splash'); cur=id; runShow(id);
 }
@@ -4644,32 +4689,83 @@ function loginWith(){
 const THIS_YEAR=new Date().getFullYear();
 const wheel=document.getElementById('wheel');
 for(let y=1940;y<=THIS_YEAR;y++){ const p=document.createElement('p'); p.textContent=y+'년'; wheel.appendChild(p); }
-let ageYear=2002, wIdx=2002-1940, wOff=0;
-const ROWS=THIS_YEAR-1940+1, wheelBox=wheel.parentElement;
-function wheelRender(anim){
-  wheel.style.transition=anim?'transform .35s cubic-bezier(.22,1,.36,1)':'none';
-  wheel.style.transform=`translateY(${-wIdx*52+wOff}px)`;
-  const center=wIdx-Math.round(wOff/52);
-  [...wheel.children].forEach((p,j)=>{const d=Math.abs(j-center);p.classList.toggle('on',d===0);p.classList.toggle('n1',d===1);p.classList.toggle('n2',d===2);});
-  ageYear=1940+Math.max(0,Math.min(ROWS-1,center));
+/* 2026-12-29 사용성 테스트(8명 모두 가장 불편): 2002 에서 시작하고 한 번에 한 칸(가끔 두 칸)씩만 움직임, 스크롤·끌기 안 됨
+   → 1995 에서 시작 · 마우스 휠/트랙패드는 그대로 따라 움직이다 멈추면 가까운 칸에 붙음 · 끌면 따라오고 놓으면 관성으로 미끄러진 뒤 칸에 붙음 · 칸을 누르면 그 칸으로.
+   wPos = 맨 위(1940년)에서 내려간 거리(px). 모양(52px 줄, 가운데 강조)은 그대로 */
+const WROW=52, AGE_START=1995;
+let ageYear=AGE_START, wPos=(AGE_START-1940)*WROW, wAnim=0, wWheelT=0;
+const ROWS=THIS_YEAR-1940+1, wheelBox=wheel.parentElement, WMAX=(ROWS-1)*WROW;
+const wClamp=p=>Math.max(0,Math.min(WMAX,p));
+function wheelRender(){
+  // 끄는 중엔 끝에서 살짝 늘어나게(고무줄), 그 밖엔 끝에 맞춤
+  const p=wPos<0?wPos/3:wPos>WMAX?WMAX+(wPos-WMAX)/3:wPos;
+  wheel.style.transition='none';
+  wheel.style.transform=`translateY(${-p}px)`;
+  const center=Math.max(0,Math.min(ROWS-1,Math.round(p/WROW)));
+  [...wheel.children].forEach((el,j)=>{const d=Math.abs(j-center);el.classList.toggle('on',d===0);el.classList.toggle('n1',d===1);el.classList.toggle('n2',d===2);});
+  ageYear=1940+center;
   document.getElementById('ageTag').textContent='만 '+(THIS_YEAR-ageYear)+'세';
 }
-function setWheel(y){ wIdx=y-1940; wOff=0; wheelRender(false); }
-function snapWheel(extra=0){ wIdx=Math.max(0,Math.min(ROWS-1,wIdx-Math.round(wOff/52)+extra)); wOff=0; wheelRender(true); }
+let wEndT=0;
+function wStop(){ cancelAnimationFrame(wAnim); wAnim=0; clearTimeout(wEndT); }
+/* to 까지 미끄러지듯(ease-out) 움직임 */
+function wGlide(to,ms){
+  wStop(); to=wClamp(to);
+  const from=wPos, t0=performance.now(), dur=ms||Math.max(220,Math.min(900,Math.abs(to-from)*1.6));
+  if(Math.abs(to-from)<0.5){ wPos=to; wheelRender(); return; }
+  const step=()=>{ const k=Math.min(1,(performance.now()-t0)/dur), e=1-Math.pow(1-k,3);
+    wPos=from+(to-from)*e; wheelRender(); wAnim=k<1?requestAnimationFrame(step):0; if(!wAnim) clearTimeout(wEndT); };
+  wAnim=requestAnimationFrame(step);
+  wEndT=setTimeout(()=>{ if(!wAnim) return; cancelAnimationFrame(wAnim); wAnim=0; wPos=to; wheelRender(); },dur+80); // rAF 가 멈춘 탭에서도 칸에 맞춰 끝남
+}
+const wSnapTo=i=>wGlide(Math.max(0,Math.min(ROWS-1,i))*WROW);
+function setWheel(y){ wStop(); wPos=(y-1940)*WROW; wheelRender(); }
+function snapWheel(extra=0){ wSnapTo(Math.round(wClamp(wPos)/WROW)+extra); }
+const wScale=()=>stage.getBoundingClientRect().height/stage.offsetHeight||1;
 let wDrag=null;
-wheelBox.addEventListener('pointerdown',e=>{ wDrag={y:e.clientY,t:performance.now(),v:0,moved:false}; wheelBox.setPointerCapture(e.pointerId); });
-wheelBox.addEventListener('pointermove',e=>{ if(!wDrag) return; const sc=stage.getBoundingClientRect().height/stage.offsetHeight||1;
-  const dy=(e.clientY-wDrag.y)/sc; const now=performance.now(); wDrag.v=dy/Math.max(1,now-wDrag.t); wDrag.t=now; wDrag.y=e.clientY;
-  if(Math.abs(dy)>0.5) wDrag.moved=true; wOff+=dy; wheelRender(false); });
-wheelBox.addEventListener('pointerup',e=>{ if(!wDrag) return; const d=wDrag; wDrag=null;
-  if(!d.moved){ // 눌러서 고르기
-    const r=wheelBox.getBoundingClientRect(); const sc=r.height/wheelBox.offsetHeight||1; const yIn=(e.clientY-r.top)/sc;
-    snapWheel(Math.round((yIn-139)/52)); return; }
-  snapWheel(-Math.round(d.v*6)); });
-wheelBox.addEventListener('pointercancel',()=>{wDrag=null;snapWheel();});
-wheelBox.addEventListener('wheel',e=>{ e.preventDefault(); snapWheel(e.deltaY>0?1:-1); },{passive:false});
+wheelBox.addEventListener('pointerdown',e=>{
+  if(e.button>0) return;
+  wStop(); clearTimeout(wWheelT);
+  wDrag={id:e.pointerId,y0:e.clientY,y:e.clientY,p0:wPos,t0:performance.now(),moved:false,s:[[performance.now(),wPos]]};
+  try{ wheelBox.setPointerCapture(e.pointerId); }catch(_){}
+});
+wheelBox.addEventListener('pointermove',e=>{
+  if(!wDrag||e.pointerId!==wDrag.id) return;
+  const dy=(e.clientY-wDrag.y0)/wScale();
+  if(Math.abs(dy)>4) wDrag.moved=true;
+  if(!wDrag.moved) return;
+  wPos=wDrag.p0-dy; wheelRender();
+  const now=performance.now(); wDrag.s.push([now,wPos]); while(wDrag.s.length>2&&now-wDrag.s[0][0]>100) wDrag.s.shift();
+});
+function wRelease(e,cancel){
+  if(!wDrag||(e&&e.pointerId!==wDrag.id)) return; const d=wDrag; wDrag=null;
+  try{ wheelBox.releasePointerCapture(d.id); }catch(_){}
+  if(!d.moved){
+    if(cancel){ snapWheel(); return; }
+    // 눌러서 고르기: 누른 줄로 (가운데 줄 = 위에서 113~165)
+    const r=wheelBox.getBoundingClientRect(), sc=r.height/wheelBox.offsetHeight||1, yIn=(e.clientY-r.top)/sc;
+    wSnapTo(Math.round(wClamp(wPos)/WROW)+Math.round((yIn-139)/WROW)); return;
+  }
+  // 놓을 때 속도(최근 100ms)로 관성 → 멈출 자리를 칸에 맞춰 미끄러짐
+  const now=performance.now(), a=d.s[0], b=d.s[d.s.length-1];
+  const v=(now-b[0]>80||b[0]===a[0])?0:(b[1]-a[1])/(b[0]-a[0]); // px/ms (+ = 아래 해, 큰 년도)
+  const target=wClamp(wPos+v*320);
+  wGlide(Math.round(target/WROW)*WROW, Math.max(260,Math.min(1100,Math.abs(v)*420+260)));
+}
+wheelBox.addEventListener('pointerup',e=>wRelease(e,false));
+wheelBox.addEventListener('pointercancel',e=>wRelease(e,true));
+wheelBox.addEventListener('wheel',e=>{
+  e.preventDefault(); wStop();
+  // 줄 단위(deltaMode 1)·쪽 단위(2)도 px 로. 마우스 휠 한 칸(보통 100) ≈ 한 줄
+  const dy=e.deltaY*(e.deltaMode===1?WROW:e.deltaMode===2?WROW*5:0.52);
+  wPos=wClamp(wPos+dy); wheelRender();
+  clearTimeout(wWheelT); wWheelT=setTimeout(()=>snapWheel(),130);
+},{passive:false});
+/* 키보드: 위/아래 화살표 */
+wheelBox.tabIndex=0;
+wheelBox.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); snapWheel(e.key==='ArrowDown'?1:-1); } });
 function ageNext(){ (THIS_YEAR-ageYear)>=19 ? go('s-noti') : go('s-agelimit'); }
-const AGE_DEFAULT=()=>scenario==='young' ? THIS_YEAR-15 : 2002; // 나이 제한 시나리오: 만 19세 미만으로 맞춰 둠
+const AGE_DEFAULT=()=>scenario==='young' ? THIS_YEAR-15 : AGE_START; // 나이 제한 시나리오: 만 19세 미만으로 맞춰 둠
 /* 오늘(깨어난 상태)로 바로 */
 function goTodayAwake(k,dup){
   if(document.getElementById('s-home')){ // 01 오늘 홈이 생긴 뒤: 깨어난 오늘 = 오늘 홈(01-04)
@@ -4688,33 +4784,67 @@ function goTodayAwake(k,dup){
   if(dup) setTimeout(()=>document.getElementById('dim').classList.add('show'),500);
 }
 function closeDup(){ document.getElementById('dim').classList.remove('show'); scenario='new'; resetToday(); go('s-login',{reset:true}); hist.push('s-splash'); }
-function go(id,opt={}){
-  if(opt.reset){ hist.length=0; resetToday(); resetSignup(); Object.assign(ST,{emo:null,diary:'',diarySaved:false,changes:0,chatGuideSeen:false}); }
-  const from=document.getElementById(cur), to=document.getElementById(id);
-  if(from===to) return;
-  if(!opt.reset) hist.push(cur);
-  to.classList.remove('hidden');
-  const fade = opt.fade||opt.reset;
-  to.classList.add(fade?'fade-in':'enter-right');
-  to.style.zIndex=2; from.style.zIndex=1;
+/* 화면 넘김 정리 (2026-12-29 사용성 테스트: 탭을 빨리 바꾸거나 뒤로를 연달아 누르면 화면이 반쯤 밀린 채 멈춤)
+   - 넘김은 한 번에 하나: 새 넘김 전에 하던 넘김을 바로 끝냄(navSettle) → 지금 화면(cur)만 보이고 넘김 클래스는 모두 지움
+   - 예약해 둔 rAF·타이머는 번호(navTok)로 확인해서 지난 넘김의 것은 아무것도 안 함
+   - 넘기는 중에 사람이 누른 '뒤로'는 무시 (두 번 눌러 두 화면 건너뛰지 않게). 코드가 부르는 back() 은 하던 넘김을 끝내고 바로 실행 */
+const NAV_CLS=['enter-right','leave-left','enter-left','leave-right','fade-in'];
+let navTok=0, navTimer=0, navPend=[];
+function navBusy(){ return !!navTimer; }
+function navSettle(force){
+  if(!navTimer && !force) return;
+  clearTimeout(navTimer); navTimer=0; navTok++;
+  navPend.forEach(s=>{ if(!s) return; s.classList.remove(...NAV_CLS); if(s.id!==cur) s.classList.add('hidden'); });
+  navPend=[];
+}
+function navStart(from,to,inCls,outCls){
+  navSettle();
+  const tok=++navTok;
+  to.classList.remove(...NAV_CLS,'hidden'); from.classList.remove(...NAV_CLS);
+  to.classList.add(inCls);
+  navPend=[from,to];
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    to.classList.remove('enter-right','fade-in');
-    if(!fade) from.classList.add('leave-left');
+    if(tok!==navTok) return;
+    to.classList.remove(inCls);
+    if(outCls && from.id!==cur) from.classList.add(outCls);
   }));
-  setTimeout(()=>{from.classList.add('hidden');from.classList.remove('leave-left');},400);
-  cur=id; runShow(id);
+  navTimer=setTimeout(()=>{
+    if(tok!==navTok) return;
+    navTimer=0; navPend=[];
+    from.classList.remove(...NAV_CLS); to.classList.remove(...NAV_CLS);
+    if(from.id!==cur) from.classList.add('hidden');
+  },400);
+}
+/* 사람이 뒤로 버튼을 눌러서 불린 back() 인지 */
+function navUserBack(){ const ev=window.event; const t=ev&&ev.isTrusted&&ev.target;
+  return !!(t&&t.closest&&t.closest('.back,[data-set-back],[aria-label="뒤로"],[aria-label="닫기"]')); }
+function go(id,opt={}){
+  if(opt.reset){ hist.length=0; resetToday(); resetSignup(); Object.assign(ST,{emo:null,diary:'',diarySaved:false,changes:0,chatGuideSeen:false}); if(window.userMode) userMode(false); }
+  navSettle();
+  const from=document.getElementById(cur), to=document.getElementById(id);
+  if(!to) return;
+  if(from===to){ to.classList.remove(...NAV_CLS,'hidden'); return; }
+  if(!opt.reset) hist.push(cur);
+  const fade = opt.fade||opt.reset;
+  to.style.zIndex=2; from.style.zIndex=1;
+  cur=id;
+  navStart(from,to,fade?'fade-in':'enter-right',fade?null:'leave-left');
+  runShow(id);
   if(id==='s-motion') runMotion();
   if(id==='s-age') requestAnimationFrame(()=>setWheel(AGE_DEFAULT()));
 }
 /* 지정한 화면까지 되돌아감 (닉네임·약관 뒤로 → 00-04 로그인, 나이 확인 → 00-05 약관, 알림 → 00-07 나이 확인) */
-function backTo(id){ const i=hist.lastIndexOf(id); if(i<0){ back(); return; } hist.length=i+1; back(); }
+function backTo(id){ if(navBusy() && navUserBack()) return; const i=hist.lastIndexOf(id); if(i<0){ back(); return; } hist.length=i+1; back(); }
 function back(){
+  if(navBusy()){ if(navUserBack()) return; navSettle(); }
   const id=hist.pop(); if(!id) return;
   const from=document.getElementById(cur), to=document.getElementById(id);
-  to.classList.remove('hidden'); to.classList.add('enter-left'); to.style.zIndex=1; from.style.zIndex=2;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{to.classList.remove('enter-left');from.classList.add('leave-right');}));
-  setTimeout(()=>{from.classList.add('hidden');from.classList.remove('leave-right');},400);
-  cur=id; runShow(id);
+  if(!to) return;
+  if(from===to){ to.classList.remove(...NAV_CLS,'hidden'); return; }
+  to.style.zIndex=1; from.style.zIndex=2;
+  cur=id;
+  navStart(from,to,'enter-left','leave-right');
+  runShow(id);
 }
 let tt;
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800);}
@@ -4734,9 +4864,11 @@ nick.addEventListener('input',()=>{
 });
 function checkNick(){
   const v=nick.value.trim(), m=document.getElementById('nickMsg');
-  nickOk=/^[가-힣a-zA-Z0-9]{2,10}$/.test(v) && !NICK_TAKEN.includes(v);
+  // 안 되는 이유를 콕 집어: 글자 규칙 / 쓸 수 없는 말(욕설·연락처, parts/05-guard) / 이미 있음
+  const why=window.GUARD?GUARD.nickReason(v,NICK_TAKEN):(/^[가-힣a-zA-Z0-9]{2,10}$/.test(v)?(NICK_TAKEN.includes(v)?'이미 있는 닉네임이에요':''):'2~10자, 한글·영문·숫자만 쓸 수 있어요');
+  nickOk=!why;
   m.classList.toggle('err',!nickOk); nickState(nickOk?'good':'bad');
-  m.textContent = nickOk ? '쓸 수 있는 닉네임이에요' : '쓸 수 없는 닉네임이에요';
+  m.textContent = nickOk ? '쓸 수 있는 닉네임이에요' : why;
   document.getElementById('nickGo').disabled=!nickOk; // 00-04C 에서는 버튼 꺼짐 (시나리오)
 }
 function nickNext(){
@@ -4745,7 +4877,9 @@ function nickNext(){
 
 /* 약관 */
 const terms={req1:false,req2:false,opt:false};
-document.querySelectorAll('#terms .row').forEach(r=>r.addEventListener('click',()=>{
+document.querySelectorAll('#terms .row').forEach(r=>r.addEventListener('click',e=>{
+  const doc=e.target.closest('.chev-hit');
+  if(doc){ openTermsDoc(doc.dataset.doc); return; }   // › 는 본문만 열고 체크는 그대로
   const k=r.dataset.k;
   if(k==='all'){ const all=!(terms.req1&&terms.req2&&terms.opt); terms.req1=terms.req2=terms.opt=all; }
   else terms[k]=!terms[k];
@@ -4755,10 +4889,16 @@ function paintTerms(){
   document.querySelectorAll('#terms .row').forEach(r=>{
     const k=r.dataset.k; const on = k==='all' ? (terms.req1&&terms.req2&&terms.opt) : terms[k];
     r.classList.toggle('off',!on);
+    const tg=r.querySelector('.tg'); if(tg) tg.setAttribute('aria-checked',on);
   });
   document.getElementById('termsGo').disabled=!(terms.req1&&terms.req2);
 }
 
+/* › → 약관 본문. 이용약관·개인정보 처리방침은 06-07 화면(그 탭, 뒤로 → 00-05), 알림 수신은 본문이 따로 없어 안내 팝업 */
+function openTermsDoc(t){
+  if(t!=='noti' && ROUTES['06-07']){ later('06-07',{tab:t}); return; }
+  document.getElementById('termsDoc').classList.add('show');
+}
 /* 시작 모션: 글자 사라짐 → 빈 흰 구슬 → 표정 떠오름 → 오늘 */
 function runMotion(){
   const s=document.getElementById('s-motion');
@@ -5125,7 +5265,7 @@ function wake(){
 function resetSignup(){
   nick.value=''; document.getElementById('nickCount').textContent='0/10'; document.getElementById('nickMsg').textContent=''; nickOk=false;
   nickState(null); document.getElementById('nickGo').disabled=true; document.getElementById('dupBtn').disabled=true;
-  terms.req1=terms.req2=terms.opt=false; paintTerms(); ageYear=2002; failedOnce=false;
+  terms.req1=terms.req2=terms.opt=false; paintTerms(); ageYear=AGE_START; failedOnce=false;
 }
 function resetToday(){
   picked=null; woke=false;
@@ -5181,6 +5321,102 @@ function goTab(k){
 }
 fillTabbars();
 document.addEventListener('DOMContentLoaded',fillTabbars);
+
+</script>
+<script data-part="05-guard">
+/* ===== 공용 글 검사 (연락처·SNS · 욕설) — 대화방, 첫마디, 일기, 닉네임, 대화방 위 일기 카드가 같이 씀 =====
+   GUARD.norm(s)            검사용으로 고친 글 (전각·키캡 숫자, 한글 숫자 → 0-9, 보이지 않는 글자 지움)
+   GUARD.contact(s,recent)  {block, warn, why} — block: 보내면 안 됨, warn: 아이디처럼 보임(경고만)
+                            recent: 내 지난 메시지 배열 (마지막 2개 + 지금 글을 이어 붙여 나눠 보내기도 잡음)
+   GUARD.bad(s)             욕설이면 true
+   GUARD.nickBad(s)         닉네임에 쓸 수 없는 말(욕설·연락처·SNS 이름·전화번호 앞자리)이면 true
+   GUARD.safe(s)            남에게 보여도 되는 글이면 true (연락처·아이디·욕설 없음)
+   확인용: GUARD.test() → 콘솔 표 */
+(function(){
+const KNUM={'공':'0','영':'0','빵':'0','일':'1','이':'2','삼':'3','사':'4','오':'5','육':'6','륙':'6','칠':'7','팔':'8','구':'9'};
+const KN_RE=/[공영빵일이삼사오육륙칠팔구0-9](?:[\s.\-_·,/~|:]*[공영빵일이삼사오육륙칠팔구0-9])*/g;
+function base(s){
+  return String(s||'').replace(/[^\u3131-\u318E\uAC00-\uD7A3]+/g,m=>m.normalize('NFKC')) // 전각 ０-９ → 0-9, ＠ → @ (ㅋㅌ 같은 자모는 그대로)
+    .replace(/[​-‍⁠﻿­]/g,'') // 제로폭 글자
+    .replace(/️|⃣/g,'');                   // 키캡 숫자 0️⃣ → 0
+}
+/* 한글 숫자: 숫자(또는 한글 숫자)만 이어진 덩어리 안에서만 바꿈. 덩어리에 한글 숫자가 섞였고
+   바꾼 숫자가 9개 이상일 때만 바꿔서 "일이 많아서", "오늘 사과" 같은 보통 글은 그대로 둠 */
+function norm(s){
+  return base(s).replace(KN_RE,m=>{
+    if(!/[공영빵일이삼사오육륙칠팔구]/.test(m)) return m;
+    const d=m.replace(/[공영빵일이삼사오육륙칠팔구]/g,c=>KNUM[c]);
+    return (d.match(/\d/g)||[]).length>=9 ? d : m;
+  });
+}
+/* 숫자 덩어리(글자 아닌 것으로만 나뉜 숫자)에서 숫자가 9개 이상 */
+function longDigits(n){
+  const runs=n.match(/\d(?:[^\p{L}\d]*\d)*/gu)||[];
+  return runs.some(r=>(r.match(/\d/g)||[]).length>=9);
+}
+const KW=/(인\s*스\s*타|ㅇㅅㅌ|insta(gram)?|카\s*톡|카\s*카\s*오\s*(톡|아이디|id)|ㅋㅌ|kakao|오픈\s*(채팅|톡|챗)|open\.kakao|텔\s*레\s*그\s*램|telegram|t\.me\/|페이스북|페북|facebook|트위터|twitter|틱톡|tiktok|디스코드|discord|라인\s*(아이디|id)|위챗|wechat|스냅챗|snapchat|아이디\s*(는|은|:|：)|\bid\s*[:：]|\bdm\b|디엠|전번|폰\s*번호|전화\s*번호|번호\s*(줘|알려|남겨|드릴|줄게))/i;
+function contact(s,recent){
+  const raw=String(s||''), n=norm(raw), sq=n.replace(/[\s.\-_·]/g,'');
+  let why='';
+  if(/(\+?82[\s.-]?)?0\d{1,2}[\s.-]?\d{3,4}[\s.-]?\d{4}/.test(n)) why='전화번호';
+  else if(longDigits(n)) why='숫자 9자 이상';
+  else if(/01[016789]\d{7,8}/.test(sq)) why='전화번호';
+  else if(/[a-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}/i.test(n)) why='이메일';
+  else if(/(^|[\s(])@[a-z0-9_.]{2,}/i.test(n)) why='@아이디';
+  else if(KW.test(n)) why='SNS·메신저';
+  if(!why && recent && recent.length){
+    const joined=norm(recent.slice(-2).concat(raw).join(' '));
+    if(longDigits(joined) || /(\+?82[\s.-]?)?0\d{1,2}[\s.-]?\d{3,4}[\s.-]?\d{4}/.test(joined)) why='나눠 보낸 숫자';
+  }
+  if(why) return {block:true,warn:false,why};
+  // 영문+숫자로만 된 아이디처럼 보이는 말(minsu88, minsu.88) → 경고만
+  const id=/(^|[^a-z0-9._])(?=[a-z0-9._]*[a-z])(?=[a-z0-9._]*\d)[a-z0-9][a-z0-9._]{3,}(?![a-z0-9._])/i.test(n);
+  return {block:false,warn:id,why:id?'아이디처럼 보임':''};
+}
+/* 욕설: 띄어쓰기·숫자·기호를 빼고 봄 (씨 발, 씨1발, ㅆㅂ 등) */
+const BAD=/([씨시씌쒸싀ㅆㅅ][이ㅣ]?[발빨팔벌뻘ㅂ]|씨[바빠]|시빠|시바+[알ㄹ라럴]|[씨시]이+바+|씹|ㅆㄹ|병[신싄딱]|븅신|ㅂㅅ|ㅄ|좆|존나|졸라|ㅈㄴ|개새|개색|개세끼|새끼|섹스|썅|ㅅㄲ|지랄|ㅈㄹ|염병|엿먹|닥쳐|꺼져|뒤져|뒈져|죽어|죽여|자살|미친[놈년새]|느금|니애미|애미|애비|fuck|shit|bitch|sibal|tlqkf|ssibal|sex)/i;
+const BAD_SP=/([씨씌쒸ㅆ]\s*[이ㅣ]?\s*[발빨팔벌뻘ㅂ]|ㅅ\s+ㅂ|병\s+신|개\s+새\s*끼)/; // 띄어 쓴 욕
+function bad(s){
+  const n=base(s).toLowerCase();
+  const sq=n.replace(/[^\p{L}\s]/gu,'');          // 숫자·기호 끼우기(씨1발, 씨.발)
+  return BAD.test(n)||BAD.test(sq)||BAD_SP.test(n)||BAD_SP.test(sq);
+}
+const NICK_KW=/(kakao|kakaotalk|insta|telegram|line|dm|카톡|카카오|인스타|텔레|오픈톡|오픈채팅|ㅋㅌ|디엠|전번|번호)/i;
+function nickBad(s){
+  const v=String(s||''), n=norm(v), d=(n.match(/\d/g)||[]).join('');
+  if(bad(v)) return true;
+  if(contact(v).block) return true;
+  if(NICK_KW.test(v)) return true;
+  if(/01[016789]/.test(d)) return true;               // 전화번호 앞자리 (010minsu, 공일공1234)
+  if(/[공영]일[공영]/.test(v)) return true;
+  return false;
+}
+function safe(s){ const c=contact(s); return !c.block && !c.warn && !bad(s); }
+function test(){
+  const T=['공일공 일이삼사 오육칠팔','영일영 1234 5678','공1공 1234 5678','０１０-１２３４-５６７８','0️⃣1️⃣0️⃣ 1️⃣2️⃣3️⃣4️⃣ 5️⃣6️⃣7️⃣8️⃣','ㅋㅌ minsu88','ㅋㅌ','카 톡','카 톡 minsu88','minsu88','minsu.88','일이 많아서 피곤해요','오늘 사과 먹었어요','이 일이 오래 걸렸어','010-1234-5678','공일공일이삼사오육칠팔','2시 30분에 봐요'];
+  const rows=T.map(s=>{ const c=contact(s); return {input:s, norm:norm(s), block:c.block, warn:c.warn, why:c.why}; });
+  const split=contact('5678',['010','1234']); rows.push({input:'010 / 1234 / 5678 (3개로)',norm:'',block:split.block,warn:split.warn,why:split.why});
+  return rows;
+}
+/* 닉네임 이유 (00-04A · 06-10 같이 씀): '' 이면 쓸 수 있음 */
+const NICK_RULE='2~10자, 한글·영문·숫자만 쓸 수 있어요', NICK_BAD='쓸 수 없는 말이 들어 있어요', NICK_DUP='이미 있는 닉네임이에요';
+function nickReason(v,taken){
+  v=String(v||'').trim();
+  if(v&&nickBad(v)) return NICK_BAD;                 // 욕설·연락처가 들어 있으면 그 이유가 먼저 (ㅆㅂ, kakao_minsu 등)
+  if(!/^[가-힣a-zA-Z0-9]{2,10}$/.test(v)) return NICK_RULE;
+  if((taken||[]).some(t=>t.toLowerCase()===v.toLowerCase())) return NICK_DUP;
+  return '';
+}
+/* 글자 수 딱 막기: maxlength 는 한글 조합 중(IME)·붙여넣기·프로그램 입력에서 넘칠 수 있어서 조합이 끝나면 잘라 냄 */
+function limitInput(el,max){
+  if(!el||el._lim) return; el._lim=true;
+  const cut=()=>{ const a=[...el.value]; if(a.length>max){ el.value=a.slice(0,max).join(''); el.dispatchEvent(new Event('input',{bubbles:true})); } };
+  el.addEventListener('input',e=>{ if(!e.isComposing) cut(); });
+  el.addEventListener('compositionend',()=>setTimeout(cut,0));
+}
+['nick','setNkIn'].forEach(id=>limitInput(document.getElementById(id),10));
+window.GUARD={norm,contact,bad,nickBad,nickReason,limitInput,safe,test,NICK_RULE,NICK_BAD,NICK_DUP};
+})();
 
 </script>
 <script data-part="10-home">
@@ -5256,7 +5492,7 @@ window.homeRender=function(anim){
 function weekHTML(k){
   const ti=(new Date().getDay()+6)%7, past=['gippeum','seulpeum','pyeongon','buran','hwanam','seollem'];
   return [...'월화수목금토일'].map((n,i)=>{
-    if(i<ti) return `<div class="d"><div class="c"><span class="hm-mini" style="left:6px;top:6px;width:28px;height:28px"><img src="assets/orb-${past[i]}.svg" alt=""></span></div><span>${n}</span></div>`;
+    if(i<ti && !ST.newUser) return `<div class="d"><div class="c"><span class="hm-mini" style="left:6px;top:6px;width:28px;height:28px"><img src="assets/orb-${past[i]}.svg" alt=""></span></div><span>${n}</span></div>`; // 새 가입자는 지난 날 기록 없음
     if(i===ti) return `<div class="d today"><div class="c today"><span class="hm-mini" style="left:2px;top:2px;width:32px;height:32px"><img src="assets/orb-${k}.svg" alt=""></span></div><span>${n}</span></div>`;
     return `<div class="d"><div class="c"><img class="empty" src="assets/home/empty-day.png" alt=""></div><span>${n}</span></div>`;
   }).join('');
@@ -5506,6 +5742,10 @@ function commit(){ ST.diary=ta.value; ST.diarySaved=true; ST.diaryDraft=''; leav
 $('dySave').onclick=()=>{
   if(len(ta.value)>LIMIT){ ta.focus(); return; }           // 01-22 저장 막힘
   if(!ta.value.trim()){ toast('오늘의 일기를 적어 주세요'); ta.focus(); return; }
+  // 연락처·SNS 검사 (대화방·첫마디와 같은 parts/05-guard): 전화번호·메신저 아이디는 저장 막음, 아이디처럼 보이면 경고만
+  const c=window.GUARD?GUARD.contact(ta.value):{block:false,warn:false};
+  if(c.block){ toast('연락처나 SNS는 일기에 쓸 수 없어요 · 고쳐서 저장해 주세요'); ta.focus(); return; }
+  if(c.warn) toast('아이디처럼 보이는 글이 있어요 · 광장에 올리면 다른 사람이 볼 수 있어요');
   if(edit){ commit(); return; }                              // 01-11 저장 → 01-10
   ta.blur(); $('dyConfirm').classList.add('show');           // 01-08 저장 → 01-09
 };
@@ -5934,7 +6174,9 @@ function chatRender(){
   sec.classList.toggle('off',!on);
   $('ctReqV').textContent=on?'ON':'OFF';
   // 오너 결정(2026-12-28): 요청 ON/OFF 모두 "수락 기다리는 중" (Figma 04-15 의 "수락 완료" 대신)
-  const s=$('ctSent'); s.textContent='수락 기다리는 중'; s.classList.remove('done');
+  const s=$('ctSent'); if(s){ s.textContent='수락 기다리는 중'; s.classList.remove('done'); }
+  // 목록은 상태로 그림 (31-chatroom 의 chatListRender: 받은 요청·대화 중·보낸 요청, 숫자 = 줄 수)
+  if(window.chatListRender) chatListRender($('ctList'));
 }
 function drawSheet(){
   sheet.classList.toggle('off',!draftOn);
@@ -6019,20 +6261,33 @@ function dayLabel(t){
   const d=Math.round((a-b)/DAY); return d===0?'오늘':d===1?'내일':d===-1?'어제':`${new Date(t).getMonth()+1}월 ${new Date(t).getDate()}일`;
 }
 function ago(t){ const m=Math.max(0,Math.round((now()-t)/MIN)); return m<1?'방금':m<60?`${m}분 전`:`${Math.round(m/60)}시간 전`; }
-function left(ms){ const m=Math.max(0,Math.ceil(ms/MIN)); return m>=60?`${Math.floor(m/60)}시간 ${m%60}분`:`${m}분`; }
+function left(ms){ if(ms<=0) return '0분'; const m=Math.max(1,Math.floor(ms/MIN)); return m>=60?`${Math.floor(m/60)}시간 ${m%60}분`:`${m}분`; } // 막 보냈으면 23시간 59분
+/* 광장 구슬의 '1시간 전' 같은 글 → 올린 시각 */
+function agoToTs(label){
+  const m=String(label||'').match(/(\d+)\s*(분|시간|일)/); if(!m) return now()-15*MIN;
+  return now()-(+m[1])*({'분':MIN,'시간':HOUR,'일':DAY}[m[2]]);
+}
 
 /* 내 구슬 글 (일기가 있으면 그 첫 문장) */
 const MY_DEFAULT='퇴근길에 첫눈이 내렸다. 내일이 괜히 기다려진다.';
-const myQuote=()=>((ST.diary||'').trim()||MY_DEFAULT).replace(/\s+/g,' ');
-function myShort(){ const s=myQuote().split(/[.!?。]/)[0].trim(); return `“${s.length>14?s.slice(0,14):s}…”`; }
+/* 남에게 보여도 되는 글만: 광장에 올린(diaryShare) 일기 + 연락처·욕설 검사 통과. 아니면 null (감정만 보여 줌) */
+const safeText=t=>{ t=String(t||'').replace(/\s+/g,' ').trim(); if(!t) return null; return (!window.GUARD||GUARD.safe(t))?t:null; };
+function myQuote(){
+  if(!ST.emo) return MY_DEFAULT;                                   // 주소로 바로 연 미리보기
+  if(ST.diarySaved && ST.diaryShare!==false) return safeText(ST.diary);
+  return null;                                                     // 비공개 일기·감정만 → 글 안 보임
+}
+function myShort(){ const q=myQuote(); if(!q) return `${(EMO_BY(myK())||EMO[0]).n} 구슬`; const s=q.split(/[.!?。]/)[0].trim(); return `“${s.length>14?s.slice(0,14)+'…':s}”`; }
+const emoOnly=k=>`오늘의 마음 · ${(EMO_BY(k)||EMO[0]).n}`;
 
 /* 상대 구슬 속마음 (피그마 글 + 없는 감정은 비슷하게 채움) */
 const PEER={
-  pyeongon:{q:'퇴근하고 따뜻한 차 한 잔.\n오늘은 그걸로 충분했어'},
-  gippeum:{q:'발표 끝나고 혼자 편의점에서\n아이스크림 먹은 게 오늘의 행복'},
-  buran:{q:'내일이 기다려지는데\n자꾸 마음이 떨려'},
-  seulpeum:{q:'오늘 하루가 유난히 길었어\n누가 들어 주면 좋겠다'},
-  hwanam:{q:'지하철에서 발을 밟혔는데\n사과도 못 받았어'},
+  /* 03 구슬 보기(40-orb)의 감정별 글과 같게 — 광장에서 본 글과 여기 글이 달라지지 않게 */
+  pyeongon:{q:'퇴근하고 창문 열어 두고\n차 한 잔 마셨더니\n마음이 잔잔해졌어'},
+  gippeum:{q:'발표 끝나고 혼자\n편의점 아이스크림 먹은 게\n오늘 제일 좋았어'},
+  buran:{q:'내일 발표가 있는데\n자꾸 잘못될 생각만 나'},
+  seulpeum:{q:'오랜만에 연락한 친구가\n답이 없어서 괜히 쓸쓸했어'},
+  hwanam:{q:'회의에서 내 말이 자꾸 끊겨서\n하루 종일 마음이 부글부글했어'},
   seollem:{q:'내일 처음 가 보는 동네에서\n친구를 만나기로 했어\n벌써 두근거려'},
 };
 const REPLIES=['그 마음 알 것 같아요','이야기 들려줘서 고마워요','저도 비슷한 적 있어요!','조금 더 이야기해 줄래요?','그랬군요. 그때 마음이 어땠어요?','듣기만 해도 기분이 좋아져요'];
@@ -6042,30 +6297,53 @@ let replyI=0;
 function seedRooms(){
   const t=now();
   const pStart=t-8*MIN;
-  const room=(k,start,from,list,unread=0)=>({k,start,from,st:'live',unread,msgs:list.map(([me,off,x])=>({me,t:start+off*MIN,x}))});
+  // id = 광장 구슬 id (20-square ORBS) — 차단하면 광장·구슬 보기에서도 이 구슬이 사라짐
+  const room=(id,k,start,from,list,unread=0)=>({id,k,start,from,st:'live',unread,msgs:list.map(([me,off,x])=>({me,t:start+off*MIN,x}))});
+  const s2=t-3*HOUR, s3=t-12*HOUR, s4=t-DAY+35*MIN;
   return [
-    room('pyeongon',pStart,'me',[[0,1,'저도 오늘 첫눈 봤어요!\n어디서 보셨어요?'],[1,3,'퇴근길 버스에서요.\n창밖이 하얘서 한참 봤어요!'],[0,3,'내일 기다려지는 일이 있나 봐요'],[1,4,'오랜만에 친구 만나요.\n그래서 더 설렜나 봐요'],[0,6,'좋겠다. 저는 첫눈 보면서\n그냥 마음이 차분해졌어요'],[1,7,'저는 들떠서 잠이 안 올 것 같아요']]),
-    room('gippeum',t-3*HOUR,'peer',[[0,0,'오늘 발표 끝나고 편의점 아이스크림 먹었어요'],[1,60,'저도 오늘 첫눈 보고 하루가 괜찮아졌어요'],[0,120,'역시 설렘 구슬님이 뭘 좀 아시네요! 대화가 잘 통해요']]),
-    room('seulpeum',t-12*HOUR,'me',[[1,0,'오늘 어떤 하루였어요?'],[0,60,'오늘 하루가 너무 길었어요. 들어 줘서 고마워요']],1),
-    room('hwanam',t-DAY+35*MIN,'me',[[0,0,'지하철에서 발을 밟혔는데 사과도 못 받았어요'],[1,1,'헐 저라도 화났을 거예요 ㅠㅠ'],[0,2,'공감해주셔서 덕분에 웃겼어요 ㅋㅋㅋ']],1),
+    room('o5','pyeongon',pStart,'me',[[0,1,'저도 오늘 첫눈 봤어요!\n어디서 보셨어요?'],[1,3,'퇴근길 버스에서요.\n창밖이 하얘서 한참 봤어요!'],[0,3,'내일 기다려지는 일이 있나 봐요'],[1,4,'오랜만에 친구 만나요.\n그래서 더 설렜나 봐요'],[0,6,'좋겠다. 저는 첫눈 보면서\n그냥 마음이 차분해졌어요'],[1,7,'저는 들떠서 잠이 안 올 것 같아요']]),
+    room('o12','gippeum',s2,'peer',[[0,150,'오늘 발표 끝나고 편의점 아이스크림 먹었어요'],[1,158,'저도 오늘 첫눈 보고 하루가 괜찮아졌어요'],[0,165,'역시 설렘 구슬님이 뭘 좀 아시네요! 대화가 잘 통해요']]),
+    room('o6','seulpeum',s3,'me',[[1,690,'오늘 어떤 하루였어요?'],[0,700,'오늘 하루가 너무 길었어요. 들어 줘서 고마워요']],1),
+    room('o18','hwanam',s4,'peer',[[0,1390,'지하철에서 발을 밟혔는데 사과도 못 받았어요'],[1,1392,'헐 저라도 화났을 거예요 ㅠㅠ'],[0,1398,'공감해주셔서 덕분에 웃겼어요 ㅋㅋㅋ']],1),
   ];
 }
-const defaultSent=()=>({k:'gippeum',q:PEER.gippeum.q,first:'발표 고생 많았어요!\n저도 오늘 작은 일 하나로 하루가 괜찮아졌어요',at:now()-2*MIN,status:'wait'});
+/* 미리보기(04-03 등 주소로 바로 열기)용 보낸 요청. 대화 탭은 실제로 보낸 것만 보여 줌 */
+const defaultSent=()=>({id:'o25',k:'gippeum',q:PEER.gippeum.q,qAt:now()-HOUR,first:'좋은 일 있었나 봐요',at:now()-2*MIN,status:'wait'});
 function seed(force){
   if(force||!ST.chat_rooms) ST.chat_rooms=seedRooms();
-  if(force||!ST.chat_recv) ST.chat_recv=[{k:'buran',first:'저도 내일이 기다려지는데 조금 떨려요.',at:now()-5*MIN}];
-  if(force||ST.chat_sent===undefined) ST.chat_sent=defaultSent();
-  if(ST.chat_left===undefined) ST.chat_left=3;
+  if(force||!ST.chat_recv) ST.chat_recv=[{id:'o0',k:'buran',q:'시험 결과 기다리는 중이라\n하루 종일 손에 일이 안 잡혀',first:'안녕하세요! 오늘 마음이 저랑 비슷한 것 같아서 요청했어요.',at:now()-5*MIN}];
+  // 보낸 요청: 여러 개 (배열). 예전 값(객체|null)도 받아 줌
+  if(force||ST.chat_sent===undefined||ST.chat_sent===null) ST.chat_sent=[];
+  else if(!Array.isArray(ST.chat_sent)) ST.chat_sent=[ST.chat_sent];
+  if(ST.chat_left===undefined) ST.chat_left=5;
   if(!ST.chat_warn) ST.chat_warn=0;
   if(!ST.chat_blocked) ST.chat_blocked=[];
+  ST.chat_rooms.forEach(r=>{ if(!r.id) r.id='p-'+r.k; });
+  ST.chat_recv.forEach(x=>{ if(!x.id) x.id='p-'+x.k; });
 }
 seed();
-const roomOf=k=>ST.chat_rooms.find(r=>r.k===k);
-function ensureRoom(k){
-  let r=roomOf(k);
-  if(!r){ r=seedRooms().find(x=>x.k===k)||{k,start:now(),from:'me',st:'live',unread:0,msgs:[]}; ST.chat_rooms.unshift(r); }
+const seedId=k=>({pyeongon:'o5',gippeum:'o12',seulpeum:'o6',hwanam:'o18'})[k]||('p-'+k);
+const roomOf=x=>ST.chat_rooms.find(r=>r.id===x)||ST.chat_rooms.find(r=>r.k===x);
+function ensureRoom(x,k){
+  let r=roomOf(x);
+  if(!r){
+    const sd=seedRooms();
+    r=sd.find(s=>s.id===x)||(!k&&sd.find(s=>s.k===x))||{id:EMO_BY(x)?seedId(x):x,k:k||(EMO_BY(x)?x:'pyeongon'),start:now(),from:'me',st:'live',unread:0,msgs:[]};
+    ST.chat_rooms.unshift(r);
+  }
   return r;
 }
+const sentOf=id=>ST.chat_sent.find(x=>x.id===id);
+/* 신고·차단: 대화방·받은 요청·보낸 요청에서 빼고, 광장·구슬 보기에서 숨기고, 설정 차단 목록(06-02)에 넣음 */
+function blockPerson(id,k,how){
+  ST.chat_rooms=ST.chat_rooms.filter(r=>r.id!==id);
+  ST.chat_recv=ST.chat_recv.filter(x=>x.id!==id);
+  ST.chat_sent=ST.chat_sent.filter(x=>x.id!==id);
+  if(!ST.chat_blocked.includes(id)) ST.chat_blocked.push(id);
+  ST.sqHidden=ST.sqHidden||[]; if(!ST.sqHidden.includes(id)) ST.sqHidden.push(id);
+  if(window.setBlock && !(ST.set_blocked||[]).some(b=>b.id===id)) setBlock(k,how,id);
+}
+window.chatBlock=blockPerson;
 const remain=r=>r.start+DAY-now();
 const isOver=r=>r.st==='peerLeft'||remain(r)<=0;
 
@@ -6087,16 +6365,19 @@ function btns(el,list){
   el.innerHTML=''; list.forEach(([t,cls,fn])=>{ const b=document.createElement('button'); b.className=cls; b.textContent=t; b.onclick=fn; el.appendChild(b); });
 }
 function renderReq(){
-  const {mode}=RQ; const d=RQ.d||(mode==='recv'?ST.chat_recv[0]:ST.chat_sent)||{k:'gippeum'};
+  const {mode}=RQ; const d=RQ.d||(mode==='recv'?ST.chat_recv[0]:ST.chat_sent[0])||{k:'gippeum'}; RQ.d=d;
   const k=d.k, e=EMO_BY(k)||EMO[1];
   rq.className='screen '+mode; closeDim($('c4Cancel'));
   orbIn($('c4RqOrb'),k,130);
   $('c4RqDot').style.background=e.c; $('c4RqEmo').textContent=e.n;
   rq.querySelectorAll('.c4-spk').forEach((s,i)=>{ if(i===2||i===3) s.style.background=e.c; });
-  $('c4RqQuote').textContent=`“${(d.q||PEER[k].q)}”`;
-  $('c4RqAgo').textContent=(mode==='recv'?'10분 전':'15분 전')+' · 익명';
+  const pq=d.q===''?null:safeText(d.q||PEER[k].q);
+  $('c4RqQuote').textContent=pq?`“${(d.q||PEER[k].q)}”`:emoOnly(k);
+  // 보낸 요청: 광장에서 본 그 구슬의 올린 시각 · 받은 요청: 요청이 온 시각
+  $('c4RqAgo').textContent=ago(mode==='recv'?(d.at||now()):(d.qAt||d.at||now()))+' · 익명';
   $('c4RqFirst').textContent=d.first||'';
   $('c4RqMine').textContent=myShort();
+  rq.querySelector('.c4-rq-card .mine em').textContent=myQuote()?'내 구슬':'내'; // 비공개면 "내 불안 구슬에서 보낸 요청"
   $('c4RqMineTail').textContent=mode==='recv'?'에 온 요청':'에서 보낸 요청';
   const T={wait:'대화를 요청했어요',ok:'대화가 시작됐어요',gone:'요청이 조용히 사라졌어요',recv:'대화 요청이 왔어요'};
   $('c4RqTitle').textContent=T[mode];
@@ -6110,32 +6391,34 @@ function renderReq(){
     recv:'수락하면 지금부터 24시간 동안 대화할 수 있어요<br>거절해도 상대에게 알리지 않아요'}[mode];
   const B=$('c4RqBtns');
   if(mode==='wait') btns(B,[['요청 취소','sub',()=>openDim($('c4Cancel'))],['광장으로','main',toSquare]]);
+  const id=d.id||seedId(k);
   if(mode==='ok') btns(B,[['대화하러 가기','main',()=>{
-    const r=ensureRoom(k); r.start=now(); r.st='live'; r.from='peer'; r.q=d.q; r.msgs=[{me:true,t:now(),x:d.first||''}].filter(m=>m.x);
-    if(ST.chat_sent&&ST.chat_sent.k===k) ST.chat_sent=null;
-    roomFromReq(k);
+    const r=ensureRoom(id,k); r.k=k; r.start=now(); r.st='live'; r.from='peer'; r.q=d.q; r.unread=0; r.msgs=[{me:true,t:r.start,x:d.first||''}].filter(m=>m.x);
+    ST.chat_sent=ST.chat_sent.filter(x=>x.id!==id);
+    roomFromReq(id);
   }]]);
-  if(mode==='gone') btns(B,[['광장 둘러보기','main',()=>{ if(ST.chat_sent&&ST.chat_sent.status==='gone') ST.chat_sent=null; toSquare(); }]]);
+  if(mode==='gone') btns(B,[['광장 둘러보기','main',()=>{ ST.chat_sent=ST.chat_sent.filter(x=>!(x.id===id&&x.status==='gone')); toSquare(); }]]);
   if(mode==='recv') btns(B,[['거절하기','sub',()=>{
-    ST.chat_recv=ST.chat_recv.filter(x=>x!==d&&x.k!==k); goList('거절했어요 · 상대에겐 알리지 않아요');
+    ST.chat_recv=ST.chat_recv.filter(x=>x!==d&&x.id!==id); goList('거절했어요 · 상대에겐 알리지 않아요');
   }],['수락하기','main',()=>{
-    ST.chat_recv=ST.chat_recv.filter(x=>x!==d&&x.k!==k);
-    const r=ensureRoom(k); r.start=now(); r.st='live'; r.from='me'; r.unread=0; r.msgs=[{me:false,t:now(),x:d.first||''}];
-    roomFromReq(k);
+    ST.chat_recv=ST.chat_recv.filter(x=>x!==d&&x.id!==id);
+    const r=ensureRoom(id,k); r.k=k; r.start=now(); r.st='live'; r.from='me'; r.unread=0; r.msgs=[{me:false,t:r.start,x:d.first||''}].filter(m=>m.x);
+    roomFromReq(id);
   }]]);
 }
 $('c4RqX').onclick=()=>{ if(RQ.mode==='recv'){ if(hist.length) back(); else goList(); } else toSquare(); };
 $('c4Cancel').onclick=e=>{
   const a=e.target.dataset.act;
   if(e.target===e.currentTarget||a==='no') closeDim($('c4Cancel'));
-  if(a==='yes'){ ST.chat_sent=null; ST.chat_left=Math.min(5,(ST.chat_left||0)+1); closeDim($('c4Cancel')); goList(); }
+  // 요청은 보내는 순간 1번 쓴 것 — 취소해도 돌아오지 않음 (거절·무응답도 마찬가지)
+  if(a==='yes'){ const d=RQ.d; ST.chat_sent=ST.chat_sent.filter(x=>x!==d&&!(d&&x.id===d.id)); closeDim($('c4Cancel')); goList('요청을 취소했어요'); }
 };
 ON_SHOW['s-chat-req']=renderReq;
 
 /* ===== 대화방 ===== */
 const room=$('s-chat-room'), msgsEl=$('c4Msgs'), inp=$('c4In');
 let RK='pyeongon', timer=null, typingT=null;
-function openRoom(k,opt){ RK=k; const r=ensureRoom(k); r.unread=0; show('s-chat-room',opt); }
+function openRoom(x,opt){ const r=ensureRoom(x); RK=r.id; r.unread=0; show('s-chat-room',opt); }
 /* 요청 화면에서 대화방으로 넘어가면 뒤로 가기에 요청 화면이 남지 않게 */
 function roomFromReq(k){ openRoom(k); const i=hist.lastIndexOf('s-chat-req'); if(i>=0) hist.splice(i,1); }
 function msgHTML(r,m,isNew){
@@ -6159,7 +6442,7 @@ function renderBar(){
 }
 function renderRoom(){
   const r=ensureRoom(RK); const k=r.k;
-  [ 'c4MoreDim','c4RepDim','c4RepDone','c4Block','c4Leave','c4Warn' ].forEach(id=>closeDim($(id)));
+  [ 'c4MoreDim','c4RepDim','c4RepAsk','c4RepDone','c4Block','c4Leave','c4Warn' ].forEach(id=>closeDim($(id)));
   clearTimeout(typingT);
   orbIn($('c4HdOrb'),k,36);
   $('c4HdName').textContent=`${NAME(k)}과 나누는 중`;
@@ -6170,11 +6453,15 @@ function renderRoom(){
   $('c4EndD').innerHTML=`${NAME(k)}과 마음을 나눴어요<br>대화방은 곧 닫혀요`;
   orbIn($('c4EndA'),myK(),44); orbIn($('c4EndB'),k,44);
   const fromMe=r.from!=='peer';
-  const fromQ=fromMe?`“${myQuote()}”`:`“${(r.q||PEER[k].q).replace(/\n/g,' ')}”`;
+  // 비공개 일기는 절대 안 보임 · 공개 글도 연락처·욕설이 있으면 감정만
+  const txt=fromMe?myQuote():(r.q===''?null:safeText(r.q||PEER[k].q));
+  const fromQ=txt?`“${txt}”`:emoOnly(fromMe?myK():k);
   let h=`<div class="c4-intro"><p class="nt">연락처나 SNS는 나누지 않는 게 안전해요</p>
     <div class="c4-from">${orbHTML(fromMe?myK():k,26)}<span>${fromMe?'내 구슬에서 시작된 대화':NAME(k)+'에서 시작된 대화'}<b>${esc(fromQ)}</b></span></div></div>
     <p class="c4-chip">${dayLabel(r.start)} ${fmt(r.start)} · 대화 시작</p><div class="c4-list" id="c4List2">`;
-  r.msgs.forEach(m=>{ h+=msgHTML(r,m); });
+  r.msgs.sort((a,b)=>a.t-b.t);
+  let prev=r.start;
+  r.msgs.forEach(m=>{ if(m.t-prev>=30*MIN) h+=gapChip(m.t); prev=m.t; h+=msgHTML(r,m); });
   h+='</div>';
   if(r.st==='peerLeft') h+='<div class="c4-sys"><b>상대가 대화를 끝냈어요</b><small>이 대화는 더 이상 이어갈 수 없어요</small></div>';
   msgsEl.innerHTML=h;
@@ -6185,16 +6472,12 @@ function renderRoom(){
   timer=setInterval(()=>{ if(cur!=='s-chat-room'){ clearInterval(timer); return; } renderBar(); },10000);
 }
 ON_SHOW['s-chat-room']=renderRoom;
+/* 30분 넘게 비면 그 사이에 시각 줄 (시간 순서가 한눈에) */
+const gapChip=t=>`<p class="c4-chip c4-gap">${dayLabel(t)} ${fmt(t)}</p>`;
 
-/* 연락처·SNS 감지 */
-function hasContact(s){
-  const digits=(s.match(/\d/g)||[]).length;
-  if(/(\+?82[\s.-]?)?0\d{1,2}[\s.-]?\d{3,4}[\s.-]?\d{4}/.test(s)) return true;
-  if(digits>=9&&/\d[\d\s.-]{8,}\d/.test(s)) return true;
-  if(/[a-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}/i.test(s)) return true;
-  if(/(^|[\s(])@[a-z0-9_.]{2,}/i.test(s)) return true;
-  return /(인스타|insta(gram)?|카톡|카카오\s*톡|카카오\s*(아이디|id)|kakao|오픈\s*채팅|open\.kakao|텔레그램|telegram|t\.me\/|페이스북|facebook|트위터|twitter|틱톡|tiktok|디스코드|discord|라인\s*(아이디|id)|아이디\s*(는|은|:|：)|\bid\s*[:：]|\bdm\b|디엠)/i.test(s);
-}
+/* 연락처·SNS 감지: 공용 GUARD (parts/05-guard.js) — 한글·전각·키캡 숫자, 나눠 보내기, ㅋㅌ/카 톡 */
+const checkContact=(s,recent)=>window.GUARD?GUARD.contact(s,recent):{block:false,warn:false};
+const ID_WARN='아이디처럼 보이는 글이 있어요 · 연락처나 SNS는 나누지 않는 게 안전해요';
 function append(r,m){
   const list=$('c4List2'); if(!list) return;
   const tmp=document.createElement('div'); tmp.innerHTML=msgHTML(r,m,true); list.appendChild(tmp.firstChild);
@@ -6203,20 +6486,23 @@ function append(r,m){
 function send(){
   const r=roomOf(RK); if(!r||isOver(r)) return;
   const x=inp.value.trim(); if(!x) return;
-  if(hasContact(x)){ ST.chat_warn++; inp.blur(); openDim($('c4Warn')); return; }
-  const m={me:true,t:now(),x}; r.msgs.push(m); append(r,m); inp.value='';
+  const c=checkContact(x,r.msgs.filter(m=>m.me).map(m=>m.x));
+  if(c.block){ ST.chat_warn++; inp.blur(); openDim($('c4Warn')); return; }
+  if(c.warn) toast(ID_WARN);
+  const last=r.msgs[r.msgs.length-1];
+  const m={me:true,t:Math.max(now(),last?last.t+1:0),x}; r.msgs.push(m); append(r,m); inp.value='';
   // 상대 답장 (프로토타입용)
   clearTimeout(typingT);
   const k=r.k;
   typingT=setTimeout(()=>{
-    if(cur!=='s-chat-room'||RK!==k||isOver(r)) return;
+    if(cur!=='s-chat-room'||RK!==r.id||isOver(r)) return;
     const list=$('c4List2'); const t=document.createElement('div');
     t.innerHTML=`<div class="c4-m new" id="c4Typing">${orbHTML(k,28)}<p class="bb c4-typing" style="background:${TINT[k]}"><i></i><i></i><i></i></p></div>`;
     list.appendChild(t.firstChild); msgsEl.scrollTo({top:msgsEl.scrollHeight,behavior:'smooth'});
     typingT=setTimeout(()=>{
       const ty=$('c4Typing'); if(ty) ty.remove();
-      if(cur!=='s-chat-room'||RK!==k||isOver(r)) return;
-      const rm={me:false,t:now(),x:REPLIES[replyI++%REPLIES.length]}; r.msgs.push(rm); append(r,rm);
+      if(cur!=='s-chat-room'||RK!==r.id||isOver(r)) return;
+      const rm={me:false,t:Math.max(now(),m.t+1),x:REPLIES[replyI++%REPLIES.length]}; r.msgs.push(rm); append(r,rm);
     },1400);
   },700);
 }
@@ -6242,16 +6528,24 @@ function drawReport(){
 function openReport(sel=-1){ repSel=sel; drawReport(); openDim($('c4RepDim')); }
 $('c4RepOpts').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; repSel=+b.dataset.i; drawReport(); };
 $('c4RepDim').onclick=e=>{ if(e.target===e.currentTarget){ closeDim(e.currentTarget); openDim($('c4MoreDim')); } };
-$('c4RepGo').onclick=()=>{ if(repSel<0) return; closeDim($('c4RepDim')); openDim($('c4RepDone')); };
+/* 사유 고른 뒤 한 번 더 묻기 (신고할까요? 취소/신고하기) */
+$('c4RepGo').onclick=()=>{ if(repSel<0) return; closeDim($('c4RepDim')); $('c4RepAskR').textContent=`사유 · ${REASONS[repSel]}`; openDim($('c4RepAsk')); };
+$('c4RepAsk').onclick=e=>{
+  const a=e.target.dataset.act;
+  if(e.target===e.currentTarget||a==='no'){ closeDim($('c4RepAsk')); openDim($('c4RepDim')); return; }
+  if(a==='ok'){ closeDim($('c4RepAsk')); openDim($('c4RepDone')); }
+};
 function endRoom(how){
-  const k=RK; ST.chat_rooms=ST.chat_rooms.filter(r=>r.k!==k);
-  if(how!=='left'&&!ST.chat_blocked.includes(k)) ST.chat_blocked.push(k);
+  const r=roomOf(RK), id=r?r.id:RK, k=r?r.k:RK;
+  if(how==='left') ST.chat_rooms=ST.chat_rooms.filter(x=>x.id!==id);
+  else blockPerson(id,k,how==='reported'?'신고 후 차단':'대화에서 차단');
   return k;
 }
-$('c4RepDone').onclick=e=>{ if(e.target.dataset.act==='ok'){ const k=endRoom('reported'); goList(`${NAME(k)}을 차단했어요`); } };
+$('c4RepDone').onclick=e=>{ if(e.target.dataset.act==='ok'){ const k=endRoom('reported'); goList(`신고했어요 · ${NAME(k)}은 더 이상 보이지 않아요`); } };
 $('c4Block').onclick=e=>{
-  if(e.target===e.currentTarget){ closeDim(e.currentTarget); return; }
-  if(e.target.dataset.act==='ok'){ const k=endRoom('blocked'); goList(`${NAME(k)}을 차단했어요`); }
+  const a=e.target.dataset.act;
+  if(e.target===e.currentTarget||a==='no'){ closeDim($('c4Block')); return; }
+  if(a==='ok'){ const k=endRoom('blocked'); goList(`${NAME(k)}을 차단했어요`); }
 };
 $('c4Leave').onclick=e=>{
   const a=e.target.dataset.act;
@@ -6270,30 +6564,42 @@ function item(k,nm,ms,rt,attr){
     <span class="tx"><span class="nm">${nm}</span><span class="ms">${esc(ms)}</span></span><span class="rt">${rt}</span></button>`;
 }
 function group(t,rows){ return `<div class="ct-group"><p class="ct-gt">${t}<b>${rows.length}</b></p><div class="ct-card">${rows.join('<i class="ct-div"></i>')}</div></div>`; }
-function renderList(){
-  const live=ST.chat_rooms.filter(r=>!isOver(r)||r.st==='peerLeft');
+/* 목록은 상태(ST)로만 그림 — 대화 탭(s-chat, 30-chat 의 #ctList)과 이 변형 화면이 같은 함수를 씀. 숫자 = 줄 수 */
+function listHTML(){
+  const live=ST.chat_rooms.filter(r=>!isOver(r)||r.st==='peerLeft').sort((a,b)=>{
+    const la=(a.msgs[a.msgs.length-1]||{t:a.start}).t, lb=(b.msgs[b.msgs.length-1]||{t:b.start}).t; return lb-la; });
   const recv=ST.chat_recv, sent=ST.chat_sent;
-  const empty=!live.length&&!recv.length&&!sent;
-  lst.classList.toggle('empty',empty);
-  $('c4LReqV').textContent=ST.chatReq===false?'OFF':'ON';
   let h='';
   if(recv.length) h+=group('받은 요청',recv.map((x,i)=>item(x.k,NAME(x.k),x.first,`<span class="tm">${ago(x.at)}</span>`,`data-recv="${i}"`)));
   if(live.length) h+=group('대화 중',live.map(r=>{
-    const m=r.msgs[r.msgs.length-1]||{me:false,x:'',t:r.start};
+    const m=r.msgs[r.msgs.length-1]||{me:false,x:'대화가 시작됐어요',t:r.start};
     const nm=NAME(r.k)+(r.unread?`<i class="ct-new">${r.unread}</i>`:'');
-    return item(r.k,nm,(m.me?'나: ':'')+m.x.replace(/\n/g,' '),`<span class="tm">${ago(m.t)}</span>`,`data-room="${r.k}"`);
+    return item(r.k,nm,(m.me?'나: ':'')+m.x.replace(/\n/g,' '),`<span class="tm">${ago(m.t)}</span>`,`data-room="${esc(r.id)}"`);
   }));
-  if(sent){
-    const B={wait:['수락 기다리는 중',''],ok:['수락 완료',' done'],gone:['사라짐','']}[sent.status]||['',''];
-    h+=group('보낸 요청',[item(sent.k,NAME(sent.k),`“${sent.first.replace(/\n/g,' ')}”`,`<span class="ct-badge${B[1]}">${B[0]}</span>`,'data-sent="1"')]);
-  }
-  $('c4List').innerHTML=h;
+  if(sent.length) h+=group('보낸 요청',sent.map((x,i)=>{
+    const B={wait:['수락 기다리는 중',''],ok:['수락 완료',' done'],gone:['사라짐','']}[x.status]||['',''];
+    return item(x.k,NAME(x.k),`“${(x.first||'').replace(/\n/g,' ')}”`,`<span class="ct-badge${B[1]}">${B[0]}</span>`,`data-sent="${i}"`);
+  }));
+  return {h, empty:!live.length&&!recv.length&&!sent.length};
 }
-$('c4List').onclick=e=>{
+function listClick(e){
   const b=e.target.closest('.ct-item'); if(!b) return;
   if(b.dataset.recv!==undefined) showReq('recv',ST.chat_recv[+b.dataset.recv]);
   else if(b.dataset.room) openRoom(b.dataset.room);
-  else if(b.dataset.sent) showReq(ST.chat_sent.status,ST.chat_sent);
+  else if(b.dataset.sent!==undefined){ const x=ST.chat_sent[+b.dataset.sent]; if(x) showReq(x.status,x); }
+}
+function renderList(){
+  const L=listHTML();
+  lst.classList.toggle('empty',L.empty);
+  $('c4LReqV').textContent=ST.chatReq===false?'OFF':'ON';
+  $('c4List').innerHTML=L.h;
+}
+$('c4List').onclick=listClick;
+/* 대화 탭(30-chat)이 부름: 같은 목록을 그 화면 #ctList 에 그림 */
+window.chatListRender=el=>{
+  if(!el) return; const L=listHTML();
+  el.innerHTML=L.empty?'<div class="c4-none" style="padding:120px 8px 0;text-align:center;color:#57546a;font-size:14px;line-height:1.6"><b style="display:block;font-size:17px;color:var(--ink);margin-bottom:6px">아직 나눈 마음이 없어요</b>광장에서 마음이 닿는 구슬에게<br>대화를 요청해 보세요</div>':L.h;
+  el.onclick=listClick;
 };
 $('c4LReq').onclick=()=>{ goTab('chat'); if(window.openChatSheet) setTimeout(openChatSheet,420); };
 $('c4EmptyGo').onclick=toSquare;
@@ -6331,15 +6637,25 @@ function drawFirst(){
   $('c4FGo').disabled=!v.trim();
   $('c4FLeft').textContent=`${ST.chat_left} / 5`;
 }
+/* o = 광장에서 누른 그 구슬 {id,k,q,t} — 03 → 04-02 → 04-03 → 대화 탭 → 대화방까지 같은 글·시각 */
+const cleanQ=q=>String(q||'').replace(/[“”"]/g,'').trim();
 function openFirst(o={}){
+  const k=o.k||'gippeum', id=o.id||null;
+  if(id&&ST.chat_blocked.includes(id)){ toast('차단한 구슬에게는 요청할 수 없어요'); return; }
+  if(id){
+    const s0=sentOf(id); if(s0&&s0.status==='wait'){ toast('이미 대화를 요청한 구슬이에요'); showReq('wait',s0); return; }
+    const r0=ST.chat_rooms.find(r=>r.id===id&&!isOver(r)); if(r0){ toast('이미 대화 중인 구슬이에요'); openRoom(id); return; }
+  }
   if((ST.chat_left||0)<=0){ openNoLeft(); return; }
-  const k=o.k||'gippeum';
-  F={k,q:o.q||o.quote||PEER[k].q,chips:CHIPS[k]||CHIPS_ANY,chip:-1};
+  const hasQ=o.q!==undefined||o.quote!==undefined;
+  const q=hasQ?cleanQ(o.q!==undefined?o.q:o.quote):PEER[k].q;
+  F={k,id,q,qAt:o.t?agoToTs(o.t):(o.qAt||now()-15*MIN),chips:CHIPS[k]||CHIPS_ANY,chip:-1};
   $('c4FName').textContent=NAME(k);
   orbIn($('c4FOrb'),k,28);
-  $('c4FQuote').textContent=`“${F.q.replace(/\n/g,' ')}”`;
+  const sq=q?safeText(q):null;
+  $('c4FQuote').textContent=sq?`“${sq}”`:emoOnly(k);
   if(o.text!==undefined) $('c4FText').value=o.text;
-  else if(k==='gippeum'&&!o.chips){ F.chip=0; $('c4FText').value='발표 고생 많았어요!\n저도 오늘 작은 일 하나로 하루가 괜찮아졌어요'; }
+  else if(!o.chips){ F.chip=0; $('c4FText').value=F.chips[0]; }   // 고른 칩 = 입력창 글 (그대로)
   else $('c4FText').value='';
   drawFirst(); openDim($('c4FirstDim'));
 }
@@ -6348,15 +6664,19 @@ $('c4Chips').onclick=e=>{
   if(F.chip===i){ F.chip=-1; } else { F.chip=i; $('c4FText').value=F.chips[i]; }
   drawFirst();
 };
-$('c4FText').oninput=()=>{ const v=$('c4FText').value; if(F.chip>=0&&!v.startsWith(F.chips[F.chip])) F.chip=-1; drawFirst(); };
+$('c4FText').oninput=()=>{ const v=$('c4FText').value; if(F.chip>=0&&v!==F.chips[F.chip]) F.chip=-1; drawFirst(); };
 $('c4FirstDim').onclick=e=>{ if(e.target===e.currentTarget) closeDim(e.currentTarget); };
 $('c4FGo').onclick=()=>{
   const x=$('c4FText').value.trim(); if(!x) return;
-  if(hasContact(x)){ ST.chat_warn++; toast('연락처나 SNS는 보낼 수 없어요'); return; }
+  const c=checkContact(x);
+  if(c.block){ ST.chat_warn++; toast('연락처나 SNS는 보낼 수 없어요'); return; }
   if((ST.chat_left||0)<=0){ closeDim($('c4FirstDim')); openNoLeft(); return; }
-  ST.chat_left--;
-  ST.chat_sent={k:F.k,q:F.q,first:x,at:now(),status:'wait'};
-  showReq('wait',ST.chat_sent);
+  ST.chat_left--;   // 보내는 순간 1번 씀 (취소·거절·무응답이어도 돌아오지 않음)
+  const id=F.id||('p-'+F.k+'-'+now());
+  const d={id,k:F.k,q:F.q,qAt:F.qAt,first:x,at:now(),status:'wait'};
+  ST.chat_sent=ST.chat_sent.filter(s=>s.id!==id); ST.chat_sent.unshift(d);
+  showReq('wait',d);
+  if(c.warn) setTimeout(()=>toast(ID_WARN),400);
 };
 /* 04-25 오늘 요청 다 씀 */
 function openNoLeft(){
@@ -6371,32 +6691,44 @@ $('c4NoLeft').onclick=e=>{ if(e.target===e.currentTarget||e.target.dataset.act==
 const R=ROUTES;
 R['04-01']=()=>openWho();
 R['04-02']=o=>openFirst(o||{});
-R['04-03']=o=>{ if(o&&o.k) ST.chat_sent={k:o.k,q:o.q||PEER[o.k].q,first:o.first||'',at:now(),status:'wait'}; if(!ST.chat_sent) ST.chat_sent=defaultSent(); ST.chat_sent.status='wait'; showReq('wait',ST.chat_sent); };
-R['04-04']=o=>{ if(!ST.chat_sent||(o&&o.k)) R['04-03'](o); ST.chat_sent.status='ok'; showReq('ok',ST.chat_sent); };
-R['04-05']=o=>{ if(!ST.chat_sent||(o&&o.k)) R['04-03'](o); ST.chat_sent.status='gone'; ST.chat_sent.at=now()-DAY; showReq('gone',ST.chat_sent); };
+/* 보낸 요청 하나 고르기: id 가 오면 그것, 감정만 오면 그 감정의 것, 없으면 미리보기용 하나 만듦 */
+function pickSent(o){
+  let d=o&&o.id?sentOf(o.id):null;
+  if(!d&&o&&o.k) d=ST.chat_sent.find(x=>x.k===o.k);
+  if(!d&&o&&o.k){ d={id:o.id||seedId(o.k)+'-s',k:o.k,q:o.q!==undefined?cleanQ(o.q):PEER[o.k].q,qAt:o.t?agoToTs(o.t):now()-HOUR,first:o.first||CHIPS[o.k][0],at:now(),status:'wait'}; ST.chat_sent.unshift(d); }
+  if(!d) d=ST.chat_sent[0];
+  if(!d){ d=defaultSent(); ST.chat_sent.unshift(d); }
+  return d;
+}
+R['04-03']=o=>{ const d=pickSent(o); d.status='wait'; showReq('wait',d); };
+R['04-04']=o=>{ const d=pickSent(o); d.status='ok'; showReq('ok',d); };
+R['04-05']=o=>{ const d=pickSent(o); d.status='gone'; d.at=now()-DAY; showReq('gone',d); };
 R['04-06']=o=>{
-  const d=o&&o.k?{k:o.k,q:o.q||PEER[o.k].q,first:o.first||'',at:now()}:(ST.chat_recv.find(x=>x.k===(o&&o.k))||{k:'pyeongon',q:PEER.pyeongon.q,first:'저도 오늘 첫눈 봤어요! 어디서 보셨어요?',at:now()-10*MIN});
+  const d=(o&&o.id&&ST.chat_recv.find(x=>x.id===o.id))||(o&&o.k&&ST.chat_recv.find(x=>x.k===o.k))
+    ||(o&&o.k?{id:o.id||seedId(o.k)+'-r',k:o.k,q:o.q||PEER[o.k].q,first:o.first||'저도 오늘 그런 마음이었어요. 이야기 나눠요.',at:now()-10*MIN}
+    :(ST.chat_recv[0]||{id:'p-pyeongon-r',k:'pyeongon',q:PEER.pyeongon.q,first:'저도 오늘 첫눈 봤어요! 어디서 보셨어요?',at:now()-10*MIN}));
   showReq('recv',d);
 };
-const roomK=o=>(o&&o.k)||'pyeongon';
-const fresh=k=>{ const r=ensureRoom(k); if(r.st!=='live'||isOver(r)){ const s=seedRooms().find(x=>x.k===k); if(s){ Object.assign(r,s); } else { r.st='live'; r.start=now(); } } return r; };
-R['04-07']=o=>{ fresh(roomK(o)); openRoom(roomK(o)); };
-R['04-08']=o=>{ const r=fresh(roomK(o)); const sh=r.start-(now()-DAY+58*MIN); r.start-=sh; r.msgs.forEach(m=>m.t-=sh); openRoom(r.k); };
-R['04-09']=o=>{ const r=fresh(roomK(o)); const sh=r.start-(now()-DAY-MIN); r.start-=sh; r.msgs.forEach(m=>m.t-=sh); openRoom(r.k); };
+/* 대화방 고르기: id 가 오면 그것, 감정만 오면 그 감정의 방 */
+const roomK=o=>{ if(o&&o.id&&roomOf(o.id)) return o.id; const k=(o&&o.k)||'pyeongon'; const r=ST.chat_rooms.find(x=>x.k===k); return r?r.id:seedId(k); };
+const fresh=id=>{ const r=ensureRoom(id); if(r.st!=='live'||isOver(r)){ const s=seedRooms().find(x=>x.id===r.id); if(s){ Object.assign(r,s); } else { r.st='live'; r.start=now(); } } return r; };
+R['04-07']=o=>{ const r=fresh(roomK(o)); openRoom(r.id); };
+R['04-08']=o=>{ const r=fresh(roomK(o)); const sh=r.start-(now()-DAY+58*MIN); r.start-=sh; r.msgs.forEach(m=>m.t-=sh); openRoom(r.id); };
+R['04-09']=o=>{ const r=fresh(roomK(o)); const sh=r.start-(now()-DAY-MIN); r.start-=sh; r.msgs.forEach(m=>m.t-=sh); openRoom(r.id); };
 R['04-10']=o=>{ R['04-07'](o); setTimeout(()=>openDim($('c4MoreDim')),60); };
 R['04-11']=o=>{ R['04-07'](o); setTimeout(()=>openReport(2),60); };
 R['04-12']=o=>{ R['04-07'](o); setTimeout(()=>openDim($('c4RepDone')),60); };
 R['04-13']=o=>{ R['04-07'](o); setTimeout(()=>openDim($('c4Block')),60); };
-R['04-16']=()=>{ ST.chat_rooms=[]; ST.chat_recv=[]; ST.chat_sent=null; goList(); };
-R['04-19']=o=>{ const k=roomK(o); ST.chat_rooms=ST.chat_rooms.filter(r=>r.k!==k); if(!ST.chat_blocked.includes(k)) ST.chat_blocked.push(k); goList(`${NAME(k)}을 차단했어요`); };
+R['04-16']=()=>{ ST.chat_rooms=[]; ST.chat_recv=[]; ST.chat_sent=[]; goList(); };
+R['04-19']=o=>{ const r=ensureRoom(roomK(o)); blockPerson(r.id,r.k,'대화에서 차단'); goList(`${NAME(r.k)}을 차단했어요`); };
 R['04-20']=o=>{ R['04-07'](o); setTimeout(()=>openDim($('c4Leave')),60); };
 R['04-21']=o=>{ R['04-03'](o); setTimeout(()=>openDim($('c4Cancel')),60); };
 R['04-22']=()=>{ ST.chat_recv=[]; goList('거절했어요 · 상대에겐 알리지 않아요'); };
-R['04-23']=o=>{ const r=fresh(roomK(o)); r.st='peerLeft'; openRoom(r.k); };
+R['04-23']=o=>{ const r=fresh(roomK(o)); r.st='peerLeft'; openRoom(r.id); };
 R['04-24']=o=>{ R['04-07'](o); setTimeout(()=>{ inp.value='제 인스타 아이디는 @snow_day 예요'; openDim($('c4Warn')); },60); };
 R['04-25']=()=>{ ST.chat_left=0; openNoLeft(); };
 /* 대화 탭 목록 줄에서 바로: 받은 요청/대화방/보낸 요청 */
-window.chatOpenRoom=k=>openRoom(k);
+window.chatOpenRoom=x=>openRoom(x);
 
 /* 확인용: ?c4=04-07 */
 const q=new URLSearchParams(location.search);
@@ -6529,12 +6861,13 @@ $('obLike').onclick=()=>{
   toast('공감을 보냈어요');
 };
 // 대화 요청하기 → 04-02
-$('obTalk').onclick=()=>{ const e=deck[idx]; later('04-02',{k:e.k,id:e.id,who:e.who}); };
+// 누른 그 구슬의 글·시각을 그대로 넘김 (04-02 → 04-03 → 대화 탭 → 대화방까지 같은 글)
+$('obTalk').onclick=()=>{ const e=deck[idx]; later('04-02',{k:e.k,id:e.id,who:e.who,q:hasText(e)?(e.q||'').replace(/[“”]/g,''):'',t:e.t}); };
 
 /* 시트 · 팝업 */
 const dim=$('obDim'), more=$('obMore'), rep=$('obReport');
 function openMore(){ rep.classList.remove('show'); dim.classList.add('show'); requestAnimationFrame(()=>more.classList.add('show')); }
-function openReport(){ more.classList.remove('show'); reason=null; drawReasons(); dim.classList.add('show'); requestAnimationFrame(()=>rep.classList.add('show')); }
+function openReport(keep){ more.classList.remove('show'); if(keep!==true) reason=null; drawReasons(); dim.classList.add('show'); requestAnimationFrame(()=>rep.classList.add('show')); }
 function closeSheets(){ more.classList.remove('show'); rep.classList.remove('show'); dim.classList.remove('show'); }
 $('obMoreBtn').onclick=openMore;
 dim.onclick=e=>{ if(e.target!==dim) return; if(rep.classList.contains('show')) openMore(); else closeSheets(); }; // 03-06 딤 → 03-05, 03-05 딤 → 닫기
@@ -6547,14 +6880,26 @@ function drawReasons(){
   $('obReasons').querySelectorAll('button').forEach(b=>b.onclick=()=>{ reason=+b.dataset.i; drawReasons(); });
   $('obReportGo').disabled=reason===null;
 }
+// 사유 고른 뒤 "신고할까요?" 한 번 더 (취소 → 사유 시트로)
 $('obReportGo').onclick=()=>{
   if(reason===null) return;
-  const id=deck[idx].id; if(!ST.orb_reported.includes(id)) ST.orb_reported.push(id);
-  closeSheets(); setTimeout(()=>$('obDone').classList.add('show'),200);
+  $('obRepAskR').textContent='사유 · '+REASONS[reason];
+  closeSheets(); setTimeout(()=>$('obRepAsk').classList.add('show'),200);
+};
+$('obRepAsk').onclick=e=>{
+  const a=e.target.dataset&&e.target.dataset.act;
+  if(e.target===e.currentTarget||a==='no'){ $('obRepAsk').classList.remove('show'); openReport(true); return; }
+  if(a==='ok'){
+    const id=deck[idx].id; if(!ST.orb_reported.includes(id)) ST.orb_reported.push(id);
+    $('obRepAsk').classList.remove('show'); setTimeout(()=>$('obDone').classList.add('show'),150);
+  }
 };
 $('obDoneOk').onclick=()=>{
   $('obDone').classList.remove('show');
-  const id=deck[idx].id; ST.sqHidden=ST.sqHidden||[]; if(!ST.sqHidden.includes(id)) ST.sqHidden.push(id);
+  const e=deck[idx], id=e.id;
+  // 신고 = 광장·구슬 보기·대화 탭에서 빼고 차단 목록(06-02)에 넣음 (31-chatroom chatBlock)
+  if(window.chatBlock) chatBlock(id,e.k,'신고 후 차단');
+  else { ST.sqHidden=ST.sqHidden||[]; if(!ST.sqHidden.includes(id)) ST.sqHidden.push(id); }
   toSquare();
 };
 
@@ -6576,9 +6921,9 @@ $('obBgc').onclick=()=>{
 function closeOrb(){ if(hist.length) back(); else toSquare(); }
 document.querySelectorAll('.orb-scr [data-close]').forEach(b=>b.onclick=closeOrb);
 
-ON_SHOW['s-orb']=()=>{ closeSheets(); $('obDone').classList.remove('show'); justSent=false; draw(); };
+ON_SHOW['s-orb']=()=>{ closeSheets(); $('obDone').classList.remove('show'); $('obRepAsk').classList.remove('show'); justSent=false; draw(); };
 function openOrb(o,then){
-  pickEntry(o); justSent=false; closeSheets(); $('obDone').classList.remove('show');
+  pickEntry(o); justSent=false; closeSheets(); $('obDone').classList.remove('show'); $('obRepAsk').classList.remove('show');
   if(cur!=='s-orb') go('s-orb'); else draw();
   if(then) setTimeout(then,cur==='s-orb'?420:0);
 }
@@ -6843,7 +7188,7 @@ function glowDim(h,R){
    표정 섞기(render.swift faceW): 기본 눈 = wN, 눈썹·입·볼 = wN+wS, 꾹 감은 눈 > < = wS, 나선 눈·물결 입 = wD (바뀔 때 60ms 겹침) */
 const NS='http://www.w3.org/2000/svg';
 const SPIRAL='M10.7757 10.3245L11.1957 10.1545L11.6757 10.0545L12.1957 10.0445L12.7357 10.1345L13.2757 10.3245L13.8057 10.6245L14.2957 11.0345L14.7357 11.5345L15.0857 12.1445L15.3557 12.8245L15.4957 13.5745L15.5257 14.3645L15.4057 15.1845L15.1457 16.0045L14.7457 16.7945L14.1957 17.5345L13.5157 18.1945L12.7057 18.7545L11.7857 19.1845L10.7757 19.4745L9.70573 19.5945L8.59573 19.5445L7.47573 19.3045L6.37573 18.8745L5.33573 18.2645L4.38573 17.4645L3.55573 16.5045L2.87573 15.3945L2.36573 14.1545L2.04573 12.8245L1.95573 11.4245L2.08573 10.0045L2.44573 8.58452L3.04573 7.20452L3.87573 5.92452L4.91573 4.75452L6.15573 3.75452L7.56573 2.94452L9.11573 2.36452L10.7757 2.02452L12.4957 1.95452L14.2457 2.15452L15.9657 2.64452L17.6157 3.41452L19.1457 4.45452L20.5157 5.74452L21.6957 7.26452L22.6257 8.97452L23.2857 10.8445L23.6557 12.8245L23.6957 14.8745L23.4157 16.9345L22.8057 18.9545L21.8657 20.8845L20.6157 22.6645L19.0757 24.2445L17.2757 25.5945L15.2657 26.6445L13.0857 27.3845L10.7757 27.7745';
-const SPIRAL_C=[12.824,14.862], SPIRAL_ROT=-150.02, EYE_C=[[46.797,65.005],[82.877,65.005]];  // 그림 가운데 · 기본 회전 · 눈 자리 (130 기준)
+const SPIRAL_C=[12.824,14.862], SPIRAL_ROT=-150.02, EYE_C=[[45.797,64.005],[83.877,64.005]];  // 그림 가운데 · 기본 회전 · 눈 자리 (130 기준)
 const WAVY='M1.43001 3.055C3.38001 0.888333 5.33001 0.888333 7.28001 3.055C9.23001 5.22167 11.18 5.22167 13.13 3.055C15.08 0.888333 17.03 0.888333 18.98 3.055C20.93 5.22167 22.88 5.22167 24.83 3.055', WAVY_AT=[51.87,90.54];
 const SQUINT=['M38.99 57.2L53.29 65L38.99 72.8','M90.99 57.2L76.7 65L90.99 72.8'];  // 눈 꾹 감음 > < (Figma 찌그러짐 표정)
 const PUPIL={seollem:'#4B2560',gippeum:'#512E14',pyeongon:'#153F33',seulpeum:'#2A254A',hwanam:'#511A1A',buran:'#3A2E6E'};
@@ -6868,8 +7213,8 @@ function kit(h){
   const k=rim?(+rim.getAttribute('r'))/64.35:vb.width/208, cx=rim?+rim.getAttribute('cx'):104*k, cy=rim?+rim.getAttribute('cy'):96.2*k;
   const g=mk('g',{class:'pk-face',transform:`translate(${(cx-65*k).toFixed(4)} ${(cy-65*k).toFixed(4)}) scale(${k.toFixed(5)})`,'pointer-events':'none'});
   const line={fill:'none',stroke:col,'stroke-linecap':'round','stroke-linejoin':'round'};
-  const sp=mk('g',{opacity:0}), eyes=EYE_C.map(()=>{ const e=mk('path',Object.assign({d:SPIRAL,'stroke-width':3.9},line)); sp.appendChild(e); return e; });
-  sp.appendChild(mk('path',Object.assign({d:WAVY,'stroke-width':2.86,transform:`translate(${WAVY_AT[0]} ${WAVY_AT[1]})`},line)));
+  const sp=mk('g',{opacity:0}), eyes=EYE_C.map(()=>{ const e=mk('path',Object.assign({d:SPIRAL,'stroke-width':4.2},line)); sp.appendChild(e); return e; });
+  sp.appendChild(mk('path',Object.assign({d:WAVY,'stroke-width':3.5,transform:`translate(${WAVY_AT[0]} ${WAVY_AT[1]})`},line)));
   const sq=mk('g',{opacity:0}); SQUINT.forEach(d=>sq.appendChild(mk('path',Object.assign({d,'stroke-width':3.3},line))));
   g.append(sp,sq);
   const ex=svg.querySelector('g[id$="표정"]');
@@ -7137,7 +7482,8 @@ const FIG_TEXT={'2026-12-07':'비가 와서 그런지 하루 종일 마음이 �
   '2026-12-12':'늦잠 자고 산책까지 하니 기분이 좋다.','2026-12-13':'내일 발표 생각에 잠이 잘 안 온다.'};
 /* 2026년 11월은 한 달 쉰 달 (기록 없음) → 리포트 05-06 기록 없는 달 · 05-07 기록 없는 주 를 볼 수 있게 */
 const GAP=['2026-11-01','2026-11-30'];
-const START='2026-10-01'; // 이 날부터 기록이 있음 (이전 달로는 못 감)
+const START_DEMO='2026-10-01'; // 이 날부터 기록이 있음 (이전 달로는 못 감)
+const S0=()=>ST.newUser?TK():START_DEMO; // 새로 가입한 사람(ST.newUser)은 오늘부터 — 지난 날 예시 기록 없음
 
 /* 오늘: ?recToday=YYYY-MM-DD 또는 ?rec=demo|empty 면 피그마 날짜(12월 16일) */
 let TODAY=new Date(); TODAY.setHours(0,0,0,0);
@@ -7162,7 +7508,7 @@ function rec(k){
     const at=ST.home_diaryAt?new Date(ST.home_diaryAt):null;
     return {k:ST.emo, text:ST.diarySaved?(ST.diary||''):'', at, today:true};
   }
-  if(k>TK()||k<START) return null;
+  if(k>TK()||k<S0()) return null;
   if(k>=GAP[0]&&k<=GAP[1]) return null;
   let e;
   if(k in FIG) e=FIG[k];
@@ -7171,7 +7517,7 @@ function rec(k){
   const h=hash(k+'t'); const at=parse(k); at.setHours(18+(h%5),(h>>>4)%60);
   return {k:e, text:FIG_TEXT[k]||SAMPLE[e][(h>>>9)%2], at, s1:(h>>>3)%6, s2:(h>>>6)%3};
 }
-const status=k=>k===TK()?'today':(k>TK()?'fut':(k<START?'pre':'past'));
+const status=k=>k===TK()?'today':(k>TK()?'fut':(k<S0()?'pre':'past'));
 
 /* ---------- 05-01 캘린더 ---------- */
 if(!ST.rec_ym) ST.rec_ym=TK().slice(0,7);
@@ -7181,7 +7527,7 @@ function calRender(){
   const first=ymDate(ST.rec_ym), y=first.getFullYear(), m=first.getMonth();
   const days=new Date(y,m+1,0).getDate();
   $('rcMonth').textContent=`${y}년 ${m+1}월`;
-  $('rcPrev').disabled=ST.rec_ym<=START.slice(0,7);
+  $('rcPrev').disabled=ST.rec_ym<=S0().slice(0,7);
   $('rcNext').disabled=ST.rec_ym>=TK().slice(0,7);
   const box=$('rcDays'); box.innerHTML='';
   const lead=first.getDay(), cells=Math.ceil((lead+days)/7)*7;
@@ -7233,7 +7579,7 @@ $('rcPrev').onclick=()=>moveMonth(-1);
 $('rcNext').onclick=()=>moveMonth(1);
 function moveMonth(n){
   const d=ymDate(ST.rec_ym); d.setMonth(d.getMonth()+n);
-  const ym=key(d).slice(0,7); if(ym<START.slice(0,7)||ym>TK().slice(0,7)) return;
+  const ym=key(d).slice(0,7); if(ym<S0().slice(0,7)||ym>TK().slice(0,7)) return;
   ST.rec_ym=ym;
   if(ym===TK().slice(0,7)) ST.rec_sel=TK();
   else { // 그 달 마지막 기록 날
@@ -7256,8 +7602,8 @@ const addD=(d,n)=>{ const x=new Date(d); x.setDate(x.getDate()+n); return x; };
 const monOf=d=>addD(d,-((d.getDay()+6)%7));
 const thisMon=()=>key(monOf(TODAY));
 const mdot=d=>`${d.getMonth()+1}.${d.getDate()}`;
-const minYm=()=>START.slice(0,7), maxYm=()=>TK().slice(0,7);
-const minWk=()=>key(monOf(parse(START))), maxWk=()=>thisMon();
+const minYm=()=>S0().slice(0,7), maxYm=()=>TK().slice(0,7);
+const minWk=()=>key(monOf(parse(S0()))), maxWk=()=>thisMon();
 const orbS=k=>`<span class="ob"><img src="assets/intro-${k}.svg" alt=""></span>`;
 function monthWeeks(ym){ const f=ymDate(ym), l=new Date(f.getFullYear(),f.getMonth()+1,0), out=[]; for(let w=monOf(f);w<=l;w=addD(w,7)) out.push(w); return out; }
 const overlaps=(mk,ym)=>[...Array(7)].some((_,i)=>key(addD(parse(mk),i)).slice(0,7)===ym);
@@ -7685,7 +8031,10 @@ function closePop(){ dim.classList.remove('show'); }
 dim.onclick=e=>{ if(e.target===dim && dimFn) dimFn(); };
 
 /* ---------- 06-01 설정 ---------- */
-function avHTML(){ return ST.set_photo?`<img class="ph" src="${ST.set_photo}" alt="">`:'<img class="orb" src="assets/settings/orb-profile.svg" alt="">'; }
+/* 기본 프로필 구슬: 예시 데이터는 시안대로 설렘 구슬, 새로 가입한 사람(ST.newUser)은 오늘 감정 구슬(아직 안 골랐으면 잠든 구슬) */
+function myOrb(){ if(!ST.newUser) return null; return ST.emo&&EMO_BY(ST.emo)?{src:`assets/orb-${ST.emo}.svg`,cls:'emo'}:{src:'assets/orb-sleep.svg',cls:'sleep'}; }
+function avHTML(){ if(ST.set_photo) return `<img class="ph" src="${ST.set_photo}" alt="">`; const o=myOrb();
+  return o?`<img class="orb ${o.cls}" src="${o.src}" alt="">`:'<img class="orb" src="assets/settings/orb-profile.svg" alt="">'; }
 function timeTxt(n){ return `${n.ap?'오후':'오전'} ${n.h}:${pad(n.m)}`; }
 function boingOn(){ try{ return localStorage.getItem('mg.boing')!=='off'; }catch(e){ return true; } } // 기본 켜짐 (오너 12-29)
 function setRender(){
@@ -7731,11 +8080,14 @@ function blkRender(){
 function unblock(i){
   const b=ST.set_blocked[i];
   pop({kind:'alert', t:`${b.n} 차단을 풀까요?`, d:'다시 광장에서 서로 보이고<br>대화를 요청할 수 있어요.<br>지난 대화는 돌아오지 않아요.',
-    btns:[['확인','main',()=>{ ST.set_blocked.splice(i,1); closePop(); blkRender(); }]], dim:closePop});
+    btns:[['확인','main',()=>{ ST.set_blocked.splice(i,1);
+      if(b.id){ ST.sqHidden=(ST.sqHidden||[]).filter(x=>x!==b.id); ST.chat_blocked=(ST.chat_blocked||[]).filter(x=>x!==b.id); } // 광장에 다시 보임
+      closePop(); blkRender(); }]], dim:closePop});
 }
-window.setBlock=(k,how)=>{
+/* id = 광장 구슬 id (31-chatroom chatBlock 이 넘김). 풀면 광장에 다시 보임 */
+window.setBlock=(k,how,id)=>{
   const e=EMO_BY(k), d=today();
-  ST.set_blocked.unshift({k, n:(e?e.n:'')+' 구슬', d:`${d.getMonth()+1}월 ${d.getDate()}일 · ${how||'대화에서 차단'}`});
+  ST.set_blocked.unshift({k, id:id||null, n:(e?e.n:'')+' 구슬', d:`${d.getMonth()+1}월 ${d.getDate()}일 · ${how||'대화에서 차단'}`});
 };
 
 /* ---------- 06-05 일기 쓰기 알림 시간 (휠) ---------- */
@@ -7808,7 +8160,11 @@ $('setLvChk').onclick=()=>{ lvOk=!lvOk; lvPaint(); };
 $('setLvStay').onclick=setBack;
 $('setLvGo').onclick=()=>{
   if(!lvOk){ toast('위 내용을 확인했는지 체크해 주세요'); return; }
-  go('s-set-bye',{fade:true}); hist.length=0;
+  // 마지막 확인 (2026-12-29 사용성 테스트: 체크 + 한 번 탭으로 바로 탈퇴됨). 시안·메모에 문구가 없어 '정말 탈퇴할까요? 되돌릴 수 없어요'
+  pop({t:'정말 탈퇴할까요?', d:'되돌릴 수 없어요', btns:[
+    ['취소','sub',closePop],
+    ['탈퇴','warn',()=>{ closePop(); go('s-set-bye',{fade:true}); hist.length=0; }],
+  ], dim:closePop});
 };
 $('setByeGo').onclick=()=>{ Object.assign(ST,DEF()); go('s-splash',{reset:true}); };
 
@@ -7831,9 +8187,11 @@ nkIn.addEventListener('keydown',e=>{ if(e.key==='Enter' && !$('setNkDup').disabl
 function nkCheck(){
   const v=nkIn.value.trim(), m=$('setNkMsg');
   let err='';
-  if(!/^[가-힣a-zA-Z0-9]{2,10}$/.test(v)) err='2~10자 한글·영문·숫자만 쓸 수 있어요';
-  else if(v===nickOf()) err='지금 쓰고 있는 닉네임이에요';
-  else if(TAKEN.includes(v)) err='이미 누가 쓰고 있는 닉네임이에요';
+  // 이유를 콕 집어 알려 줌: 글자 규칙 / 쓸 수 없는 말(욕설·연락처) / 이미 있음 (05-guard nickReason)
+  if(v===nickOf()) err='지금 쓰고 있는 닉네임이에요';
+  else if(window.GUARD) err=GUARD.nickReason(v,TAKEN);
+  else if(!/^[가-힣a-zA-Z0-9]{2,10}$/.test(v)) err='2~10자, 한글·영문·숫자만 쓸 수 있어요';
+  else if(TAKEN.includes(v)) err='이미 있는 닉네임이에요';
   m.classList.toggle('err',!!err); $('setNkField').classList.toggle('bad',!!err);
   m.textContent=err||'✓ 쓸 수 있는 닉네임이에요';
   $('setNkGo').disabled=!!err;
@@ -7847,7 +8205,8 @@ $('setNkGo').onclick=()=>{
 
 /* ---------- 06-11 프로필 편집 / 06-12 시트 / 사진 팝업 ---------- */
 function profRender(){
-  $('setPfPh').innerHTML=ST.set_photo?`<img class="pic" src="${ST.set_photo}" alt="">`:'<img class="orb" src="assets/settings/orb-big.svg" alt="">';
+  const o=myOrb();
+  $('setPfPh').innerHTML=ST.set_photo?`<img class="pic" src="${ST.set_photo}" alt="">`:o?`<img class="orb my" src="${o.src}" alt="">`:'<img class="orb" src="assets/settings/orb-big.svg" alt="">';
   $('setPfNickV').textContent=nickOf();
 }
 const sdim=$('setSheetDim'), sheet=sdim.querySelector('.set-sheet');
@@ -7986,7 +8345,8 @@ if(has('reject')) ST.set_reject=true;
 if(location.hash.startsWith('#s-set')){
   setTimeout(()=>{
     if(has('privacy')) termsTab('privacy');
-    if(has('chk')){ lvOk=true; lvPaint(); }
+    if(has('chk')||has('lvpop')){ lvOk=true; lvPaint(); }
+    if(has('lvpop')) $('setLvGo').onclick(); // 06-09 마지막 확인 팝업
     if(has('logout')) openLogout();
     if(has('sheet')) openSheet();
     if(has('perm')) popPerm('album');
@@ -8572,7 +8932,7 @@ function weekHTML(ks){
   const ti=(new Date().getDay()+6)%7, past=['gippeum','seulpeum','pyeongon','buran','hwanam','seollem'];
   const todaySrc= ks.length===2 ? `assets/mix/orb-${keyOf(ks)}.svg` : `assets/orb-${ks[0]}.svg`;
   return [...'월화수목금토일'].map((n,i)=>{
-    if(i<ti) return `<div class="d"><div class="c"><span class="hm-mini" style="left:6px;top:6px;width:28px;height:28px"><img src="assets/orb-${past[i]}.svg" alt=""></span></div><span>${n}</span></div>`;
+    if(i<ti && !ST.newUser) return `<div class="d"><div class="c"><span class="hm-mini" style="left:6px;top:6px;width:28px;height:28px"><img src="assets/orb-${past[i]}.svg" alt=""></span></div><span>${n}</span></div>`; // 새 가입자는 지난 날 기록 없음
     if(i===ti) return `<div class="d today"><div class="c today"><span class="hm-mini" style="left:2px;top:2px;width:32px;height:32px"><img src="${todaySrc}" alt=""></span></div><span>${n}</span></div>`;
     return `<div class="d"><div class="c"><img class="empty" src="assets/home/empty-day.png" alt=""></div><span>${n}</span></div>`;
   }).join('');
@@ -8811,7 +9171,7 @@ function render(){
   const wk=ST.rank_tab==='week';
   sec.classList.toggle('week',wk);
   sec.classList.toggle('joined',ST.rank_join);
-  sec.classList.toggle('noweek',noWeek);
+  sec.classList.toggle('noweek',noWeek||!!(ST.newUser&&ST.rank_join)); // 새로 가입한 사람은 참여해도 아직 내 순위 없음 → 10-09 '순위를 모으는 중'
   sec.classList.toggle('notoday',noToday);
   $('rkSub').innerHTML=SUB[wk?'week':'today'];
   renderWeek();
@@ -9029,9 +9389,15 @@ ST.deco_bought=ST.deco_bought||[{id:'sujeong',n:'빛나는 수정 동굴 배경'
 
 let dkAsleep=false; // 오늘 구슬이 깨기 전(01 잠든 화면)에서 들어오면 잠든 구슬로 배경 샘플 (오너 요청 12-29)
 const emo=()=>dkAsleep?'sleep':(ST.emo||'seollem');
+/* 방 그림 위 글자·아이콘 색: 밝은 방은 진한 색, 어두운 방은 흰색 (2026-12-29 사용성 테스트: 기본 방 저장 뒤 흰 날짜·뒤로 화살표가 안 보임)
+   그림 위쪽(글자 자리) 밝기를 재서 정함 (0~255): 기본 217 · 하얀 221 · 산호 211 · 새벽 195 · 구름 188 · 오후 185 · 수정 184 → 밝음
+   빛꽃 143 · 노을/난롯불 128 · 비 125 · 오로라 74 · 달빛 39 → 어두움(흰 글자). 98-skin(오늘 홈 배경)도 이 값을 씀 */
+const LIGHT_ROOMS=['gibon','hayan','sanho','saebyeok','gureum','ohu','sujeong'];
+window.roomIsLight=id=>LIGHT_ROOMS.includes(id);
 function paintRoom(sec,bgId,k){
   sec.classList.toggle('nobg',bgId==='none');
-  const bk=sec.querySelector('.dk-back img'); if(bk) bk.src=bgId==='none'?'assets/deco/back-dark.svg':'assets/deco/back-white.svg';
+  sec.classList.toggle('lightbg',roomIsLight(bgId));
+  const bk=sec.querySelector('.dk-back img'); if(bk) bk.src=(bgId==='none'||roomIsLight(bgId))?'assets/deco/back-dark.svg':'assets/deco/back-white.svg';
   const im=sec.querySelector('.dk-room .bg'), src=IMG(bgId);
   if(im.getAttribute('src')!==src){
     const had=!!im.getAttribute('src'); im.src=src;
@@ -9399,7 +9765,8 @@ function fit(){ // 배경 아래 끝(Figma y560)을 가운데 기준 좌표에 �
 }
 window.skinRender=function(){
   const bg=ST.deco_bg==='none'?null:ST.deco_bg;
-  SK.forEach(([scr,sk])=>{ scr.classList.toggle('skin',!!bg);
+  const light=!!bg && !!(window.roomIsLight&&roomIsLight(bg)); // 밝은 방이면 날짜·제목 진한 글자 (96-deco 의 밝기 값)
+  SK.forEach(([scr,sk])=>{ scr.classList.toggle('skin',!!bg); scr.classList.toggle('skin-light',light);
     if(bg){ const src=ROOM(bg), im=sk.querySelector('img'); if(im.getAttribute('src')!==src) im.src=src; } });
   fit();
 };
@@ -9460,6 +9827,32 @@ if(q.get('att')) ST.attend=+q.get('att');
 skinRender(); attendRender();
 })();
 
+</script>
+<script>/* ===== 새로 가입한 사람 vs 예시 데이터 (2026-12-29 사용성 테스트: 방금 가입했는데 26일치 기록·차단 3명·요청 3/5·설렘 프로필·12월 18일부터·알림 오후 9시·23위가 보임)
+   ST.newUser = 00 가입(알림 00-06 에서 고름)을 마친 사람. 이때만 빈 상태로 시작:
+     기록은 오늘 만든 것만(50-record) · 차단 목록 비움 · 대화 요청 5/5 · 프로필 구슬 = 오늘 감정(없으면 잠든 구슬, 60-settings)
+     · 닉네임 '오늘부터 쓰는 중' · 알림은 00-06 고른 대로 · 랭킹은 10-09 '순위를 모으는 중'(95-rank) · 이번 주 줄 지난 날 비움(10-home) · 출석 1일 · 산 꾸미기 없음
+   예시 데이터는 그대로: 시나리오(기록 이어받기·다른 기기 로그인), #화면·?rec=demo 같은 확인용 주소, 처음부터 다시 보기(reset) 뒤 */
+const DEMO_KEYS=['set_blocked','chat_left','set_nickSince','set_noti','set_chatNoti','set_rankJoin','rank_join','attend','deco_bought'];
+const DEMO_SNAP={}; DEMO_KEYS.forEach(k=>{ DEMO_SNAP[k]=ST[k]===undefined?undefined:JSON.parse(JSON.stringify(ST[k])); });
+function userMode(fresh,notiOn){
+  if(!fresh){
+    if(!ST.newUser) return;
+    ST.newUser=false;
+    DEMO_KEYS.forEach(k=>{ ST[k]=DEMO_SNAP[k]===undefined?undefined:JSON.parse(JSON.stringify(DEMO_SNAP[k])); });
+    return;
+  }
+  ST.newUser=true;
+  Object.assign(ST,{
+    set_blocked:[], chat_left:5, set_nickSince:'오늘',
+    set_noti:{on:!!notiOn,ap:1,h:9,m:0}, set_chatNoti:!!notiOn,
+    set_rankJoin:false, rank_join:false, attend:1, deco_bought:[],
+  });
+  try{ window.attendRender&&attendRender(); }catch(e){}
+}
+function signupDone(notiOn){ userMode(true,notiOn); }
+/* 기록 이어받기·다른 기기 로그인 시나리오는 예시 데이터 */
+const _gta=goTodayAwake; goTodayAwake=function(){ userMode(false); return _gta.apply(this,arguments); };
 </script>
 <script>/* 파트가 다 붙은 뒤: 주소 끝 #화면 으로 바로 열었을 때도 그 화면 준비 */
 if(location.hash.length>1&&cur!=="s-splash"){ const q=new URLSearchParams(location.search); if(q.get("emo")) ST.emo=q.get("emo"); layout(); runShow(cur); }
