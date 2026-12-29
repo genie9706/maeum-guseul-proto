@@ -4822,6 +4822,7 @@ const SND=(()=>{
   // 제스처 안에서 불러야 함 (iOS 사파리는 touchend/click 안에서 resume 해야 풀림)
   function unlock(){
     if(!AC) return;
+    try{ if(navigator.audioSession && navigator.audioSession.type!=='playback') navigator.audioSession.type='playback'; }catch(e){} // iOS 16.4+: 무음 스위치여도 소리 나게
     if(!ctx){ try{ ctx=new AC(); }catch(e){ ctx=null; return; } }
     if(ctx.state!=='running'){
       try{ const p=ctx.resume(); p&&p.catch&&p.catch(()=>{}); }catch(e){}
@@ -6669,8 +6670,8 @@ draw(); drawMe();
 const DIZZY=true;   // "어지러워" 이스터에그 — false 면 끔
 (function(){
 const NOW=()=>performance.now();
-const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-const boingOn=()=>{ try{ return localStorage.getItem('mg.boing')==='on'; }catch(e){ return false; } };
+const RM=()=>false; // 오너(12-29): 폰 '동작 줄이기' 설정이어도 띠용은 그대로 보여 줌 (프로토 확인용)
+const boingOn=()=>{ try{ return localStorage.getItem('mg.boing')!=='off'; }catch(e){ return true; } }; // 오너(12-29): 기본 켜짐
 const eo=t=>1-Math.pow(1-t,3), eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ADD=typeof KeyframeEffect!=='undefined' && 'composite' in KeyframeEffect.prototype; // 그림자 진하게(투명도 더하기)를 쓸 수 있는지
@@ -6806,7 +6807,7 @@ const VOICE={
 function boing(o){
   const SN=window.SND; if(!boingOn()||!SN||!SN.isOn()||(SN.wakePlaying&&SN.wakePlaying())) return;
   const ctx=SN._ctx&&SN._ctx(); if(!ctx) return;
-  if(ctx.state!=='running'){ const t0=NOW(); try{ ctx.resume().then(()=>{ if(NOW()-t0<200) play(ctx,o); },()=>{}); }catch(e){} return; }
+  if(ctx.state!=='running'){ const t0=NOW(); try{ ctx.resume().then(()=>{ if(NOW()-t0<600) play(ctx,o); },()=>{}); }catch(e){} return; }
   play(ctx,o);
 }
 function play(ctx,o){
@@ -6883,7 +6884,6 @@ function release(e,cancel){
   if(!act||e.pointerId!==act.id) return;
   const {h,kind}=act; act=null; const st=S(h);
   if(kind==='small'){ if(!cancel) arriveAt=NOW(); run(h,settle(140)); return; } // 광장: 떼면 바로 03 으로 (튕김은 03 에서)
-  if(cancel){ run(h,settle(160)); return; }
   let dz=false;
   if(kind==='mine' && DIZZY && taps.length>=5 && NOW()>=dizzyLock){ dz=true; dizzyLock=NOW()+30000; taps=[]; }
   if(RM()) run(h,settle(150));
@@ -7489,7 +7489,7 @@ dim.onclick=e=>{ if(e.target===dim && dimFn) dimFn(); };
 /* ---------- 06-01 설정 ---------- */
 function avHTML(){ return ST.set_photo?`<img class="ph" src="${ST.set_photo}" alt="">`:'<img class="orb" src="assets/settings/orb-profile.svg" alt="">'; }
 function timeTxt(n){ return `${n.ap?'오후':'오전'} ${n.h}:${pad(n.m)}`; }
-function boingOn(){ try{ return localStorage.getItem('mg.boing')==='on'; }catch(e){ return false; } }
+function boingOn(){ try{ return localStorage.getItem('mg.boing')!=='off'; }catch(e){ return true; } } // 기본 켜짐 (오너 12-29)
 function setRender(){
   $('setProfAv').innerHTML=avHTML();
   $('setProfNick').textContent=nickOf();
