@@ -573,7 +573,7 @@ html.hm-tipseen .hm-tip{display:none}
 .sq-orb .vc{position:absolute;left:-11px;top:-22px;width:74px;height:46px;pointer-events:none;z-index:2}
 .sq-orb .ch{position:absolute;left:32.17px;top:34px;width:24.45px;height:24.45px;pointer-events:none;z-index:2}
 .sq-orb::after{content:'';position:absolute;inset:-4px} /* 누르는 영역 60×60 */
-.sq-orb:active>.b{transform:scale(.94)}
+/* 누를 때 찌그러짐은 parts/45-poke.js (가로 1.03 · 세로 0.94, 떼면 바로 03) */
 .sq-orb.gone{opacity:0;transform:scale(.6);pointer-events:none}
 @keyframes sqFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
 /* 바닥 그림자는 제자리, 뜨면 옅고 작게. 박자는 구슬마다 다른 float 시간·지연을 그대로 물려받음
@@ -1084,6 +1084,17 @@ html.hm-tipseen .hm-tip{display:none}
 .ob-bgc em{font-style:normal;font-size:14px;font-weight:700;color:#737083}
 
 </style>
+<style data-part="45-poke">
+/* ===== 45 구슬 누르기 "띠용" (parts/45-poke.js) =====
+   누르는 영역은 원래 구슬 크기(동그라미) 그대로 — 찌그러짐은 안쪽 그림에만 줌 */
+#bigOrb{border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ob-orb{border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ob-orb>*{pointer-events:none}
+/* "어지러워" 말풍선 (내 구슬만) */
+.pk-dizzy{position:absolute;left:50%;top:-26px;z-index:5;transform:translateX(-50%);padding:5px 11px;border-radius:100px;background:#fff;box-shadow:0 4px 12px rgba(38,26,64,.12);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;pointer-events:none;animation:pkDizzy 1.6s ease both}
+@keyframes pkDizzy{0%{opacity:0;translate:0 6px}15%,80%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -4px}}
+
+</style>
 <style data-part="50-record">
 /* ===== 05 내 기록 (캘린더 · 리포트 · 지난 일기) ===== */
 .rc-glow{position:absolute;pointer-events:none}
@@ -1413,7 +1424,7 @@ button.rr-wr:active{background:#f6f4fa}
 /* 06-01 설정 — 시안 1063 높이를 그대로 두고 스크롤 */
 .set-scroll{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .set-scroll::-webkit-scrollbar{display:none}
-.set-long{position:relative;width:440px;height:1063px;overflow:hidden}
+.set-long{position:relative;width:440px;height:1170px;overflow:hidden} /* 1063 + 소리 줄 107 (12-29) */
 .set-glow-mid{left:-180px;top:580px;width:640px;height:640px;pointer-events:none}
 .set-prof{position:absolute;left:20px;top:124px;width:400px;height:88px;border:1px solid #fff;border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(38,26,64,.06);cursor:pointer;overflow:hidden;transition:transform .1s}
 .set-prof:active{transform:scale(.985)}
@@ -1434,10 +1445,10 @@ button.set-row:active{background:#faf9fc}
 .set-row .rt em{font-style:normal;font-size:13px;font-weight:500;color:var(--s-sub)}
 .set-row .rt img{width:16px;height:16px}
 .set-div{flex:none;display:block;height:1px;background:var(--s-gray)}
-.set-foot{position:absolute;left:0;right:0;top:987px;height:36px;display:flex;justify-content:center;align-items:center;font-size:13px;font-weight:500;line-height:normal;color:var(--s-sub)}
+.set-foot{position:absolute;left:0;right:0;top:1094px;height:36px;display:flex;justify-content:center;align-items:center;font-size:13px;font-weight:500;line-height:normal;color:var(--s-sub)}
 .set-foot button{padding:10px 0;width:64px;text-align:center}
 .set-foot span{width:12px;text-align:center}
-.set-ver{position:absolute;left:0;right:0;top:1019px;text-align:center;font-size:12px;font-weight:500;line-height:normal;color:#b4b1bf}
+.set-ver{position:absolute;left:0;right:0;top:1126px;text-align:center;font-size:12px;font-weight:500;line-height:normal;color:#b4b1bf}
 
 /* 06-02 차단 목록 / 06-04 비었을 때 */
 .set-blk-desc{position:absolute;left:28px;top:124px;font-size:13px;font-weight:400;line-height:20px;color:var(--s-sub);white-space:nowrap}
@@ -3609,13 +3620,18 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
         <div class="set-row"><span>주간 순위 참여</span><button class="set-sw" data-sw="set_rankJoin" role="switch" aria-label="주간 순위 참여"></button></div>
       </div>
 
-      <p class="set-lbl" style="top:671px">안전</p>
+      <p class="set-lbl" style="top:671px">소리</p>
       <div class="set-card" style="top:698px">
+        <div class="set-row"><span>구슬 소리</span><button class="set-sw" id="setBoing" data-sw="set_boing" role="switch" aria-label="구슬 소리"></button></div>
+      </div>
+
+      <p class="set-lbl" style="top:778px">안전</p>
+      <div class="set-card" style="top:805px">
         <button class="set-row" data-go="s-set-block"><span>차단 목록</span><span class="rt"><em id="setBlockN">3</em><img src="assets/settings/chevron.svg" alt=""></span></button>
       </div>
 
-      <p class="set-lbl" style="top:778px">정보</p>
-      <div class="set-card" style="top:805px">
+      <p class="set-lbl" style="top:885px">정보</p>
+      <div class="set-card" style="top:912px">
         <button class="set-row" data-go="s-set-ask"><span>문의하기</span><span class="rt"><img src="assets/settings/chevron.svg" alt=""></span></button>
         <i class="set-div"></i>
         <button class="set-row" id="setRestore"><span>구매 복원</span><span class="rt"><img src="assets/settings/chevron.svg" alt=""></span></button>
@@ -4881,7 +4897,8 @@ const SND=(()=>{
   ['touchend','click','keydown'].forEach(t=>document.addEventListener(t,gesture,true));
   // 미리 받아서 풀어 둠
   load(BGM); EMO.forEach(e=>load('sfx_wake_'+e.k));
-  return {wake,bgmClock,onScreen,setOn,isOn:()=>on,startBgm,stopBgm,_ctx:()=>ctx};
+  // unlock·wakePlaying: 구슬 띠용 소리(parts/45-poke)가 씀 — 첫 누름에 풀고, 깨어남 소리와 겹치지 않게
+  return {wake,bgmClock,onScreen,setOn,isOn:()=>on,startBgm,stopBgm,_ctx:()=>ctx,unlock,wakePlaying:()=>!!wk};
 })();
 window.SND=SND;
 /* ===== 인트로 구슬: 설렘→기쁨→평온→슬픔→화남→불안, 0.9초마다 (0.6초 전환) ===== */
@@ -6636,6 +6653,272 @@ draw(); drawMe();
 })();
 
 </script>
+<script data-part="45-poke">
+/* ===== 45 구슬 누르기 "띠용" (디자인 봇 스펙 2026-12-29 · 수정 3차까지 반영) =====
+   누르면(pointerdown) 90ms 동안 바닥에 붙은 젤리처럼 찌그러지고(가로 1.06 · 세로 0.88, 기준점 50% 90%),
+   떼면 0.94/1.10(위로 6px) → 1.03/0.98 → 0.99/1.01 → 1 로 480ms 동안 튕김.
+   - 둥둥(float)은 바깥 상자(#bigOrb·.ob-orb·.sq-orb)에 그대로, 찌그러짐은 그 안의 그림들에만 (individual translate/rotate/scale)
+     → 둘이 싸우지 않고, 누르는 영역은 원래 구슬 크기 그대로.
+   - 어디에 붙나
+     · 오늘 홈 #bigOrb(깨어나 둥둥 뜰 때만, 깨어남·마음 바꿈 중엔 무시) = 내 구슬: 소리 + 어지러워
+     · 03 구슬 보기 .ob-orb: 내 구슬(s-orb-me) = 소리 + 어지러워 / 남의 구슬(s-orb) = 움직임만
+     · 광장 .sq-orb: 반만 찌그러지고(1.03/0.94) 떼면 바로 03 으로 → 03 의 큰 구슬이 나타날 때 한 번 튕김. 소리 없음
+     · 잠든 구슬(s-today, 깨우기 전): 찌그러졌다 튕기며 눈을 반쯤 떴다 다시 감음 + 낮고 작은 소리. 깨우기는 감정 고르기 → 버튼 그대로
+   - 소리: Web Audio 로 합성. localStorage 'mg.boing'(기본 꺼짐, 06-01 '구슬 소리' 줄)이 켜져 있고 전체 소리('mg.sound')도 켜져 있을 때만.
+     깨어남 소리가 나는 동안엔 안 냄. 진동은 navigator.vibrate 가 있을 때만 8ms.
+   - 다시 누르면 처음부터 (겹치지 않음). 2초 안에 5번 누르면 한 번 "어지러워"(360° 돌고 한 음 높게) → 30초 동안 다시 안 나옴.
+   - prefers-reduced-motion: 0.97 로만 눌리고 튕김·회전 없음. */
+const DIZZY=true;   // "어지러워" 이스터에그 — false 면 끔
+(function(){
+const NOW=()=>performance.now();
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const boingOn=()=>{ try{ return localStorage.getItem('mg.boing')==='on'; }catch(e){ return false; } };
+const eo=t=>1-Math.pow(1-t,3), eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ADD=typeof KeyframeEffect!=='undefined' && 'composite' in KeyframeEffect.prototype; // 그림자 진하게(투명도 더하기)를 쓸 수 있는지
+const PRESS_MS=90, SPIN_MS=720;
+const REL=[[110,-.06,.10,-6],[230,.03,-.02,0],[340,-.01,.01,0],[480,0,0,0]]; // [ms, 가로-1, 세로-1, 위로 px]
+
+/* ---------- 깨어남·마음 바꿈 중에는 누름 무시 (playWake 를 감쌈: 영상 3.5초 + 여유) ---------- */
+let busyUntil=0;
+const busy=()=>NOW()<busyUntil;
+const basePW=window.playWake;
+if(basePW) window.playWake=function(){
+  busyUntil=Infinity; stop(orb);
+  const p=basePW.apply(this,arguments);
+  Promise.resolve(p).then(()=>{ busyUntil=NOW()+VID_N/VID_FPS*1000+250; },()=>{ busyUntil=0; });
+  return p;
+};
+
+/* ---------- 그리기: 상자 안 그림마다 자기 기준점이 달라서, 같은 한 점(바닥 50% 90%) 기준이 되게 translate 로 맞춤 ---------- */
+function S(h){ return h._pk||(h._pk={sx:1,sy:1,dy:0,rot:0,pAmp:1,raf:0,track:null,t0:0,eyeOn:false}); }
+const kids=h=>[...h.children].filter(c=>!c.classList.contains('pk-dizzy'));
+function paint(h,st){
+  const w=h.offsetWidth, hh=h.offsetHeight, Px=w*.5, Py=hh*.9, Cx=w/2, Cy=hh/2;
+  const ident=Math.abs(st.sx-1)<1e-4&&Math.abs(st.sy-1)<1e-4&&Math.abs(st.dy)<1e-3&&Math.abs(st.rot%360)<1e-3;
+  const r=st.rot*Math.PI/180, co=Math.cos(r), si=Math.sin(r);
+  kids(h).forEach(c=>{
+    if(ident){ c.style.translate=c.style.rotate=c.style.scale=''; return; }
+    let o=c._pkO;
+    if(!o||o.w!==c.offsetWidth||o.l!==c.offsetLeft){ const to=getComputedStyle(c).transformOrigin.split(' ').map(parseFloat);
+      o=c._pkO={x:c.offsetLeft+(to[0]||0), y:c.offsetTop+(to[1]||0), w:c.offsetWidth, l:c.offsetLeft}; }
+    // 바닥(P) 기준 찌그러짐 + 위로 dy → 구슬 가운데(C) 기준 회전
+    const vx=Px-Cx+st.sx*(o.x-Px), vy=Py-Cy+st.dy+st.sy*(o.y-Py);
+    c.style.translate=`${(Cx-o.x+co*vx-si*vy).toFixed(2)}px ${(Cy-o.y+si*vx+co*vy).toFixed(2)}px`;
+    c.style.rotate=st.rot%360?`${st.rot.toFixed(2)}deg`:'';
+    c.style.scale=`${st.sx.toFixed(4)} ${st.sy.toFixed(4)}`;
+  });
+  // 눌린 정도 p (0~1): 바닥 그림자 110%·조금 진하게, 눈 살짝 감음
+  const p=ident?0:clamp((1-st.sy)/(.12*st.pAmp),0,1);
+  h.querySelectorAll('.gl-big[id$="바닥 그림자"]').forEach(sh=>{
+    sh.style.scale=p>.001?`${(1+.04*p).toFixed(4)} 1`:'';
+    if(!ADD) return;
+    if(p>.001){ if(!sh._pkA) sh._pkA=sh.animate([{opacity:0},{opacity:0}],{duration:1e7,fill:'both',composite:'add'}); sh._pkA.effect.setKeyframes([{opacity:.25*p},{opacity:.25*p}]); }
+    else if(sh._pkA){ sh._pkA.cancel(); sh._pkA=null; }
+  });
+  const eye=1-.4*p*Math.min(1,st.pAmp*1.0);
+  if(eye<.999||st.eyeOn){ eyeSet(h,eye); st.eyeOn=eye<.999; }
+}
+
+/* ---------- 눈 살짝 감기 (구슬마다 이미 있는 눈 장치를 씀) ---------- */
+function eyeSet(h,v){
+  if(h===orb){ if(typeof setEye==='function') setEye(v); return; }                     // 오늘 홈: base 눈 가림판
+  if(h.classList.contains('sq-orb')){ const s=h.querySelector('.b'); if(s&&s._eyes&&typeof sqSetEyes==='function') sqSetEyes(s,v); return; } // 광장
+  const eyes=svgEyes(h); if(!eyes) return;                                              // 03: 흰자 동그라미를 찾아 위아래로
+  eyes.forEach(({cy,els})=>els.forEach(({x,t})=>{
+    if(v>=.999){ if(t) x.setAttribute('transform',t); else x.removeAttribute('transform'); }
+    else x.setAttribute('transform',`translate(0 ${(cy*(1-v)).toFixed(3)}) scale(1 ${v.toFixed(3)})${t?' '+t:''}`);
+  }));
+}
+function svgEyes(h){
+  const svg=h.querySelector('.orb-live svg'); if(!svg) return null;
+  if(svg._pkEyes) return svg._pkEyes;
+  const W=(svg.viewBox&&svg.viewBox.baseVal&&svg.viewBox.baseVal.width)||208;
+  const els=[...svg.querySelectorAll('path,circle,ellipse,rect')];
+  const bb=els.map(e=>{ try{ return e.getBBox(); }catch(_){ return null; } });
+  const eyes=[];
+  els.forEach((e,i)=>{ const B=bb[i];
+    if(!B||!/^(white|#fff(fff)?)$/i.test(e.getAttribute('fill')||'')) return;
+    if(B.width<.11*W||B.width>.29*W||Math.abs(B.width-B.height)>.02*W) return;
+    const mem=els.filter((x,j)=>{ const b=bb[j]; return b&&b.y>=B.y-.5&&b.y+b.height<=B.y+B.height+.5&&b.x>=B.x-.5&&b.x+b.width<=B.x+B.width+.5; });
+    eyes.push({cy:B.y+B.height/2, els:mem.map(x=>({x,t:x.getAttribute('transform')}))});
+  });
+  return svg._pkEyes=eyes;
+}
+
+/* ---------- 움직임 트랙 ---------- */
+function run(h,track){
+  const st=S(h); st.track=track; st.t0=NOW();
+  if(st.raf) return;
+  const f=()=>{ const done=st.track(NOW()-st.t0,st); paint(h,st);
+    if(done){ st.raf=0; st.track=null; } else st.raf=requestAnimationFrame(f); };
+  st.raf=requestAnimationFrame(f);
+}
+function stop(h){ if(!h||!h._pk) return; const st=h._pk; cancelAnimationFrame(st.raf); st.raf=0; st.track=null; Object.assign(st,{sx:1,sy:1,dy:0,rot:0}); paint(h,st); }
+const snap=st=>({sx:st.sx,sy:st.sy,dy:st.dy,rot:st.rot});
+function toTrack(to,ms,ease){ let fr=null; return (t,st)=>{ if(!fr) fr=snap(st); const k=ease(clamp(t/ms,0,1));
+  st.sx=fr.sx+(to.sx-fr.sx)*k; st.sy=fr.sy+(to.sy-fr.sy)*k; st.dy=fr.dy+(to.dy-fr.dy)*k; st.rot=fr.rot+(to.rot-fr.rot)*k;
+  if(t>=ms){ if(to.sx===1&&to.sy===1) st.rot=0; return true; } return false; }; }
+function pressTrack(st,amp){
+  const rot=Math.round(st.rot/360)*360;
+  return RM()?toTrack({sx:.97,sy:.97,dy:0,rot},PRESS_MS,eo):toTrack({sx:1+.06*amp,sy:1-.12*amp,dy:0,rot},PRESS_MS,eo);
+}
+function bounceTrack(amp,spin){
+  let fr=null;
+  return (t,st)=>{
+    if(!fr){ fr=snap(st); fr.rot0=Math.round(st.rot/360)*360; }
+    let a={t:0,sx:fr.sx,sy:fr.sy,dy:fr.dy};
+    for(const [tm,x,y,d] of REL){ const b={t:tm,sx:1+x*amp,sy:1+y*amp,dy:d*amp};
+      if(t<=tm){ const k=eio((t-a.t)/(b.t-a.t)); st.sx=a.sx+(b.sx-a.sx)*k; st.sy=a.sy+(b.sy-a.sy)*k; st.dy=a.dy+(b.dy-a.dy)*k; break; }
+      a=b; st.sx=b.sx; st.sy=b.sy; st.dy=b.dy; }
+    st.rot=spin?fr.rot0+360*eio(clamp(t/SPIN_MS,0,1)):fr.rot+(fr.rot0-fr.rot)*eo(clamp(t/120,0,1));
+    const end=Math.max(480,spin?SPIN_MS:0);
+    if(t>=end){ Object.assign(st,{sx:1,sy:1,dy:0,rot:0}); return true; }
+    return false;
+  };
+}
+const settle=ms=>toTrack({sx:1,sy:1,dy:0,rot:0},ms,eo);
+
+/* ---------- 튕길 때 감정 빛 0.3초 동안 20% 밝게 ---------- */
+function glowPulse(h){
+  const list=[...h.querySelectorAll('.ly.halo')];
+  const sec=h.closest('.screen');
+  if(sec){ if(sec.id==='s-home') sec.querySelectorAll('.hm-glow i').forEach(i=>{ if(i.style.opacity!=='0') list.push(i); });
+           else list.push(...sec.querySelectorAll('.ob-glow')); }
+  list.forEach(el=>{ if(el._pkG) el._pkG.cancel(); const o=+getComputedStyle(el).opacity; if(!(o>0)) return;
+    el._pkG=el.animate([{opacity:o},{opacity:Math.min(1,o*1.2),offset:.3},{opacity:o}],{duration:300,easing:'ease-out'}); });
+}
+/* 어지러워 회전 중엔 바닥 그림자가 구슬 따라 돌지 않게 잠깐 숨김 */
+function hideShadowSpin(h){ h.querySelectorAll('.gl-big[id$="바닥 그림자"]').forEach(sh=>{ try{ sh.animate([{opacity:0,offset:.12},{opacity:0,offset:.85}],{duration:SPIN_MS}); }catch(e){} }); }
+function dizzyBubble(h){
+  h.querySelectorAll('.pk-dizzy').forEach(b=>b.remove());
+  const b=document.createElement('span'); b.className='pk-dizzy'; b.textContent='어지러워…'; h.appendChild(b);
+  setTimeout(()=>b.remove(),1650);
+}
+
+/* ---------- 소리: 사인파 "뿅-오잉" 240 → 560Hz(80ms) → 320Hz(300ms, 떨림 18Hz ±25Hz), 볼륨 0.12 ---------- */
+const VOICE={
+  seollem:{m:1.15}, gippeum:{m:1.15},         // 높게
+  pyeongon:{},                                // 기본
+  seulpeum:{m:.85,single:1,slow:1.3}, buran:{m:.85,single:1,slow:1.3}, // 낮고 느리게, 떨림 없는 부드러운 한 음
+  hwanam:{firm:1,vol:.13},                    // 짧고 단단하게
+  sleep:{m:.75,vol:.06,vib:false,slow:1.2},   // 잠든 구슬: 낮고 작게
+};
+function boing(o){
+  const SN=window.SND; if(!boingOn()||!SN||!SN.isOn()||(SN.wakePlaying&&SN.wakePlaying())) return;
+  const ctx=SN._ctx&&SN._ctx(); if(!ctx) return;
+  if(ctx.state!=='running'){ const t0=NOW(); try{ ctx.resume().then(()=>{ if(NOW()-t0<200) play(ctx,o); },()=>{}); }catch(e){} return; }
+  play(ctx,o);
+}
+function play(ctx,o){
+  try{
+    const m=o.m||1, slow=o.slow||1, sh=o.firm?.65:1, vol=o.vol||.12;
+    const t=ctx.currentTime+.005, osc=ctx.createOscillator(), g=ctx.createGain(), gg=g.gain;
+    osc.type='sine'; osc.connect(g); g.connect(ctx.destination);
+    gg.setValueAtTime(.0001,t);
+    if(o.single){                                                     // 슬픔·불안: 떨림 없이 부드러운 한 음
+      const f=300*m, dur=.42*slow;
+      osc.frequency.setValueAtTime(f,t); osc.frequency.linearRampToValueAtTime(f*.97,t+dur);
+      gg.exponentialRampToValueAtTime(vol*.85,t+.035); gg.setTargetAtTime(.0001,t+.09,dur/4);
+      osc.start(t); osc.stop(t+dur+.35); return;
+    }
+    const up=.08*slow*sh, down=.30*slow*sh, end=t+up+down;
+    osc.frequency.setValueAtTime(240*m,t);
+    osc.frequency.exponentialRampToValueAtTime(560*m,t+up);
+    osc.frequency.exponentialRampToValueAtTime(320*m,end);
+    if(o.vib!==false){                                                // 내려올 때만 떨림
+      const l=ctx.createOscillator(), lg=ctx.createGain(); l.frequency.value=18; l.connect(lg); lg.connect(osc.frequency);
+      lg.gain.setValueAtTime(0,t+up); lg.gain.linearRampToValueAtTime(25*m,t+up+.06); l.start(t); l.stop(end+.25);
+    }
+    gg.exponentialRampToValueAtTime(vol,t+(o.firm?.004:.012));
+    gg.setValueAtTime(vol,t+up+down*.35);
+    gg.exponentialRampToValueAtTime(.0001,end+.12);                   // 부드럽게 사라짐
+    osc.start(t); osc.stop(end+.2);
+  }catch(e){}
+}
+function buzz(){ if(typeof navigator.vibrate==='function'){ try{ navigator.vibrate(8); }catch(e){} } } // 아이폰 사파리는 없음 → 조용히 건너뜀
+window.orbBoingPreview=()=>{ try{ SND.unlock(); }catch(e){} boing(VOICE[ST.emo]||{}); };   // 06-01 '구슬 소리' 켤 때 들려줌
+
+/* ---------- 잠든 구슬: 눈을 반쯤 떴다 다시 감음 (잠든 얼굴 그림을 인라인으로 바꿔 눈만 움직임) ---------- */
+const SLEEP_SVG='assets/orb-sleep.svg'; svgText(SLEEP_SVG).catch(()=>{});
+let slpUid=0;
+async function sleepEyes(h){
+  const ly=h.querySelector('.ly.sleep'); if(!ly) return;
+  if(!ly._pkInline){
+    const t=await svgText(SLEEP_SVG); if(!ly.isConnected||woke) return; const u='slp'+(++slpUid)+'_';
+    ly.innerHTML=t.replace(/<style>[\s\S]*?<\/style>/g,'').replace(/id="([^"]+)"/g,(m,x)=>`id="${u}${x}"`).replace(/url\(#([^)]+)\)/g,(m,x)=>`url(#${u}${x})`).replace(/<svg([^>]*?) width="[^"]*" height="[^"]*"/,'<svg$1');
+    ly._pkInline=true;
+  }
+  const svg=ly.querySelector('svg'); if(!svg) return;
+  const arcs=['L','R'].map(s=>svg.querySelector(`[id$="잠 눈 ${s}"]`)).filter(Boolean); if(arcs.length<2) return;
+  const NS='http://www.w3.org/2000/svg', C=[[85.8,94],[122.2,94]], RX=7, RY=5.2;
+  const lids=arcs.map(a=>{ if(!a._pkLid){ const p=document.createElementNS(NS,'path'); p.setAttribute('fill','#5B5570'); p.setAttribute('stroke','#5B5570'); p.setAttribute('stroke-width','2.4'); p.setAttribute('stroke-linejoin','round'); a.after(p); a._pkLid=p; } return a._pkLid; });
+  cancelAnimationFrame(ly._pkRaf); const t0=NOW();
+  const f=()=>{ const t=NOW()-t0;
+    const o=t<170?eo(t/170):t<430?1:t<640?1-eio((t-430)/210):0;      // 반쯤 뜸 → 잠깐 → 다시 감음
+    arcs.forEach((a,i)=>{ a.style.opacity=(1-o).toFixed(3); const [cx,cy]=C[i];
+      lids[i].setAttribute('d',o<.02?'':`M${cx-RX} ${cy}A${RX} ${(RY*o).toFixed(2)} 0 0 0 ${cx+RX} ${cy}Z`); });
+    if(t<640) ly._pkRaf=requestAnimationFrame(f); else { arcs.forEach(a=>a.style.opacity=''); lids.forEach(l=>l.setAttribute('d','')); }
+  };
+  f();
+}
+
+/* ---------- 누르기 ---------- */
+function kindOf(h){
+  if(h===orb){
+    if(!woke && h.querySelector('.ly.sleep')) return 'sleep';                 // 깨우기 전(s-today): 눌러도 깨어나지 않음
+    if(h.classList.contains('floating') && !busy() && !h.querySelector('.wakevid')) return 'mine';
+    return null;                                                               // 깨어나는 중·마음 바꾸는 중
+  }
+  if(h.classList.contains('ob-orb')) return h.closest('#s-orb-me')?'mine':'other';
+  if(h.classList.contains('sq-orb')) return h.classList.contains('gone')?null:'small';
+  return null;
+}
+let act=null, dizzyLock=0, taps=[], arriveAt=0;
+document.addEventListener('pointerdown',e=>{
+  if(e.button>0||!e.isPrimary) return;
+  const h=e.target.closest&&e.target.closest('#bigOrb,.ob-orb,.sq-orb'); if(!h) return;
+  const kind=kindOf(h); if(!kind) return;
+  try{ SND.unlock(); }catch(_){}
+  const st=S(h); st.pAmp=kind==='small'?.5:1;
+  act={h,kind,id:e.pointerId};
+  if(kind==='mine'){ const n=NOW(); taps=taps.filter(x=>n-x<2000); taps.push(n); }
+  run(h,pressTrack(st,st.pAmp));
+},true);
+function release(e,cancel){
+  if(!act||e.pointerId!==act.id) return;
+  const {h,kind}=act; act=null; const st=S(h);
+  if(kind==='small'){ if(!cancel) arriveAt=NOW(); run(h,settle(140)); return; } // 광장: 떼면 바로 03 으로 (튕김은 03 에서)
+  if(cancel){ run(h,settle(160)); return; }
+  let dz=false;
+  if(kind==='mine' && DIZZY && taps.length>=5 && NOW()>=dizzyLock){ dz=true; dizzyLock=NOW()+30000; taps=[]; }
+  if(RM()) run(h,settle(150));
+  else { run(h,bounceTrack(kind==='sleep'?.7:1,dz)); glowPulse(h); if(dz) hideShadowSpin(h); }
+  if(dz) dizzyBubble(h);
+  if(kind==='sleep') sleepEyes(h);
+  if(kind==='mine'){ const v=Object.assign({},VOICE[ST.emo]||{}); if(dz) v.m=(v.m||1)*1.1225; boing(v); }  // 어지러워: 한 음 높게
+  if(kind==='sleep') boing(VOICE.sleep);
+  buzz();
+}
+window.addEventListener('pointerup',e=>release(e,false),true);
+window.addEventListener('pointercancel',e=>release(e,true),true);
+
+/* ---------- 광장에서 눌러 03 으로 왔을 때: 큰 구슬이 나타나며 한 번 튕김 ---------- */
+['s-orb','s-orb-me'].forEach(id=>{
+  const prev=ON_SHOW[id];
+  ON_SHOW[id]=function(){
+    const r=prev&&prev.apply(this,arguments);
+    if(arriveAt&&NOW()-arriveAt<1500){ arriveAt=0;
+      const h=document.querySelector('#'+id+' .ob-orb');
+      if(h&&!RM()) setTimeout(()=>{ if(cur!==id) return; stop(h); run(h,bounceTrack(1,false)); glowPulse(h); },260);
+    }
+    return r;
+  };
+});
+window.orbPoke={stop,DIZZY:()=>DIZZY};
+})();
+
+</script>
 <script data-part="50-record">
 /* ===== 05 내 기록 =====
    s-rec        05-01 캘린더 (날을 누르면 아래 카드가 그날로) / 05-05 기록 없는 날 (같은 화면, 카드만 바뀜)
@@ -7224,16 +7507,23 @@ dim.onclick=e=>{ if(e.target===dim && dimFn) dimFn(); };
 /* ---------- 06-01 설정 ---------- */
 function avHTML(){ return ST.set_photo?`<img class="ph" src="${ST.set_photo}" alt="">`:'<img class="orb" src="assets/settings/orb-profile.svg" alt="">'; }
 function timeTxt(n){ return `${n.ap?'오후':'오전'} ${n.h}:${pad(n.m)}`; }
+function boingOn(){ try{ return localStorage.getItem('mg.boing')==='on'; }catch(e){ return false; } }
 function setRender(){
   $('setProfAv').innerHTML=avHTML();
   $('setProfNick').textContent=nickOf();
+  ST.set_boing=boingOn();   // 구슬 소리: localStorage 'mg.boing' 이 진짜 값 (parts/45-poke.js 가 읽음, 기본 꺼짐)
   document.querySelectorAll('#s-set .set-sw').forEach(sw=>{ const on=!!ST[sw.dataset.sw]; sw.classList.toggle('on',on); sw.setAttribute('aria-checked',on); });
   $('setWhoV').textContent=WHO[ST.home_chatWho]||'누구나';
   $('setNotiV').textContent=ST.set_noti.on?'매일 '+timeTxt(ST.set_noti):'꺼짐';
   $('setBlockN').textContent=ST.set_blocked.length;
 }
 document.querySelectorAll('#s-set .set-sw').forEach(sw=>sw.onclick=()=>{
-  const k=sw.dataset.sw; ST[k]=!ST[k]; setRender();
+  const k=sw.dataset.sw; ST[k]=!ST[k];
+  if(k==='set_boing'){   // 구슬 소리 켜기/끄기 → mg.boing. 켤 때 전체 소리(mg.sound)가 꺼져 있으면 같이 켜고 한 번 들려줌
+    try{ localStorage.setItem('mg.boing',ST[k]?'on':'off'); }catch(e){}
+    if(ST[k]){ if(window.SND&&!SND.isOn()) SND.setOn(true); window.orbBoingPreview&&orbBoingPreview(); }
+  }
+  setRender();
   if(k==='chatReq' && window.chatRender) chatRender();
 });
 document.querySelectorAll('#s-set [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
