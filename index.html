@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<script>window.BUILD='d1ed36092d';(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch('version.txt?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=String(v||'').trim();if(!/^[0-9a-f]{6,40}$/.test(v)||v===window.BUILD)return;var k='mg.vreload',q=new URLSearchParams(location.search);try{if(sessionStorage.getItem(k)===v)return;sessionStorage.setItem(k,v);}catch(e){if(q.get('v')===v)return;}q.set('v',v);location.replace(location.pathname+'?'+q.toString()+location.hash);}).catch(function(){});}catch(e){}})();</script>
+<script>window.BUILD='ca5ae76d8f';(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch('version.txt?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=String(v||'').trim();if(!/^[0-9a-f]{6,40}$/.test(v)||v===window.BUILD)return;var k='mg.vreload',q=new URLSearchParams(location.search);try{if(sessionStorage.getItem(k)===v)return;sessionStorage.setItem(k,v);}catch(e){if(q.get('v')===v)return;}q.set('v',v);location.replace(location.pathname+'?'+q.toString()+location.hash);}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#ffffff">
@@ -131,7 +131,7 @@ body.mobile #viewport{display:block}
 .nk .ill{flex:none;position:relative;width:64px;height:64px;border-radius:18px;background:#fff;overflow:hidden;isolation:isolate}
 .nk .ill img.full{position:absolute;inset:0;width:64px;height:64px}
 .nk .ill img.big{position:absolute;left:-4.24px;top:-4.24px;width:72.485px;height:72.485px}
-.nk .ill img.chk{-webkit-mask:url(assets/noti/ill-check-mask.svg?v=d1ed36092d) 17.258px 18.552px/39.694px 31.065px no-repeat;mask:url(assets/noti/ill-check-mask.svg?v=d1ed36092d) 17.258px 18.552px/39.694px 31.065px no-repeat}
+.nk .ill img.chk{-webkit-mask:url(assets/noti/ill-check-mask.svg?v=ca5ae76d8f) 17.258px 18.552px/39.694px 31.065px no-repeat;mask:url(assets/noti/ill-check-mask.svg?v=ca5ae76d8f) 17.258px 18.552px/39.694px 31.065px no-repeat}
 .nk .ill em{position:absolute;left:4.39px;top:4.39px;width:55.226px;height:55.226px;background:#8fcfb7;mix-blend-mode:color;border-radius:50%}
 
 /* 오늘 */
@@ -268,7 +268,7 @@ body.desktop #side{display:block}
 #s-home .hm-glow i{display:block;width:100%;height:100%;border-radius:50%;background:#f89ecc;opacity:.3;filter:blur(45px);transition:opacity .6s ease}
 #s-home.saved .hm-glow i{opacity:.25}
 #s-home .hm-date{text-align:left;padding:0;z-index:3}
-#s-home .hm-floor{position:absolute;left:166px;width:108px;height:55px;pointer-events:none;background:url(assets/home/floor.svg?v=d1ed36092d) center/100% 100% no-repeat}
+#s-home .hm-floor{position:absolute;left:166px;width:108px;height:55px;pointer-events:none;background:url(assets/home/floor.svg?v=ca5ae76d8f) center/100% 100% no-repeat}
 /* 바닥 그림자: 자리는 고정, 구슬이 뜨면 옅고 작게 · 내려오면 진하게 (구슬 float 3.2s 와 같은 박자) */
 #s-home:has(.big-orb.floating) .hm-floor{transform-origin:50% 50%;animation:floorBreath 3.2s ease-in-out infinite}
 @keyframes floorBreath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.5}}
@@ -473,7 +473,7 @@ video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object
 #s-diary.edit .dy-change{display:none}
 #s-diary.edit .dy-relink{display:block}
 
-#s-diary .dy-card{position:absolute;left:20px;top:178px;width:400px;height:348px;   /* 재테스트 12-30: 아래 안내 한 줄(y536)과 겹치지 않게 364→348 (카드 끝 y526) */
+#s-diary .dy-card{position:absolute;left:20px;top:178px;width:400px;height:338px;   /* Figma 12-30: 안내 한 줄은 토글 아래로 → 카드 364→338 (카드 끝 y516) */
   border-radius:24px;background:#fff;box-shadow:0 10px 15px rgba(38,26,64,.07);transition:height .2s}
 #s-diary .dy-q{position:absolute;left:24px;right:24px;top:22px;font-size:13px;font-weight:500;line-height:16px;color:#737083}
 #s-diary .dy-ed{position:absolute;left:24px;top:50px;width:352px;bottom:44px}
@@ -489,7 +489,7 @@ video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object
 #s-diary .dy-count b{font-weight:500;color:#1f1d2b}
 #s-diary.over .dy-foot,#s-diary.over .dy-count b{color:#d43f5a}
 
-#s-diary .dy-tools{position:absolute;left:0;top:556px;width:440px;height:60px;transition:top .2s}
+#s-diary .dy-tools{position:absolute;left:0;top:524px;width:440px;height:60px;transition:top .2s}
 #s-diary .dy-share{position:absolute;left:20px;top:8px;height:44px;padding:0 16px 0 10px;border-radius:100px;background:#fff;box-shadow:0 4px 7px rgba(38,26,64,.06);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
 #s-diary .dy-sw{position:relative;width:40px;height:24px;border-radius:12px;background:var(--rose);transition:background .2s;flex:none}
 #s-diary .dy-sw i{position:absolute;left:18px;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:left .2s}
@@ -515,7 +515,7 @@ video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object
 #s-diary .dy-b.warn{background:#c0475f;color:#fff;font-weight:700}
 
 /* 01-08 광장에 올리기 위 안내 한 줄 (2026.12.29 사용자 테스트 반영, Figma 01-23: 12 Medium #57546a, y536) */
-#s-diary .dy-sharehint{position:absolute;left:30px;top:-20px;width:380px;font-size:12px;font-weight:500;line-height:14px;color:#57546a;white-space:nowrap;pointer-events:none}
+#s-diary .dy-sharehint{position:absolute;left:30px;top:66px;width:380px;font-size:12px;font-weight:500;line-height:14px;color:#57546a;white-space:nowrap;pointer-events:none}
 /* 걸린 말 밑줄 (01-24) — 겹 글(dyMirror) 안 */
 #s-diary .dy-mirror u{text-decoration:underline;text-decoration-color:#A9506F;text-decoration-thickness:2px;text-underline-offset:4px}
 /* 바텀시트 (01-23 · 01-24 · 01-25) — 04 대화 시트와 같은 모양 */
@@ -578,7 +578,7 @@ video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object
 .chg-row .o img{position:absolute;left:-8.4px;top:-6.72px;width:44.8px;height:44.8px;max-width:none}
 .chg-row em{flex:1;font-style:normal}
 .chg-row.on{background:#fdf3f7;font-weight:700;cursor:default}
-.chg-row.on::after{content:'';width:12px;height:8px;background:url(assets/change/check.svg?v=d1ed36092d) center/14.2px 10.2px no-repeat}
+.chg-row.on::after{content:'';width:12px;height:8px;background:url(assets/change/check.svg?v=ca5ae76d8f) center/14.2px 10.2px no-repeat}
 .chg-mixrow{display:none;align-items:center;gap:6px;margin-top:4px;padding:10px 10px 4px;border-top:1px solid var(--line);font-size:12px;font-weight:500;color:#57546a;line-height:normal}
 .chg-list.plus .chg-mixrow{display:flex}
 
@@ -1245,11 +1245,11 @@ video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object
 .rc-arw:disabled{opacity:.35;cursor:default}
 .rc-arw:not(:disabled):active span{transform:scale(.92)}
 
-/* 작은 구슬 32 칸 (표정 없는 글래스 구슬 assets/intro-*.svg?v=d1ed36092d, 본체 26.88 · 안쪽 여백 2.56) */
+/* 작은 구슬 32 칸 (표정 없는 글래스 구슬 assets/intro-*.svg?v=ca5ae76d8f, 본체 26.88 · 안쪽 여백 2.56) */
 .rc-ob{position:relative;flex:none;width:32px;height:32px}
 .rc-ob img{position:absolute;left:-5.504px;top:-3.891px;width:43.008px;height:43.008px;max-width:none}
 /* 빈 자리 (기록 없음 · 점선) 32 칸 안 26.88 */
-.rc-ob.none::after{content:"";position:absolute;left:2.56px;top:2.56px;width:26.88px;height:26.88px;background:url(assets/record/none-day.png?v=d1ed36092d) center/100% 100% no-repeat}
+.rc-ob.none::after{content:"";position:absolute;left:2.56px;top:2.56px;width:26.88px;height:26.88px;background:url(assets/record/none-day.png?v=ca5ae76d8f) center/100% 100% no-repeat}
 .rc-ob.dash::after{content:"";position:absolute;left:2.56px;top:2.56px;width:26.88px;height:26.88px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26.88' height='26.88' viewBox='0 0 26.88 26.88'%3E%3Ccircle cx='13.44' cy='13.44' r='12.69' fill='none' stroke='%23B8B2C7' stroke-width='1.5' stroke-dasharray='3 3'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 
 /* 05-01 캘린더 (피그마 2026.12.30: 내용 간격 14, 날짜 칸 60 · 줄 사이 4, 범례) */
@@ -1800,7 +1800,7 @@ button.set-row:active{background:#faf9fc}
 .py-sheet .info{align-self:stretch;padding:12px 14px;border-radius:12px;background:#f7f6f9;font-size:12px;line-height:19px;color:#57546a;margin-bottom:14px;white-space:nowrap}
 .py-sheet .agree{align-self:stretch;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink);margin-bottom:18px;text-align:left}
 .py-sheet .agree i{width:22px;height:22px;border-radius:6px;border:1.5px solid #d6d2de;background:#fff;flex:none;transition:all .15s}
-.py-sheet .agree.on i{border:0;background:url(assets/pay/checkbox-on.svg?v=d1ed36092d) center/22px 22px no-repeat}
+.py-sheet .agree.on i{border:0;background:url(assets/pay/checkbox-on.svg?v=ca5ae76d8f) center/22px 22px no-repeat}
 .py-sheet .btn-main{position:relative;left:auto}
 
 .py-load{position:relative;width:344px;display:flex;flex-direction:column;align-items:center;gap:16px;padding:28px 24px 24px;border-radius:24px;background:#fff;transform:scale(.94);transition:transform .25s;cursor:default}
@@ -2653,7 +2653,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 </style>
 <style data-part="98-skin">
 /* 98-skin · 오늘 홈 방 배경(Figma 01-17 배경 스킨) + 출석 진행 */
-#stage .hm-skin{position:absolute;left:0;top:0;width:440px;height:560px;pointer-events:none;overflow:hidden;-webkit-mask:url(assets/home/skin-mask.svg?v=d1ed36092d) 0 0/100% 100% no-repeat;mask:url(assets/home/skin-mask.svg?v=d1ed36092d) 0 0/100% 100% no-repeat}
+#stage .hm-skin{position:absolute;left:0;top:0;width:440px;height:560px;pointer-events:none;overflow:hidden;-webkit-mask:url(assets/home/skin-mask.svg?v=ca5ae76d8f) 0 0/100% 100% no-repeat;mask:url(assets/home/skin-mask.svg?v=ca5ae76d8f) 0 0/100% 100% no-repeat}
 #stage .hm-skin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #stage .hm-skin .fade{position:absolute;left:0;right:0;top:57.5%;height:42.9%;background:linear-gradient(180deg,rgba(251,250,254,0) 0%,rgba(251,250,254,.75) 55%,#fbfafe 100%)}
 #stage .hm-skin .dark{position:absolute;left:0;right:0;top:0;height:260px;background:linear-gradient(180deg,rgba(41,33,66,.32) 0%,rgba(41,33,66,.1) 60%,rgba(41,33,66,0) 100%)}
@@ -2691,14 +2691,14 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 00-01 스플래시 -->
 <section class="screen" id="s-splash">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
   <div class="mid" data-y="309">
-    <img class="floor" data-y="425" src="assets/floor-shadow.svg?v=d1ed36092d" alt="">
+    <img class="floor" data-y="425" src="assets/floor-shadow.svg?v=ca5ae76d8f" alt="">
     <div class="intro-orb cycle" data-y="309"></div>
-    <img class="spark" data-y="286" style="left:332px;width:7px" src="assets/sparkle-1.svg?v=d1ed36092d" alt="">
-    <img class="spark" data-y="470" style="left:118px;width:6px;animation-delay:.8s" src="assets/sparkle-2.svg?v=d1ed36092d" alt="">
-    <img class="spark" data-y="360" style="left:72px;width:5px;animation-delay:1.5s" src="assets/sparkle-3.svg?v=d1ed36092d" alt="">
+    <img class="spark" data-y="286" style="left:332px;width:7px" src="assets/sparkle-1.svg?v=ca5ae76d8f" alt="">
+    <img class="spark" data-y="470" style="left:118px;width:6px;animation-delay:.8s" src="assets/sparkle-2.svg?v=ca5ae76d8f" alt="">
+    <img class="spark" data-y="360" style="left:72px;width:5px;animation-delay:1.5s" src="assets/sparkle-3.svg?v=ca5ae76d8f" alt="">
     <div class="logo" data-y="482"><div class="name">마음구슬</div><div class="tag">당신의 마음을 구슬로 풀어내요</div></div>
   </div>
   <button class="btn-main" data-b="76" onclick="riseToLogin()">시작하기</button>
@@ -2707,25 +2707,25 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 00-04 로그인 -->
 <section class="screen hidden" id="s-login">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <img class="floor" data-m="363" src="assets/floor-shadow.svg?v=d1ed36092d" alt="">
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <img class="floor" data-m="363" src="assets/floor-shadow.svg?v=ca5ae76d8f" alt="">
   <div class="intro-orb cycle" data-m="247"></div>
-  <img class="spark" data-m="224" style="left:332px;width:7px" src="assets/sparkle-1.svg?v=d1ed36092d" alt="">
-  <img class="spark" data-m="408" style="left:118px;width:6px;animation-delay:.8s" src="assets/sparkle-2.svg?v=d1ed36092d" alt="">
-  <img class="spark" data-m="298" style="left:72px;width:5px;animation-delay:1.4s" src="assets/sparkle-2.svg?v=d1ed36092d" alt="">
+  <img class="spark" data-m="224" style="left:332px;width:7px" src="assets/sparkle-1.svg?v=ca5ae76d8f" alt="">
+  <img class="spark" data-m="408" style="left:118px;width:6px;animation-delay:.8s" src="assets/sparkle-2.svg?v=ca5ae76d8f" alt="">
+  <img class="spark" data-m="298" style="left:72px;width:5px;animation-delay:1.4s" src="assets/sparkle-2.svg?v=ca5ae76d8f" alt="">
   <div class="logo" data-m="420"><div class="name">마음구슬</div><div class="tag">당신의 마음을 구슬로 풀어내요</div></div>
   <p class="abs" data-b="271" style="left:0;right:0;text-align:center;font-size:13px;font-weight:500;color:#57546a">로그인하면 구슬과 일기를 안전하게 보관해요</p>
-  <button class="sns apple" data-b="204" onclick="loginWith()"><span class="ic"><img src="assets/icon-apple.png?v=d1ed36092d" style="position:absolute;left:-2.7px;top:-1.2px;width:25.5px;height:22.4px;object-fit:cover" alt=""></span>Apple로 계속하기</button>
-  <button class="sns kakao" data-b="140" onclick="loginWith()"><span class="ic"><img src="assets/icon-kakao.png?v=d1ed36092d" style="position:absolute;left:-2.1px;top:1.8px;width:24.65px;height:16.4px" alt=""></span>카카오로 계속하기</button>
-  <button class="sns google" data-b="76" onclick="loginWith()"><span class="ic"><img src="assets/icon-google.png?v=d1ed36092d" style="position:absolute;left:1.8px;top:1.5px;width:16.5px;height:16.8px" alt=""></span>Google로 계속하기</button>
+  <button class="sns apple" data-b="204" onclick="loginWith()"><span class="ic"><img src="assets/icon-apple.png?v=ca5ae76d8f" style="position:absolute;left:-2.7px;top:-1.2px;width:25.5px;height:22.4px;object-fit:cover" alt=""></span>Apple로 계속하기</button>
+  <button class="sns kakao" data-b="140" onclick="loginWith()"><span class="ic"><img src="assets/icon-kakao.png?v=ca5ae76d8f" style="position:absolute;left:-2.1px;top:1.8px;width:24.65px;height:16.4px" alt=""></span>카카오로 계속하기</button>
+  <button class="sns google" data-b="76" onclick="loginWith()"><span class="ic"><img src="assets/icon-google.png?v=ca5ae76d8f" style="position:absolute;left:1.8px;top:1.5px;width:16.5px;height:16.8px" alt=""></span>Google로 계속하기</button>
 </section>
 
 <!-- 00-04A 닉네임 -->
 <section class="screen hidden" id="s-nick">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" onclick="backTo('s-login')"><img src="assets/angle-left.svg?v=d1ed36092d" alt="뒤로"></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" onclick="backTo('s-login')"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt="뒤로"></button>
   <h1 class="h1" style="top:126px;font-size:24px;line-height:1.35">닉네임을 정해요</h1>
   <p class="desc" style="top:168px;color:#57546a">공감 랭킹의 주간 공감 순위에만 보이는 이름이에요</p>
   <label class="field" id="nickField" style="top:246px">
@@ -2741,16 +2741,16 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 00-05 약관 -->
 <section class="screen hidden" id="s-terms">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" onclick="backTo('s-login')"><img src="assets/angle-left.svg?v=d1ed36092d" alt="뒤로"></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" onclick="backTo('s-login')"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt="뒤로"></button>
   <h1 class="h1" style="top:118px;font-size:24px;line-height:1.4">마음구슬을 시작하기 전에<br>약관에 동의해 주세요</h1>
   <p class="desc" style="top:196px;color:#57546a">편하게 마음을 나눌 수 있도록 꼭 필요한 약속이에요</p>
   <div class="terms" id="terms">
-    <button class="row all" data-k="all"><span class="chk big"><img src="assets/check-mark.svg?v=d1ed36092d" alt=""></span><span class="lbl">모두 동의</span></button>
-    <div class="row item" data-k="req1"><button class="tg" type="button" role="checkbox"><span class="chk sm"><img src="assets/check-mark.svg?v=d1ed36092d" alt=""></span><span class="lbl">(필수) 이용약관 동의</span></button><button class="chev-hit" type="button" data-doc="terms" aria-label="이용약관 보기"><img class="chev" src="assets/chevron.svg?v=d1ed36092d" alt=""></button></div>
-    <div class="row item" data-k="req2"><button class="tg" type="button" role="checkbox"><span class="chk sm"><img src="assets/check-mark.svg?v=d1ed36092d" alt=""></span><span class="lbl">(필수) 개인정보 처리방침 동의</span></button><button class="chev-hit" type="button" data-doc="privacy" aria-label="개인정보 처리방침 보기"><img class="chev" src="assets/chevron.svg?v=d1ed36092d" alt=""></button></div>
-    <div class="row item" data-k="opt"><button class="tg" type="button" role="checkbox"><span class="chk sm"><img src="assets/check-mark.svg?v=d1ed36092d" alt=""></span><span class="lbl">(선택) 알림 수신 동의</span></button><button class="chev-hit" type="button" data-doc="noti" aria-label="알림 수신 안내 보기"><img class="chev" src="assets/chevron.svg?v=d1ed36092d" alt=""></button></div>
+    <button class="row all" data-k="all"><span class="chk big"><img src="assets/check-mark.svg?v=ca5ae76d8f" alt=""></span><span class="lbl">모두 동의</span></button>
+    <div class="row item" data-k="req1"><button class="tg" type="button" role="checkbox"><span class="chk sm"><img src="assets/check-mark.svg?v=ca5ae76d8f" alt=""></span><span class="lbl">(필수) 이용약관 동의</span></button><button class="chev-hit" type="button" data-doc="terms" aria-label="이용약관 보기"><img class="chev" src="assets/chevron.svg?v=ca5ae76d8f" alt=""></button></div>
+    <div class="row item" data-k="req2"><button class="tg" type="button" role="checkbox"><span class="chk sm"><img src="assets/check-mark.svg?v=ca5ae76d8f" alt=""></span><span class="lbl">(필수) 개인정보 처리방침 동의</span></button><button class="chev-hit" type="button" data-doc="privacy" aria-label="개인정보 처리방침 보기"><img class="chev" src="assets/chevron.svg?v=ca5ae76d8f" alt=""></button></div>
+    <div class="row item" data-k="opt"><button class="tg" type="button" role="checkbox"><span class="chk sm"><img src="assets/check-mark.svg?v=ca5ae76d8f" alt=""></span><span class="lbl">(선택) 알림 수신 동의</span></button><button class="chev-hit" type="button" data-doc="noti" aria-label="알림 수신 안내 보기"><img class="chev" src="assets/chevron.svg?v=ca5ae76d8f" alt=""></button></div>
   </div>
   <p class="abs" style="left:28px;top:518px;font-size:12px;font-weight:500;color:var(--dim)">알림 수신은 설정에서 언제든 바꿀 수 있어요</p>
   <button class="btn-main" id="termsGo" data-b="48" onclick="go('s-age')">동의하고 시작하기</button>
@@ -2758,17 +2758,17 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 00-06 알림 -->
 <section class="screen hidden" id="s-noti">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" onclick="backTo('s-age')"><img src="assets/angle-left.svg?v=d1ed36092d" alt="뒤로"></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" onclick="backTo('s-age')"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt="뒤로"></button>
   <h1 class="h1" style="top:118px;font-size:24px;line-height:1.4">마음구슬의<br>알림을 켜 둘까요?</h1>
   <p class="desc" style="top:196px;color:#57546a">마음을 나누는 순간을 놓치지 않게 알려 드릴게요</p>
   <div class="nkinds" style="top:246px">
-    <div class="nk"><i class="ill"><img class="big" src="assets/noti/ill-bubble.png?v=d1ed36092d" alt=""></i><p><b>대화 요청이 왔을 때</b><span>누군가 내 마음과 이야기하고 싶어 해요</span></p></div>
+    <div class="nk"><i class="ill"><img class="big" src="assets/noti/ill-bubble.png?v=ca5ae76d8f" alt=""></i><p><b>대화 요청이 왔을 때</b><span>누군가 내 마음과 이야기하고 싶어 해요</span></p></div>
     <hr>
-    <div class="nk"><i class="ill ok"><img class="big" src="assets/noti/ill-bubble.png?v=d1ed36092d" alt=""><img class="big chk" src="assets/noti/ill-check.png?v=d1ed36092d" alt=""><em></em></i><p><b>요청이 수락됐을 때</b><span>바로 대화를 시작할 수 있어요</span></p></div>
+    <div class="nk"><i class="ill ok"><img class="big" src="assets/noti/ill-bubble.png?v=ca5ae76d8f" alt=""><img class="big chk" src="assets/noti/ill-check.png?v=ca5ae76d8f" alt=""><em></em></i><p><b>요청이 수락됐을 때</b><span>바로 대화를 시작할 수 있어요</span></p></div>
     <hr>
-    <div class="nk"><i class="ill"><img class="full" src="assets/noti/ill-diary.png?v=d1ed36092d" alt=""></i><p><b>일기 쓰는 시간</b><span>정한 시간에 오늘 마음을 물어봐요</span></p></div>
+    <div class="nk"><i class="ill"><img class="full" src="assets/noti/ill-diary.png?v=ca5ae76d8f" alt=""></i><p><b>일기 쓰는 시간</b><span>정한 시간에 오늘 마음을 물어봐요</span></p></div>
   </div>
   <button class="btn-main" data-b="84" onclick="signupDone(true);toast('알림을 켰어요');go('s-motion',{fade:true})">알림 받기</button>
   <button class="link" data-b="48" style="color:#57546a" onclick="signupDone(false);go('s-motion',{fade:true})">나중에 할게요</button>
@@ -2776,9 +2776,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 00-07 나이 확인 -->
 <section class="screen hidden" id="s-age">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" onclick="backTo('s-terms')"><img src="assets/angle-left.svg?v=d1ed36092d" alt="뒤로"></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" onclick="backTo('s-terms')"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt="뒤로"></button>
   <h1 class="h1" style="top:118px;font-size:24px;line-height:1.4">마음구슬에게<br>태어난 년도를 알려주세요</h1>
   <p class="desc" style="top:196px;line-height:1.5;color:#57546a">입력한 나이는 다른 사람에게 보이지 않아요</p>
   <div class="wheel" style="top:246px">
@@ -2795,8 +2795,8 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 00-08 나이 제한 -->
 <section class="screen hidden" id="s-agelimit">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
   <div class="abs" data-m="394" style="left:28px;width:384px;text-align:center">
     <p style="font-size:22px;font-weight:700">지금은 가입할 수 없어요</p>
     <p style="margin-top:10px;font-size:14px;font-weight:500;color:#57546a;line-height:1.5">마음구슬은 만 19세 이상만 쓸 수 있어요.<br>나중에 다시 만나요.</p>
@@ -2806,9 +2806,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 00-10 기록 이어받기 -->
 <section class="screen hidden" id="s-welcome">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <img class="abs" style="left:120px;top:126px;width:200px;height:198px" src="assets/reunion-orb.svg?v=d1ed36092d" alt="">
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <img class="abs" style="left:120px;top:126px;width:200px;height:198px" src="assets/reunion-orb.svg?v=ca5ae76d8f" alt="">
   <p class="abs" style="left:0;right:0;top:318px;text-align:center;font-size:24px;font-weight:700">다시 만나서 반가워요</p>
   <p class="abs" style="left:0;right:0;top:360px;text-align:center;font-size:14px;font-weight:500;color:var(--sub)">지난 일기 42개와 구슬을 그대로 불러왔어요.</p>
   <div class="rec" style="top:416px">
@@ -2823,47 +2823,47 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 00-02M 시작 모션 -->
 <section class="screen hidden" id="s-motion">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <img class="floor" data-m="425" src="assets/floor-shadow.svg?v=d1ed36092d" alt="">
-  <div class="intro-orb cycle" data-m="309"><img class="face" src="assets/orb-sleep.svg?v=d1ed36092d" alt=""></div>
-  <div class="mo-zz" data-m="286"><img class="zz" style="top:0" src="assets/zz.svg?v=d1ed36092d" alt=""></div>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <img class="floor" data-m="425" src="assets/floor-shadow.svg?v=ca5ae76d8f" alt="">
+  <div class="intro-orb cycle" data-m="309"><img class="face" src="assets/orb-sleep.svg?v=ca5ae76d8f" alt=""></div>
+  <div class="mo-zz" data-m="286"><img class="zz" style="top:0" src="assets/zz.svg?v=ca5ae76d8f" alt=""></div>
   <div class="logo" data-m="482"><div class="name">마음구슬</div><div class="tag">당신의 마음을 구슬로 풀어내요</div></div>
   <div class="startbox abs" data-b="36" style="left:95px;width:250px;height:96px"></div>
 </section>
 
 <!-- 01-01 / 01-02 오늘 -->
 <section class="screen hidden" id="s-today">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
   <p class="date" id="todayDate">12월 16일 수요일</p>
   <p class="today-title">오늘의 마음</p>
   <!-- Figma 01-01~: 출석 진행 표시 · 상단 버튼 묶음(꾸미기/우편/설정) · 처음 한 번 꾸미기 안내 (스타일·연결은 10-home) -->
-  <div class="hm-attend"><img src="assets/home/ic-gift.svg?v=d1ed36092d" alt=""><b>출석 선물 하얀 방까지 2일</b><img class="dots" src="assets/home/attend-dots.svg?v=d1ed36092d" alt=""></div>
+  <div class="hm-attend"><img src="assets/home/ic-gift.svg?v=ca5ae76d8f" alt=""><b>출석 선물 하얀 방까지 2일</b><img class="dots" src="assets/home/attend-dots.svg?v=ca5ae76d8f" alt=""></div>
   <div class="hm-topbtns">
-    <button class="deco" data-to="꾸미기" aria-label="꾸미기"><img src="assets/home/ic-deco.svg?v=d1ed36092d" alt=""></button><i></i>
-    <button data-to="우편" aria-label="우편"><img class="mail" src="assets/home/ic-mail.svg?v=d1ed36092d" alt=""></button><i></i>
-    <button data-to="설정" aria-label="설정"><img src="assets/home/ic-settings.svg?v=d1ed36092d" alt=""></button>
+    <button class="deco" data-to="꾸미기" aria-label="꾸미기"><img src="assets/home/ic-deco.svg?v=ca5ae76d8f" alt=""></button><i></i>
+    <button data-to="우편" aria-label="우편"><img class="mail" src="assets/home/ic-mail.svg?v=ca5ae76d8f" alt=""></button><i></i>
+    <button data-to="설정" aria-label="설정"><img src="assets/home/ic-settings.svg?v=ca5ae76d8f" alt=""></button>
   </div>
-  <div class="hm-tip"><img src="assets/home/tail.svg?v=d1ed36092d" alt=""><span>구슬 방을 꾸며 보세요</span></div>
-  <img class="emo-glow" id="glowSleep" data-m="154" src="assets/glow-sleep.svg?v=d1ed36092d" alt="">
+  <div class="hm-tip"><img src="assets/home/tail.svg?v=ca5ae76d8f" alt=""><span>구슬 방을 꾸며 보세요</span></div>
+  <img class="emo-glow" id="glowSleep" data-m="154" src="assets/glow-sleep.svg?v=ca5ae76d8f" alt="">
   <div class="emo-glow color" id="glowColor" data-m="154" style="opacity:0"></div>
   <div class="big-orb" id="bigOrb" data-m="309"></div>
-  <img class="zz" id="zz" data-m="286" src="assets/zz.svg?v=d1ed36092d" alt="">
-  <img class="spark" data-m="286" style="left:332px;width:7px" src="assets/sparkle-1.svg?v=d1ed36092d" alt="">
-  <img class="spark" data-m="470" style="left:118px;width:6px;animation-delay:.8s" src="assets/sparkle-2.svg?v=d1ed36092d" alt="">
-  <img class="spark" data-m="360" style="left:72px;width:5px;animation-delay:1.5s" src="assets/sparkle-3.svg?v=d1ed36092d" alt="">
+  <img class="zz" id="zz" data-m="286" src="assets/zz.svg?v=ca5ae76d8f" alt="">
+  <img class="spark" data-m="286" style="left:332px;width:7px" src="assets/sparkle-1.svg?v=ca5ae76d8f" alt="">
+  <img class="spark" data-m="470" style="left:118px;width:6px;animation-delay:.8s" src="assets/sparkle-2.svg?v=ca5ae76d8f" alt="">
+  <img class="spark" data-m="360" style="left:72px;width:5px;animation-delay:1.5s" src="assets/sparkle-3.svg?v=ca5ae76d8f" alt="">
   <div class="guide" data-m="512"><b id="gTitle">아직 잠들어 있어요</b><span id="gSub">오늘의 마음을 고르면 구슬이 깨어나요</span></div>
   <div class="emos" id="emos" data-m="618"></div>
-  <button class="plus-btn" data-m="711" onclick="later('01-03')"><span class="badge-plus">PLUS</span>섞인 마음 고르기<img src="assets/arrow-small.svg?v=d1ed36092d" alt=""></button>
+  <button class="plus-btn" data-m="711" onclick="later('01-03')"><span class="badge-plus">PLUS</span>섞인 마음 고르기<img src="assets/arrow-small.svg?v=ca5ae76d8f" alt=""></button>
   <button class="btn-main" id="wakeBtn" data-b="32" disabled onclick="wake()">구슬 깨우기</button>
 </section>
 
 <!-- part: 10-home -->
 <!-- 01-04 오늘 · 구슬 깨어남 / 01-05·01-07 마음 바꾸기 열림 / 01-06 마음 바꿈 / 01-10 일기 저장 후 / 01-12 처음 한 번 대화 안내 -->
 <section class="screen hidden" id="s-home">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
   <div class="hm-glow" data-m="257"><i id="hmGlowA"></i></div>
   <div class="hm-glow" data-m="257"><i id="hmGlowB" style="opacity:0"></i></div>
 
@@ -2871,13 +2871,13 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <p class="today-title">오늘의 마음</p>
 
   <!-- 위쪽 묶음 (Figma: 01-01 ~ 01-20 모두) -->
-  <div class="hm-attend"><img src="assets/home/ic-gift.svg?v=d1ed36092d" alt=""><b>출석 선물 하얀 방까지 2일</b><img class="dots" src="assets/home/attend-dots.svg?v=d1ed36092d" alt=""></div>
+  <div class="hm-attend"><img src="assets/home/ic-gift.svg?v=ca5ae76d8f" alt=""><b>출석 선물 하얀 방까지 2일</b><img class="dots" src="assets/home/attend-dots.svg?v=ca5ae76d8f" alt=""></div>
   <div class="hm-topbtns">
-    <button class="deco" data-to="꾸미기" aria-label="꾸미기"><img src="assets/home/ic-deco.svg?v=d1ed36092d" alt=""></button><i></i>
-    <button data-to="우편" aria-label="우편"><img class="mail" src="assets/home/ic-mail.svg?v=d1ed36092d" alt=""></button><i></i>
-    <button data-to="설정" aria-label="설정"><img src="assets/home/ic-settings.svg?v=d1ed36092d" alt=""></button>
+    <button class="deco" data-to="꾸미기" aria-label="꾸미기"><img src="assets/home/ic-deco.svg?v=ca5ae76d8f" alt=""></button><i></i>
+    <button data-to="우편" aria-label="우편"><img class="mail" src="assets/home/ic-mail.svg?v=ca5ae76d8f" alt=""></button><i></i>
+    <button data-to="설정" aria-label="설정"><img src="assets/home/ic-settings.svg?v=ca5ae76d8f" alt=""></button>
   </div>
-  <div class="hm-tip" id="hmTip"><img src="assets/home/tail.svg?v=d1ed36092d" alt=""><span>구슬 방을 꾸며 보세요</span></div>
+  <div class="hm-tip" id="hmTip"><img src="assets/home/tail.svg?v=ca5ae76d8f" alt=""><span>구슬 방을 꾸며 보세요</span></div>
 
   <i class="hm-floor" data-m="429"></i>
   <div id="homeOrbSlot"></div>
@@ -2887,7 +2887,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <circle cx="246" cy="62" r="4" opacity=".94"/><circle cx="73" cy="31" r="3" opacity=".75"/><circle cx="69" cy="159" r="5" opacity=".94"/>
   </svg>
 
-  <button class="hm-chip" id="hmChip" data-m="474"><span class="dot"></span><b id="hmChipName">설렘</b><img src="assets/home/chev-down.svg?v=d1ed36092d" alt=""></button>
+  <button class="hm-chip" id="hmChip" data-m="474"><span class="dot"></span><b id="hmChipName">설렘</b><img src="assets/home/chev-down.svg?v=ca5ae76d8f" alt=""></button>
   <button class="hm-chip-hit" data-m="464" aria-label="마음 바꾸기"></button>
 
   <!-- 01-04 / 01-06: 깨어남 안내 + 일기 쓰기 -->
@@ -2921,9 +2921,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
         <p>지금 내 마음은 <em id="hmChatEmo">설렘</em>이에요.<br>고른 사람만 나에게 대화를 요청할 수 있어요.</p>
       </div>
       <div class="opts" id="hmChatOpts">
-        <button class="on" data-v="all"><i class="ic"><img class="all" src="assets/home/chat/pair-all.svg?v=d1ed36092d" alt=""></i><span><b>누구나</b><small>마음 상관없이 나눠요</small></span><img class="rd" src="assets/home/chat/radio-on.svg?v=d1ed36092d" alt=""></button>
-        <button data-v="same"><i class="ic" id="hmPairSame"></i><span><b>같은 마음</b><small>나와 같은 마음인 사람과 나눠요</small></span><img class="rd" src="assets/home/chat/radio-off.svg?v=d1ed36092d" alt=""></button>
-        <button data-v="diff"><i class="ic" id="hmPairDiff"></i><span><b>다른 마음</b><small>나와 다른 마음인 사람과 나눠요</small></span><img class="rd" src="assets/home/chat/radio-off.svg?v=d1ed36092d" alt=""></button>
+        <button class="on" data-v="all"><i class="ic"><img class="all" src="assets/home/chat/pair-all.svg?v=ca5ae76d8f" alt=""></i><span><b>누구나</b><small>마음 상관없이 나눠요</small></span><img class="rd" src="assets/home/chat/radio-on.svg?v=ca5ae76d8f" alt=""></button>
+        <button data-v="same"><i class="ic" id="hmPairSame"></i><span><b>같은 마음</b><small>나와 같은 마음인 사람과 나눠요</small></span><img class="rd" src="assets/home/chat/radio-off.svg?v=ca5ae76d8f" alt=""></button>
+        <button data-v="diff"><i class="ic" id="hmPairDiff"></i><span><b>다른 마음</b><small>나와 다른 마음인 사람과 나눠요</small></span><img class="rd" src="assets/home/chat/radio-off.svg?v=ca5ae76d8f" alt=""></button>
       </div>
       <p class="info">광장의 내 구슬에 이 표시가 붙어요.<br>대화는 내가 수락해야 시작되고, 24시간 뒤 대화방이 닫혀요.<br>나중에 대화 탭의 요청 버튼에서 언제든 바꿀 수 있어요.</p>
       <button class="btn-pop hm-chat-go" id="hmChatGo">이렇게 시작하기</button>
@@ -2938,7 +2938,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 <div class="dim hm-plusdim" id="hmPlusDim">
   <div class="hm-psheet">
     <i class="handle"></i>
-    <span class="porb"><img src="assets/home/plus-orb.svg?v=d1ed36092d" alt=""></span>
+    <span class="porb"><img src="assets/home/plus-orb.svg?v=ca5ae76d8f" alt=""></span>
     <span class="badge">PLUS</span>
     <b>두 마음을 함께 고르려면<br>PLUS가 필요해요</b>
     <p>설렘과 불안이 섞인 구슬로<br>오늘을 더 정확하게 남길 수 있어요</p>
@@ -2950,13 +2950,13 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 <!-- part: 11-diary -->
 <!-- 01-08 일기 쓰기 · 01-09 저장 확인 · 01-11 일기 고치기 · 01-21 나가기 확인 · 01-22 글자 수 넘음 -->
 <section class="screen hidden" id="s-diary">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
   <p class="dy-title">오늘의 일기</p>
-  <button class="dy-close" id="dyClose" aria-label="닫기"><span><img src="assets/diary/icon-close.svg?v=d1ed36092d" alt=""></span></button>
+  <button class="dy-close" id="dyClose" aria-label="닫기"><span><img src="assets/diary/icon-close.svg?v=ca5ae76d8f" alt=""></span></button>
 
   <div class="dy-emo">
-    <span class="dy-orb"><img id="dyOrb" src="assets/diary/orb-seollem-44.svg?v=d1ed36092d" alt=""></span>
+    <span class="dy-orb"><img id="dyOrb" src="assets/diary/orb-seollem-44.svg?v=ca5ae76d8f" alt=""></span>
     <span class="dy-head"><span class="dy-date" id="dyDate">12월 16일 수요일</span><b id="dyEmoName">오늘은 설렘</b></span>
   </div>
   <button class="dy-change" id="dyChange"><span>마음 바꾸기</span></button>
@@ -3025,7 +3025,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <div class="chg-dim" onclick="chgClose()"></div>
   <div class="chg-sheet" style="height:452px">
     <i class="chg-grip"></i>
-    <img class="abs" src="assets/change/ad-icon.svg?v=d1ed36092d" alt="" style="left:192px;top:34px;width:56px;height:56px">
+    <img class="abs" src="assets/change/ad-icon.svg?v=ca5ae76d8f" alt="" style="left:192px;top:34px;width:56px;height:56px">
     <p class="chg-t" style="top:108px">광고를 보고 오늘 감정을 바꿀까요?</p>
     <p class="chg-d" style="top:142px">저장한 뒤에도 하루 한 번 바꿀 수 있어요</p>
     <div class="chg-note" style="top:182px"><b>받은 공감과 진행 중인 대화는 그대로 남아요</b><span>구슬 색 · 광장 구슬 · 캘린더 · 리포트는 새 감정으로 바뀌어요</span></div>
@@ -3086,7 +3086,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <p class="chg-adleft" id="chgAdLeft">15초 남음</p>
   <button class="chg-adx" id="chgAdX" onclick="chgAdClose()" aria-label="닫기"><svg width="36" height="36" viewBox="0 0 36 36"><path d="M13 13L23 23M23 13L13 23" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   <div class="chg-adbox" data-m="150">
-    <img class="abs" src="assets/change/ad-circle.svg?v=d1ed36092d" alt="" style="left:160px;top:230px;width:72px;height:72px">
+    <img class="abs" src="assets/change/ad-circle.svg?v=ca5ae76d8f" alt="" style="left:160px;top:230px;width:72px;height:72px">
     <svg class="abs" style="left:187px;top:252px" width="22" height="28" viewBox="0 0 22 28"><path d="M0 0L22 14L0 28V0Z" fill="#3b3650"/></svg>
     <p class="chg-adname">광고 영역</p>
     <p class="chg-adsub">앱스토어 · 플레이스토어 보상형 광고</p>
@@ -3099,9 +3099,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 <!-- part: 20-square -->
 <!-- 02 광장 (02-01 ~ 02-07). 상태는 parts/20-square.js 가 그림 -->
 <section class="screen hidden" id="s-square">
-  <img class="sq-glow" style="left:-247px;top:-138px;width:544px;height:544px" src="assets/square/glow-1.svg?v=d1ed36092d" alt="">
-  <img class="sq-glow" style="left:167px;top:113px;width:519px;height:519px" src="assets/square/glow-2.svg?v=d1ed36092d" alt="">
-  <img class="sq-glow" style="left:-156px;bottom:-163px;width:636px;height:592px" src="assets/square/glow-3.svg?v=d1ed36092d" alt="">
+  <img class="sq-glow" style="left:-247px;top:-138px;width:544px;height:544px" src="assets/square/glow-1.svg?v=ca5ae76d8f" alt="">
+  <img class="sq-glow" style="left:167px;top:113px;width:519px;height:519px" src="assets/square/glow-2.svg?v=ca5ae76d8f" alt="">
+  <img class="sq-glow" style="left:-156px;bottom:-163px;width:636px;height:592px" src="assets/square/glow-3.svg?v=ca5ae76d8f" alt="">
 
   <!-- 머리말 -->
   <div class="sq-head">
@@ -3114,14 +3114,14 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
   <!-- 02-06 내 구슬 올리기 안내 -->
   <button class="sq-mycard" id="sqMyCard" onclick="goTab('today')">
-    <span class="o"><img src="assets/square/sleep-orb.svg?v=d1ed36092d" alt=""></span>
+    <span class="o"><img src="assets/square/sleep-orb.svg?v=ca5ae76d8f" alt=""></span>
     <b>내 구슬도 올려 볼까요?</b>
     <span class="d">오늘 마음을 고르면 광장에 함께 떠요</span>
-    <img class="chev" src="assets/square/chev.svg?v=d1ed36092d" alt="">
+    <img class="chev" src="assets/square/chev.svg?v=ca5ae76d8f" alt="">
   </button>
 
   <!-- 02-04 숨긴 뒤 토스트 (되돌리기) -->
-  <div class="sq-undo" id="sqUndo" role="status"><img src="assets/orb/eye-off-white.svg?v=d1ed36092d" alt=""><span>이 구슬을 숨겼어요</span><i></i><button id="sqUndoBtn">되돌리기</button></div>
+  <div class="sq-undo" id="sqUndo" role="status"><img src="assets/orb/eye-off-white.svg?v=ca5ae76d8f" alt=""><span>이 구슬을 숨겼어요</span><i></i><button id="sqUndoBtn">되돌리기</button></div>
 
   <!-- 구슬 맵 (세로 스크롤) -->
   <div class="sq-map" id="sqMap"><div class="sq-inner" id="sqInner"></div></div>
@@ -3142,11 +3142,11 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       <i class="grip"></i>
       <div class="hd"><p class="t">마음 광장, 이렇게 봐요</p><p class="d">구슬에 붙은 표시로 그 마음이 어떤 상태인지 알 수 있어요.</p></div>
       <div class="opts">
-        <div class="opt"><span class="ob"><span class="o" style="top:6px"><img src="assets/orb-gippeum.svg?v=d1ed36092d" alt=""></span></span>
+        <div class="opt"><span class="ob"><span class="o" style="top:6px"><img src="assets/orb-gippeum.svg?v=ca5ae76d8f" alt=""></span></span>
           <span class="tx"><b>없음 · 감정만 고른 마음</b><span>오늘의 감정 구슬만 골랐어요</span></span></div>
-        <div class="opt"><span class="ob"><span class="o" style="top:11px"><img src="assets/orb-seollem.svg?v=d1ed36092d" alt=""></span><img class="vc" src="assets/square/voice.svg?v=d1ed36092d" alt=""></span>
+        <div class="opt"><span class="ob"><span class="o" style="top:11px"><img src="assets/orb-seollem.svg?v=ca5ae76d8f" alt=""></span><img class="vc" src="assets/square/voice.svg?v=ca5ae76d8f" alt=""></span>
           <span class="tx"><b>말풍선 · 글로 남긴 마음</b><span>누르면 속마음을 읽을 수 있어요</span></span></div>
-        <div class="opt"><span class="ob"><span class="o" style="top:6px"><img src="assets/orb-pyeongon.svg?v=d1ed36092d" alt=""></span><img class="ch" src="assets/square/chat-badge.svg?v=d1ed36092d" alt=""></span>
+        <div class="opt"><span class="ob"><span class="o" style="top:6px"><img src="assets/orb-pyeongon.svg?v=ca5ae76d8f" alt=""></span><img class="ch" src="assets/square/chat-badge.svg?v=ca5ae76d8f" alt=""></span>
           <span class="tx"><b>초록 말풍선 · 대화하고 싶은 마음</b><span>요청을 보내고, 수락되면 마음을 나눠요</span></span></div>
       </div>
       <button class="sq-ok" onclick="sqCloseGuide()">알겠어요</button>
@@ -3157,9 +3157,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 <!-- part: 30-chat -->
 <!-- 04 대화 탭 (04-14 요청 ON / 04-15 요청 OFF) + 04-17/04-18 요청 설정 시트. 상태는 parts/30-chat.js -->
 <section class="screen hidden" id="s-chat">
-  <img class="ct-glow" style="left:-244px;top:-138px;width:544px;height:544px" src="assets/chat/glow-1.svg?v=d1ed36092d" alt="">
-  <img class="ct-glow" style="left:167px;top:113px;width:519px;height:519px" src="assets/chat/glow-2.svg?v=d1ed36092d" alt="">
-  <img class="ct-glow" style="left:-156px;bottom:-163px;width:636px;height:592px" src="assets/chat/glow-3.svg?v=d1ed36092d" alt="">
+  <img class="ct-glow" style="left:-244px;top:-138px;width:544px;height:544px" src="assets/chat/glow-1.svg?v=ca5ae76d8f" alt="">
+  <img class="ct-glow" style="left:167px;top:113px;width:519px;height:519px" src="assets/chat/glow-2.svg?v=ca5ae76d8f" alt="">
+  <img class="ct-glow" style="left:-156px;bottom:-163px;width:636px;height:592px" src="assets/chat/glow-3.svg?v=ca5ae76d8f" alt="">
 
   <!-- 머리말 -->
   <p class="ct-title">대화</p>
@@ -3171,7 +3171,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <div class="ct-group fix">
       <p class="ct-gt">받은 요청<b>1</b></p>
       <div class="ct-card">
-        <button class="ct-item" data-go="04-06" data-k="buran" data-kind="received" data-id="c1"><span class="o"><img src="assets/chat/orb-buran.svg?v=d1ed36092d" alt=""></span>
+        <button class="ct-item" data-go="04-06" data-k="buran" data-kind="received" data-id="c1"><span class="o"><img src="assets/chat/orb-buran.svg?v=ca5ae76d8f" alt=""></span>
           <span class="tx"><span class="nm">불안 구슬</span><span class="ms">저도 내일이 기다려지는데 조금 떨려요.</span></span>
           <span class="rt"><span class="tm">5분 전</span></span></button>
       </div>
@@ -3179,19 +3179,19 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <div class="ct-group">
       <p class="ct-gt">대화 중<b>2</b></p>
       <div class="ct-card">
-        <button class="ct-item" data-go="04-07" data-k="pyeongon" data-kind="active" data-id="c2"><span class="o"><img src="assets/chat/orb-pyeongon.svg?v=d1ed36092d" alt=""></span>
+        <button class="ct-item" data-go="04-07" data-k="pyeongon" data-kind="active" data-id="c2"><span class="o"><img src="assets/chat/orb-pyeongon.svg?v=ca5ae76d8f" alt=""></span>
           <span class="tx"><span class="nm">평온 구슬</span><span class="ms">나: 저는 들떠서 잠이 안 올 것 같아요</span></span>
           <span class="rt"><span class="tm">10분 전</span></span></button>
         <i class="ct-div"></i>
-        <button class="ct-item" data-go="04-07" data-k="gippeum" data-kind="active" data-id="c3"><span class="o"><img src="assets/chat/orb-gippeum.svg?v=d1ed36092d" alt=""></span>
+        <button class="ct-item" data-go="04-07" data-k="gippeum" data-kind="active" data-id="c3"><span class="o"><img src="assets/chat/orb-gippeum.svg?v=ca5ae76d8f" alt=""></span>
           <span class="tx"><span class="nm">기쁨 구슬</span><span class="ms">역시 설렘 구슬님이 뭘 좀 아시네요! 대화가 잘 통해</span></span>
           <span class="rt"><span class="tm">1시간 전</span></span></button>
         <i class="ct-div"></i>
-        <button class="ct-item" data-go="04-07" data-k="seulpeum" data-kind="active" data-id="c4"><span class="o"><img src="assets/chat/orb-seulpeum.svg?v=d1ed36092d" alt=""></span>
+        <button class="ct-item" data-go="04-07" data-k="seulpeum" data-kind="active" data-id="c4"><span class="o"><img src="assets/chat/orb-seulpeum.svg?v=ca5ae76d8f" alt=""></span>
           <span class="tx"><span class="nm">슬픔 구슬<i class="ct-new">1</i></span><span class="ms">오늘 하루가 너무 길었어요. 들어 줘서 고마워요</span></span>
           <span class="rt"><span class="tm">11시간 전</span></span></button>
         <i class="ct-div"></i>
-        <button class="ct-item" data-go="04-08" data-k="hwanam" data-kind="active" data-id="c5"><span class="o"><img src="assets/chat/orb-hwanam.svg?v=d1ed36092d" alt=""></span>
+        <button class="ct-item" data-go="04-08" data-k="hwanam" data-kind="active" data-id="c5"><span class="o"><img src="assets/chat/orb-hwanam.svg?v=ca5ae76d8f" alt=""></span>
           <span class="tx"><span class="nm">화남 구슬<i class="ct-new">1</i></span><span class="ms">공감해주셔서 덕분에 웃겼어요 ㅋㅋㅋ</span></span>
           <span class="rt"><span class="tm">24시간 전</span></span></button>
       </div>
@@ -3199,7 +3199,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <div class="ct-group fix">
       <p class="ct-gt">보낸 요청<b>1</b></p>
       <div class="ct-card">
-        <button class="ct-item" data-go="04-03" data-k="gippeum" data-kind="sent" data-id="c6"><span class="o"><img src="assets/chat/orb-gippeum2.svg?v=d1ed36092d" alt=""></span>
+        <button class="ct-item" data-go="04-03" data-k="gippeum" data-kind="sent" data-id="c6"><span class="o"><img src="assets/chat/orb-gippeum2.svg?v=ca5ae76d8f" alt=""></span>
           <span class="tx"><span class="nm">기쁨 구슬</span><span class="ms">“발표 고생 많았어요! 저도 오늘 작은 일 하나로…”</span></span>
           <span class="rt"><span class="ct-badge" id="ctSent">수락 기다리는 중</span></span></button>
       </div>
@@ -3217,11 +3217,11 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <div class="ct-sheet">
       <i class="grip"></i>
       <div class="hd"><p class="t">대화 요청 설정</p><p class="d">켜 두면 고른 사람이 나에게 대화를 요청할 수 있어요.</p></div>
-      <button class="ct-sw" id="ctSw" role="switch" aria-checked="true"><span>요청 받기</span><img id="ctSwImg" src="assets/chat/switch-on.svg?v=d1ed36092d" alt=""></button>
+      <button class="ct-sw" id="ctSw" role="switch" aria-checked="true"><span>요청 받기</span><img id="ctSwImg" src="assets/chat/switch-on.svg?v=ca5ae76d8f" alt=""></button>
       <div class="ct-opts" id="ctOpts">
-        <button data-v="all"><img class="ic" src="assets/chat/pair-all.svg?v=d1ed36092d" alt=""><span class="tx"><b>누구나</b><small>마음 상관없이 나눠요</small></span><img class="rd" src="assets/chat/radio-off.svg?v=d1ed36092d" alt=""></button>
-        <button data-v="same"><img class="ic wide" src="assets/chat/pair-same.svg?v=d1ed36092d" alt=""><span class="tx"><b>같은 마음</b><small>나와 같은 마음인 사람과 나눠요</small></span><img class="rd" src="assets/chat/radio-off.svg?v=d1ed36092d" alt=""></button>
-        <button data-v="diff"><img class="ic wide" src="assets/chat/pair-diff.svg?v=d1ed36092d" alt=""><span class="tx"><b>다른 마음</b><small>나와 다른 마음인 사람과 나눠요</small></span><img class="rd" src="assets/chat/radio-off.svg?v=d1ed36092d" alt=""></button>
+        <button data-v="all"><img class="ic" src="assets/chat/pair-all.svg?v=ca5ae76d8f" alt=""><span class="tx"><b>누구나</b><small>마음 상관없이 나눠요</small></span><img class="rd" src="assets/chat/radio-off.svg?v=ca5ae76d8f" alt=""></button>
+        <button data-v="same"><img class="ic wide" src="assets/chat/pair-same.svg?v=ca5ae76d8f" alt=""><span class="tx"><b>같은 마음</b><small>나와 같은 마음인 사람과 나눠요</small></span><img class="rd" src="assets/chat/radio-off.svg?v=ca5ae76d8f" alt=""></button>
+        <button data-v="diff"><img class="ic wide" src="assets/chat/pair-diff.svg?v=ca5ae76d8f" alt=""><span class="tx"><b>다른 마음</b><small>나와 다른 마음인 사람과 나눠요</small></span><img class="rd" src="assets/chat/radio-off.svg?v=ca5ae76d8f" alt=""></button>
       </div>
       <p class="ct-info" id="ctInfo"></p>
       <button class="ct-save" id="ctSave">저장</button>
@@ -3234,16 +3234,16 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 04-03/04-04/04-05 보낸 요청 · 04-06 받은 요청 (+ 04-21 요청 취소 확인) -->
 <section class="screen hidden" id="s-chat-req">
-  <img class="c4-bg" src="assets/chatroom/square-blur.svg?v=d1ed36092d" alt="">
+  <img class="c4-bg" src="assets/chatroom/square-blur.svg?v=ca5ae76d8f" alt="">
   <div class="c4-bgfog"></div>
-  <img class="c4-glow" style="left:-247px;top:-138px;width:544px;height:544px" src="assets/chatroom/rq-glow-1.svg?v=d1ed36092d" alt="">
-  <img class="c4-glow" style="left:167px;top:113px;width:519px;height:519px" src="assets/chatroom/rq-glow-2.svg?v=d1ed36092d" alt="">
-  <img class="c4-glow" style="left:-156px;bottom:-163px;width:636px;height:592px" src="assets/chatroom/rq-glow-3.svg?v=d1ed36092d" alt="">
+  <img class="c4-glow" style="left:-247px;top:-138px;width:544px;height:544px" src="assets/chatroom/rq-glow-1.svg?v=ca5ae76d8f" alt="">
+  <img class="c4-glow" style="left:167px;top:113px;width:519px;height:519px" src="assets/chatroom/rq-glow-2.svg?v=ca5ae76d8f" alt="">
+  <img class="c4-glow" style="left:-156px;bottom:-163px;width:636px;height:592px" src="assets/chatroom/rq-glow-3.svg?v=ca5ae76d8f" alt="">
 
   <p class="c4-rq-title" id="c4RqTitle">대화를 요청했어요</p>
-  <button class="c4-x" id="c4RqX" aria-label="닫기"><i><img src="assets/chatroom/close.svg?v=d1ed36092d" alt=""></i></button>
+  <button class="c4-x" id="c4RqX" aria-label="닫기"><i><img src="assets/chatroom/close.svg?v=ca5ae76d8f" alt=""></i></button>
   <!-- 04-06 받은 요청: 닫기 옆 ⋯ → 04-28 받은 요청 · 더보기 (신고하기 · 차단하기) -->
-  <button class="c4-x c4-rqmore" id="c4RqMore" aria-label="더보기"><i><img src="assets/orb/more.svg?v=d1ed36092d" alt=""></i></button>
+  <button class="c4-x c4-rqmore" id="c4RqMore" aria-label="더보기"><i><img src="assets/orb/more.svg?v=ca5ae76d8f" alt=""></i></button>
 
   <div class="c4-rq-body" data-m="230">
     <div class="c4-rq-orbwrap">
@@ -3265,7 +3265,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       <span class="mine"><em>내 구슬</em><b id="c4RqMine"></b><em id="c4RqMineTail">에서 보낸 요청</em></span>
     </div>
   </div>
-  <span class="c4-state" id="c4RqState" data-m="712"><img src="assets/chatroom/clock.svg?v=d1ed36092d" alt=""><span id="c4RqStateT"></span></span>
+  <span class="c4-state" id="c4RqState" data-m="712"><img src="assets/chatroom/clock.svg?v=ca5ae76d8f" alt=""><span id="c4RqStateT"></span></span>
 
   <p class="c4-rq-note" id="c4RqNote" data-b="103"></p>
   <div class="c4-btns" data-b="32" id="c4RqBtns"></div>
@@ -3283,14 +3283,14 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 04-07 진행 중 / 04-08 1시간 남음 / 04-09 대화 끝 / 04-23 상대가 끝냄 + 04-10 더보기 · 04-11 신고 사유 · 04-12 신고 접수 · 04-13 차단 확인 · 04-20 나가기 확인 · 04-24 연락처·SNS 감지 -->
 <section class="screen hidden" id="s-chat-room">
-  <img class="c4-glow" style="left:20px;top:-344px;width:660px;height:660px" src="assets/chatroom/rm-glow-1.svg?v=d1ed36092d" alt="">
-  <img class="c4-glow" style="left:-180px;bottom:-264px;width:640px;height:640px" src="assets/chatroom/rm-glow-2.svg?v=d1ed36092d" alt="">
+  <img class="c4-glow" style="left:20px;top:-344px;width:660px;height:660px" src="assets/chatroom/rm-glow-1.svg?v=ca5ae76d8f" alt="">
+  <img class="c4-glow" style="left:-180px;bottom:-264px;width:640px;height:640px" src="assets/chatroom/rm-glow-2.svg?v=ca5ae76d8f" alt="">
 
   <div class="c4-hd">
-    <button class="ic" id="c4Back" aria-label="뒤로"><img src="assets/chatroom/back.svg?v=d1ed36092d" alt=""></button>
+    <button class="ic" id="c4Back" aria-label="뒤로"><img src="assets/chatroom/back.svg?v=ca5ae76d8f" alt=""></button>
     <span class="c4-orb" id="c4HdOrb" style="width:36px;height:36px"></span>
     <span class="nm"><b id="c4HdName">평온 구슬과 나누는 중</b><small id="c4HdSub">익명 · 오후 7:52에 시작</small></span>
-    <button class="ic" id="c4More" aria-label="더보기"><img src="assets/chatroom/more.svg?v=d1ed36092d" alt=""></button>
+    <button class="ic" id="c4More" aria-label="더보기"><img src="assets/chatroom/more.svg?v=ca5ae76d8f" alt=""></button>
   </div>
   <div class="c4-bar" id="c4Bar">
     <p><b id="c4BarL">닫히기까지 23시간 52분</b><span id="c4BarR">내일 오후 7:52에 닫혀요</span></p>
@@ -3301,7 +3301,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
   <p class="c4-last" id="c4Last">1시간 뒤에 대화방이 닫혀요 · 마지막 마음을 나눠 보세요</p>
   <form class="c4-input" id="c4Form" autocomplete="off">
-    <label class="fld"><input id="c4In" type="text" maxlength="300" placeholder="마음을 나눠 보세요" enterkeyhint="send"><button class="send" id="c4Send" type="submit" aria-label="보내기"><img src="assets/chatroom/send.svg?v=d1ed36092d" alt=""></button></label>
+    <label class="fld"><input id="c4In" type="text" maxlength="300" placeholder="마음을 나눠 보세요" enterkeyhint="send"><button class="send" id="c4Send" type="submit" aria-label="보내기"><img src="assets/chatroom/send.svg?v=ca5ae76d8f" alt=""></button></label>
   </form>
 
   <!-- 04-09 대화 끝 시트 -->
@@ -3318,11 +3318,11 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <div class="c4-sheet c4-more">
       <i class="grip abs-grip"></i>
       <p class="mt" id="c4MoreT">평온 구슬과의 대화</p>
-      <button data-act="report"><i style="background:#fdf9f3"><img src="assets/chatroom/ic-alert.svg?v=d1ed36092d" alt=""></i><span><b>신고하기</b><small id="c4MoreRepS">불편한 말이나 행동을 알려 주세요</small></span></button>
+      <button data-act="report"><i style="background:#fdf9f3"><img src="assets/chatroom/ic-alert.svg?v=ca5ae76d8f" alt=""></i><span><b>신고하기</b><small id="c4MoreRepS">불편한 말이나 행동을 알려 주세요</small></span></button>
       <hr>
-      <button data-act="block"><i style="background:#fdf3f7"><img src="assets/chatroom/ic-ban.svg?v=d1ed36092d" alt=""></i><span><b>차단하기</b><small id="c4MoreBlkS">이 사람과 대화 · 대화 요청이 모두 막혀요.<br>상대에게 알리지 않아요.</small></span></button>
+      <button data-act="block"><i style="background:#fdf3f7"><img src="assets/chatroom/ic-ban.svg?v=ca5ae76d8f" alt=""></i><span><b>차단하기</b><small id="c4MoreBlkS">이 사람과 대화 · 대화 요청이 모두 막혀요.<br>상대에게 알리지 않아요.</small></span></button>
       <hr class="lv">
-      <button data-act="leave"><i style="background:#e7f4f2"><img src="assets/chatroom/ic-share.svg?v=d1ed36092d" alt=""></i><span><b>대화 나가기</b><small>대화가 바로 끝나고 다시 열 수 없어요</small></span></button>
+      <button data-act="leave"><i style="background:#e7f4f2"><img src="assets/chatroom/ic-share.svg?v=ca5ae76d8f" alt=""></i><span><b>대화 나가기</b><small>대화가 바로 끝나고 다시 열 수 없어요</small></span></button>
     </div>
   </div>
 
@@ -3390,9 +3390,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 대화 탭 변형: 04-16 대화 없음 / 04-19 차단한 뒤 / 04-22 거절한 뒤 (목록은 ST 로 그림) -->
 <section class="screen hidden" id="s-chat-list">
-  <img class="c4-glow" style="left:-244px;top:-138px;width:544px;height:544px" src="assets/chat/glow-1.svg?v=d1ed36092d" alt="">
-  <img class="c4-glow" style="left:167px;top:113px;width:519px;height:519px" src="assets/chat/glow-2.svg?v=d1ed36092d" alt="">
-  <img class="c4-glow" style="left:-156px;bottom:-163px;width:636px;height:592px" src="assets/chat/glow-3.svg?v=d1ed36092d" alt="">
+  <img class="c4-glow" style="left:-244px;top:-138px;width:544px;height:544px" src="assets/chat/glow-1.svg?v=ca5ae76d8f" alt="">
+  <img class="c4-glow" style="left:167px;top:113px;width:519px;height:519px" src="assets/chat/glow-2.svg?v=ca5ae76d8f" alt="">
+  <img class="c4-glow" style="left:-156px;bottom:-163px;width:636px;height:592px" src="assets/chat/glow-3.svg?v=ca5ae76d8f" alt="">
   <p class="ct-title">대화</p>
   <p class="ct-sub">여러 구슬들과 최대 24시간 동안 대화할 수 있어요</p>
   <button class="ct-req" id="c4LReq" aria-label="대화 요청 받기">대화 요청 <span id="c4LReqV">ON</span></button>
@@ -3410,9 +3410,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       <i class="grip"></i>
       <div class="hd"><p class="t">누구와 대화를 나눌까요?</p><p class="d">누가 나에게 대화를 요청할 수 있는지 골라요<br>지금 내 마음은 <b id="c4WhoEmo">설렘</b>이에요.</p></div>
       <div class="ct-opts" id="c4WhoOpts">
-        <button data-v="all"><img class="ic" src="assets/chat/pair-all.svg?v=d1ed36092d" alt=""><span class="tx"><b>누구나</b><small>마음 상관없이 나눠요</small></span><img class="rd" src="assets/chat/radio-off.svg?v=d1ed36092d" alt=""></button>
-        <button data-v="same"><img class="ic wide" src="assets/chat/pair-same.svg?v=d1ed36092d" alt=""><span class="tx"><b>같은 마음</b><small>나와 같은 마음인 사람과 나눠요</small></span><img class="rd" src="assets/chat/radio-off.svg?v=d1ed36092d" alt=""></button>
-        <button data-v="diff"><img class="ic wide" src="assets/chat/pair-diff.svg?v=d1ed36092d" alt=""><span class="tx"><b>다른 마음</b><small>나와 다른 마음인 사람과 나눠요</small></span><img class="rd" src="assets/chat/radio-off.svg?v=d1ed36092d" alt=""></button>
+        <button data-v="all"><img class="ic" src="assets/chat/pair-all.svg?v=ca5ae76d8f" alt=""><span class="tx"><b>누구나</b><small>마음 상관없이 나눠요</small></span><img class="rd" src="assets/chat/radio-off.svg?v=ca5ae76d8f" alt=""></button>
+        <button data-v="same"><img class="ic wide" src="assets/chat/pair-same.svg?v=ca5ae76d8f" alt=""><span class="tx"><b>같은 마음</b><small>나와 같은 마음인 사람과 나눠요</small></span><img class="rd" src="assets/chat/radio-off.svg?v=ca5ae76d8f" alt=""></button>
+        <button data-v="diff"><img class="ic wide" src="assets/chat/pair-diff.svg?v=ca5ae76d8f" alt=""><span class="tx"><b>다른 마음</b><small>나와 다른 마음인 사람과 나눠요</small></span><img class="rd" src="assets/chat/radio-off.svg?v=ca5ae76d8f" alt=""></button>
       </div>
       <p class="c4-info">광장의 내 구슬에 이 표시가 붙어요.<br>대화는 내가 수락해야 시작되고, 24시간 뒤 대화방이 닫혀요.</p>
       <button class="c4-big" id="c4WhoGo">이렇게 받을게요</button>
@@ -3468,31 +3468,31 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 <!-- part: 40-orb -->
 <!-- 03 구슬 보기. s-orb = 남의 구슬 속마음(03-01~03-07, 03-11), s-orb-me = 내 구슬(03-08~03-10, 03-12). 상태는 parts/40-orb.js -->
 <section class="screen hidden orb-scr" id="s-orb">
-  <img class="ob-sq" src="assets/orb/square-bg.svg?v=d1ed36092d" alt="">
+  <img class="ob-sq" src="assets/orb/square-bg.svg?v=ca5ae76d8f" alt="">
   <div class="ob-haze"></div>
-  <img class="ob-glow g1" src="assets/orb/glow-1.svg?v=d1ed36092d" alt="">
-  <img class="ob-glow g2" src="assets/orb/glow-2.svg?v=d1ed36092d" alt="">
-  <img class="ob-glow g3" src="assets/orb/glow-3.svg?v=d1ed36092d" alt="">
+  <img class="ob-glow g1" src="assets/orb/glow-1.svg?v=ca5ae76d8f" alt="">
+  <img class="ob-glow g2" src="assets/orb/glow-2.svg?v=ca5ae76d8f" alt="">
+  <img class="ob-glow g3" src="assets/orb/glow-3.svg?v=ca5ae76d8f" alt="">
   <div class="dk-room ob-room"><img class="bg" alt=""><i class="light"></i></div><i class="dk-fade-b ob-room"></i><i class="dk-fade-t ob-room"></i>
 
   <p class="ob-title">누군가의 속마음</p>
-  <button class="ob-rb" style="left:320px" id="obMoreBtn" aria-label="더보기"><span><img src="assets/orb/more.svg?v=d1ed36092d" alt=""></span></button>
-  <button class="ob-rb" style="left:372px" data-close aria-label="닫기"><span><img src="assets/orb/close.svg?v=d1ed36092d" alt=""></span></button>
+  <button class="ob-rb" style="left:320px" id="obMoreBtn" aria-label="더보기"><span><img src="assets/orb/more.svg?v=ca5ae76d8f" alt=""></span></button>
+  <button class="ob-rb" style="left:372px" data-close aria-label="닫기"><span><img src="assets/orb/close.svg?v=ca5ae76d8f" alt=""></span></button>
 
   <!-- 내용 (좌우로 넘김) -->
   <div class="ob-body" data-m="292" id="obBody">
     <div class="ob-card" id="obCard">
       <div class="ob-orb">
-        <img class="b" id="obOrbImg" src="assets/orb/orb-gippeum.svg?v=d1ed36092d" alt="">
-        <img class="vc" id="obVoice" src="assets/orb/voice.svg?v=d1ed36092d" alt="">
-        <img class="ch" id="obChat" src="assets/orb/chat-badge.svg?v=d1ed36092d" alt="">
+        <img class="b" id="obOrbImg" src="assets/orb/orb-gippeum.svg?v=ca5ae76d8f" alt="">
+        <img class="vc" id="obVoice" src="assets/orb/voice.svg?v=ca5ae76d8f" alt="">
+        <img class="ch" id="obChat" src="assets/orb/chat-badge.svg?v=ca5ae76d8f" alt="">
       </div>
       <div class="ob-info">
-        <span class="ob-emo"><img id="obDot" src="assets/square/dot-gippeum.svg?v=d1ed36092d" alt=""><b id="obEmoN">기쁨</b></span>
+        <span class="ob-emo"><img id="obDot" src="assets/square/dot-gippeum.svg?v=ca5ae76d8f" alt=""><b id="obEmoN">기쁨</b></span>
         <div class="ob-txt">
           <p class="ob-q" id="obQ"></p>
           <p class="ob-time" id="obTime"></p>
-          <span class="ob-tag talk" id="obTag"><img src="assets/orb/chat-sm.svg?v=d1ed36092d" alt=""><span id="obTagT">마음 나누고 싶어요 · 누구나</span></span>
+          <span class="ob-tag talk" id="obTag"><img src="assets/orb/chat-sm.svg?v=ca5ae76d8f" alt=""><span id="obTagT">마음 나누고 싶어요 · 누구나</span></span>
           <button class="ob-bgc" id="obBgc"><span></span><em>›</em></button>
         </div>
       </div>
@@ -3500,8 +3500,8 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <!-- 공감 보낸 뒤 하트 -->
     <div class="ob-hearts" id="obHearts"><i class="ha">♥</i><i class="hb">♥</i><i class="hc">♥</i><i class="p1">+1</i></div>
     <div class="ob-nav">
-      <button class="ob-arr l" id="obPrev" aria-label="이전 구슬"><img src="assets/orb/angle-left.svg?v=d1ed36092d" alt=""></button>
-      <button class="ob-arr r" id="obNext" aria-label="다음 구슬"><img src="assets/orb/angle-right.svg?v=d1ed36092d" alt=""></button>
+      <button class="ob-arr l" id="obPrev" aria-label="이전 구슬"><img src="assets/orb/angle-left.svg?v=ca5ae76d8f" alt=""></button>
+      <button class="ob-arr r" id="obNext" aria-label="다음 구슬"><img src="assets/orb/angle-right.svg?v=ca5ae76d8f" alt=""></button>
     </div>
   </div>
 
@@ -3515,11 +3515,11 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <div class="ob-sheet more" id="obMore">
       <i class="grip"></i>
       <p class="st">누군가의 속마음</p>
-      <button class="ob-menu" id="obReportBtn"><span class="ic y"><img src="assets/orb/comment-alert.svg?v=d1ed36092d" alt=""></span><span class="tx"><b>신고하기</b><small>이 글이 불편하다면 알려 주세요</small></span></button>
+      <button class="ob-menu" id="obReportBtn"><span class="ic y"><img src="assets/orb/comment-alert.svg?v=ca5ae76d8f" alt=""></span><span class="tx"><b>신고하기</b><small>이 글이 불편하다면 알려 주세요</small></span></button>
       <i class="ob-line"></i>
-      <button class="ob-menu" id="obHideBtn"><span class="ic g"><img src="assets/orb/eye-off.svg?v=d1ed36092d" alt=""></span><span class="tx"><b>이 구슬 숨기기</b><small>이 구슬만 내 광장에서 안 보여요. 상대는 몰라요.</small></span></button>
+      <button class="ob-menu" id="obHideBtn"><span class="ic g"><img src="assets/orb/eye-off.svg?v=ca5ae76d8f" alt=""></span><span class="tx"><b>이 구슬 숨기기</b><small>이 구슬만 내 광장에서 안 보여요. 상대는 몰라요.</small></span></button>
       <i class="ob-line"></i>
-      <button class="ob-menu" id="obBlockBtn"><span class="ic"><img src="assets/orb/ban.svg?v=d1ed36092d" alt=""></span><span class="tx"><b>차단하기</b><small>구슬과 대화 요청이 모두 막혀요. 상대에게 알리지 않아요.</small></span></button>
+      <button class="ob-menu" id="obBlockBtn"><span class="ic"><img src="assets/orb/ban.svg?v=ca5ae76d8f" alt=""></span><span class="tx"><b>차단하기</b><small>구슬과 대화 요청이 모두 막혀요. 상대에게 알리지 않아요.</small></span></button>
     </div>
     <div class="ob-sheet report" id="obReport">
       <i class="grip"></i>
@@ -3558,29 +3558,29 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 </section>
 
 <section class="screen hidden orb-scr me" id="s-orb-me">
-  <img class="ob-sq" src="assets/orb/square-bg.svg?v=d1ed36092d" alt="">
+  <img class="ob-sq" src="assets/orb/square-bg.svg?v=ca5ae76d8f" alt="">
   <div class="ob-haze"></div>
-  <img class="ob-glow g1" src="assets/orb/glow-1.svg?v=d1ed36092d" alt="">
-  <img class="ob-glow g2" src="assets/orb/glow-2.svg?v=d1ed36092d" alt="" style="left:170.98px;top:114.01px">
-  <img class="ob-glow g3" src="assets/orb/glow-3.svg?v=d1ed36092d" alt="">
+  <img class="ob-glow g1" src="assets/orb/glow-1.svg?v=ca5ae76d8f" alt="">
+  <img class="ob-glow g2" src="assets/orb/glow-2.svg?v=ca5ae76d8f" alt="" style="left:170.98px;top:114.01px">
+  <img class="ob-glow g3" src="assets/orb/glow-3.svg?v=ca5ae76d8f" alt="">
   <div class="dk-room ob-room"><img class="bg" alt=""><i class="light"></i></div><i class="dk-fade-b ob-room"></i><i class="dk-fade-t ob-room"></i>
 
   <p class="ob-title me">내 구슬</p>
-  <button class="ob-rb" style="left:320px" id="omMoreBtn" aria-label="더보기"><span><img src="assets/orb/more.svg?v=d1ed36092d" alt=""></span></button>
-  <button class="ob-rb" style="left:372px" data-close aria-label="닫기"><span><img src="assets/orb/close.svg?v=d1ed36092d" alt=""></span></button>
+  <button class="ob-rb" style="left:320px" id="omMoreBtn" aria-label="더보기"><span><img src="assets/orb/more.svg?v=ca5ae76d8f" alt=""></span></button>
+  <button class="ob-rb" style="left:372px" data-close aria-label="닫기"><span><img src="assets/orb/close.svg?v=ca5ae76d8f" alt=""></span></button>
 
   <div class="ob-body" data-m="292">
     <div class="ob-card">
       <div class="ob-orb">
-        <img class="b" id="omOrbImg" src="assets/orb/orb-seollem.svg?v=d1ed36092d" alt="">
-        <img class="star" src="assets/orb/my-star.svg?v=d1ed36092d" alt="">
+        <img class="b" id="omOrbImg" src="assets/orb/orb-seollem.svg?v=ca5ae76d8f" alt="">
+        <img class="star" src="assets/orb/my-star.svg?v=ca5ae76d8f" alt="">
       </div>
       <div class="ob-info">
-        <span class="ob-emo"><img id="omDot" src="assets/square/dot-seollem.svg?v=d1ed36092d" alt=""><b id="omEmoN">설렘</b></span>
+        <span class="ob-emo"><img id="omDot" src="assets/square/dot-seollem.svg?v=ca5ae76d8f" alt=""><b id="omEmoN">설렘</b></span>
         <div class="ob-txt">
           <p class="ob-q" id="omQ"></p>
           <p class="ob-time" id="omTime"></p>
-          <span class="ob-tag" id="omTag"><img src="assets/orb/chat-sm.svg?v=d1ed36092d" alt=""><span id="omTagT"></span></span>
+          <span class="ob-tag" id="omTag"><img src="assets/orb/chat-sm.svg?v=ca5ae76d8f" alt=""><span id="omTagT"></span></span>
         </div>
       </div>
     </div>
@@ -3593,7 +3593,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <div class="ob-sheet more" id="omMore">
       <i class="grip"></i>
       <p class="st">내 구슬</p>
-      <button class="ob-menu" id="omDownBtn"><span class="ic"><img src="assets/orb/ban.svg?v=d1ed36092d" alt=""></span><span class="tx"><b>광장에서 내리기</b><small>오늘 내 구슬이 광장에서 보이지 않아요</small></span></button>
+      <button class="ob-menu" id="omDownBtn"><span class="ic"><img src="assets/orb/ban.svg?v=ca5ae76d8f" alt=""></span><span class="tx"><b>광장에서 내리기</b><small>오늘 내 구슬이 광장에서 보이지 않아요</small></span></button>
     </div>
   </div>
   <!-- 03-10 광장에서 내리기 확인 -->
@@ -3610,9 +3610,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 <!-- 05 내 기록: s-rec = 05-01 캘린더 / 05-05 기록 없는 날 (고른 날에 따라 아래 카드가 바뀜)
      s-rec-report = 05-02 월간 / 05-04 주간 / 05-06 기록 없는 달 / 05-07 기록 없는 주 (위 토글 + ‹ ›, 2026.12.30 피그마: 요일별 마음 7줄 · 주별로 보기 없음), s-rec-diary = 05-03 지난 일기 보기. 동작은 parts/50-record.js -->
 <section class="screen hidden" id="s-rec">
-  <img class="rc-glow" style="left:-247px;top:-138px;width:544px;height:544px" src="assets/record/glow-1.svg?v=d1ed36092d" alt="">
-  <img class="rc-glow" style="left:167px;top:113px;width:519px;height:519px" src="assets/record/glow-2.svg?v=d1ed36092d" alt="">
-  <img class="rc-glow" style="left:-156px;bottom:-163px;width:636px;height:592px" src="assets/record/glow-3.svg?v=d1ed36092d" alt="">
+  <img class="rc-glow" style="left:-247px;top:-138px;width:544px;height:544px" src="assets/record/glow-1.svg?v=ca5ae76d8f" alt="">
+  <img class="rc-glow" style="left:167px;top:113px;width:519px;height:519px" src="assets/record/glow-2.svg?v=ca5ae76d8f" alt="">
+  <img class="rc-glow" style="left:-156px;bottom:-163px;width:636px;height:592px" src="assets/record/glow-3.svg?v=ca5ae76d8f" alt="">
 
   <div class="rc-scroll">
     <div class="rc-flow">
@@ -3623,7 +3623,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
         </div>
         <div class="rc-month">
           <b id="rcMonth">2026년 12월</b>
-          <span class="rc-arws"><button class="rc-arw" id="rcPrev" aria-label="이전 달"><span><img src="assets/record/angle-left.svg?v=d1ed36092d" alt=""></span></button><button class="rc-arw" id="rcNext" aria-label="다음 달"><span><img src="assets/record/angle-right.svg?v=d1ed36092d" alt=""></span></button></span>
+          <span class="rc-arws"><button class="rc-arw" id="rcPrev" aria-label="이전 달"><span><img src="assets/record/angle-left.svg?v=ca5ae76d8f" alt=""></span></button><button class="rc-arw" id="rcNext" aria-label="다음 달"><span><img src="assets/record/angle-right.svg?v=ca5ae76d8f" alt=""></span></button></span>
         </div>
       </div>
       <div class="rc-cal">
@@ -3631,7 +3631,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
         <div class="rc-days" id="rcDays"></div>
         <!-- 달력 범례 (2026.12.30) -->
         <div class="rc-legend">
-          <span><i class="lg-orb"><img src="assets/intro-seollem.svg?v=d1ed36092d" alt=""></i>기록 있음</span>
+          <span><i class="lg-orb"><img src="assets/intro-seollem.svg?v=ca5ae76d8f" alt=""></i>기록 있음</span>
           <span><i class="lg-none"></i>기록 없음</span>
           <span><i class="lg-today"></i>오늘</span>
           <span><i class="lg-sel"></i>선택한 날</span>
@@ -3640,7 +3640,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       <!-- 05-01 고른 날 카드 (기록 있음) -->
       <div class="rc-day" id="rcDay">
         <div class="hd">
-          <span class="o"><img id="rcDayOrb" src="assets/record/orb-seollem.svg?v=d1ed36092d" alt=""></span>
+          <span class="o"><img id="rcDayOrb" src="assets/record/orb-seollem.svg?v=ca5ae76d8f" alt=""></span>
           <p class="tt"><span class="dt" id="rcDayDate">12월 16일 수요일</span><b class="nm" id="rcDayName">오늘은 설렘</b></p>
         </div>
         <p class="bd" id="rcDayText"></p>
@@ -3649,22 +3649,22 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       <!-- 05-05 기록 없는 날 -->
       <div class="rc-none" id="rcNone">
         <div class="hd">
-          <span class="o"><img src="assets/record/orb-sleep.svg?v=d1ed36092d" alt=""></span>
+          <span class="o"><img src="assets/record/orb-sleep.svg?v=ca5ae76d8f" alt=""></span>
           <p class="tt"><span class="dt" id="rcNoneDate">12월 11일 금요일</span><b class="nm">남긴 마음이 없어요</b></p>
         </div>
         <button class="go" id="rcNoneGo">오늘 마음 고르러 가기</button>
       </div>
     </div>
   </div>
-  <button class="rc-set" data-rc-set aria-label="설정"><span><img src="assets/record/ic-settings.svg?v=d1ed36092d" alt=""></span></button>
+  <button class="rc-set" data-rc-set aria-label="설정"><span><img src="assets/record/ic-settings.svg?v=ca5ae76d8f" alt=""></span></button>
   <div class="rc-fade"></div>
   <nav class="tabbar" data-tab="record"></nav>
 </section>
 
 <section class="screen hidden" id="s-rec-report">
-  <img class="rc-glow" style="left:-244px;top:-138px;width:544px;height:544px" src="assets/record/glow-1.svg?v=d1ed36092d" alt="">
-  <img class="rc-glow" style="left:167px;top:113px;width:519px;height:519px" src="assets/record/glow-2.svg?v=d1ed36092d" alt="">
-  <img class="rc-glow" style="left:-156px;bottom:-163px;width:636px;height:592px" src="assets/record/glow-3.svg?v=d1ed36092d" alt="">
+  <img class="rc-glow" style="left:-244px;top:-138px;width:544px;height:544px" src="assets/record/glow-1.svg?v=ca5ae76d8f" alt="">
+  <img class="rc-glow" style="left:167px;top:113px;width:519px;height:519px" src="assets/record/glow-2.svg?v=ca5ae76d8f" alt="">
+  <img class="rc-glow" style="left:-156px;bottom:-163px;width:636px;height:592px" src="assets/record/glow-3.svg?v=ca5ae76d8f" alt="">
 
   <div class="rc-scroll">
     <div class="rr-in" id="rrIn">
@@ -3674,13 +3674,13 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       <!-- 달 이동 (월간) / 주 이동 (주간) -->
       <div class="rr-nav">
         <p class="tt"><b id="rrTitle">2026년 12월</b><span id="rrRange"></span></p>
-        <span class="rc-arws"><button class="rc-arw" id="rrPrev" aria-label="이전"><span><img src="assets/record/angle-left.svg?v=d1ed36092d" alt=""></span></button><button class="rc-arw" id="rrNext" aria-label="다음"><span><img src="assets/record/angle-right.svg?v=d1ed36092d" alt=""></span></button></span>
+        <span class="rc-arws"><button class="rc-arw" id="rrPrev" aria-label="이전"><span><img src="assets/record/angle-left.svg?v=ca5ae76d8f" alt=""></span></button><button class="rc-arw" id="rrNext" aria-label="다음"><span><img src="assets/record/angle-right.svg?v=ca5ae76d8f" alt=""></span></button></span>
       </div>
 
       <div class="rr-flow">
         <!-- 05-02 월간 -->
         <div class="rr-card rr-top" data-v="month">
-          <span class="o"><img id="rrTopOrb" src="assets/record/orb-pyeongon.svg?v=d1ed36092d" alt=""></span>
+          <span class="o"><img id="rrTopOrb" src="assets/record/orb-pyeongon.svg?v=ca5ae76d8f" alt=""></span>
           <p class="tx"><b><span id="rrTopCap">이달의 마음은</span> <em id="rrTopName">평온</em></b><span id="rrTopSub">14일 기록 · 평온 4일</span></p>
         </div>
         <div class="rr-card rr-flowcard" data-v="month">
@@ -3689,7 +3689,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
         </div>
         <!-- 05-06 기록 없는 달 -->
         <div class="rr-card rr-empty" data-v="month-empty">
-          <span class="ill"><img src="assets/record/empty-sleep.svg?v=d1ed36092d" alt=""></span>
+          <span class="ill"><img src="assets/record/empty-sleep.svg?v=ca5ae76d8f" alt=""></span>
           <b id="rrEmptyT">11월에는 남긴 마음이 없어요</b>
           <p id="rrEmptyD">다른 달을 넘겨 보거나, 오늘의 마음을 남겨 보세요</p>
         </div>
@@ -3701,18 +3701,18 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       </div>
     </div>
   </div>
-  <button class="rc-set" data-rc-set aria-label="설정"><span><img src="assets/record/ic-settings.svg?v=d1ed36092d" alt=""></span></button>
+  <button class="rc-set" data-rc-set aria-label="설정"><span><img src="assets/record/ic-settings.svg?v=ca5ae76d8f" alt=""></span></button>
   <div class="rc-fade"></div>
   <nav class="tabbar" data-tab="record"></nav>
 </section>
 
 <section class="screen hidden" id="s-rec-diary">
-  <img class="rc-glow" style="left:20px;top:-344px;width:660px;height:660px" src="assets/record/dglow-top.svg?v=d1ed36092d" alt="">
-  <img class="rc-glow" style="left:-180px;bottom:-264px;width:640px;height:640px" src="assets/record/dglow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="rc-glow" style="left:20px;top:-344px;width:660px;height:660px" src="assets/record/dglow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="rc-glow" style="left:-180px;bottom:-264px;width:640px;height:640px" src="assets/record/dglow-bottom.svg?v=ca5ae76d8f" alt="">
   <i class="rd-emoglow" id="rdGlow"></i>
   <div class="rc-scroll">
     <div class="rd-in">
-      <span class="rd-orb"><img id="rdOrb" src="assets/orb-seollem.svg?v=d1ed36092d" alt=""></span>
+      <span class="rd-orb"><img id="rdOrb" src="assets/orb-seollem.svg?v=ca5ae76d8f" alt=""></span>
       <p class="rd-chip"><i id="rdDot"></i><b id="rdName">설렘</b></p>
       <div class="rd-flow">
         <div class="rd-card">
@@ -3728,16 +3728,16 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       </div>
     </div>
   </div>
-  <button class="back" onclick="back()" aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+  <button class="back" onclick="back()" aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
   <p class="rd-title" id="rdTitle">12월 16일 수요일</p>
 </section>
 
 <!-- part: 52-mail -->
 <!-- 07 우편함: s-mail = 07-01 받은 공감 / 07-02 소식 / 07-03 비었을 때 (위 탭 + 상태), s-mail-news = 07-04 소식 상세. 동작은 parts/52-mail.js -->
 <section class="screen hidden" id="s-mail">
-  <img class="ml-glow" style="left:20px;top:-344px;width:660px;height:660px" src="assets/mail/glow-top.svg?v=d1ed36092d" alt="">
-  <img class="ml-glow" style="left:-180px;bottom:-264px;width:640px;height:640px" src="assets/mail/glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" id="mlBack" aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+  <img class="ml-glow" style="left:20px;top:-344px;width:660px;height:660px" src="assets/mail/glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="ml-glow" style="left:-180px;bottom:-264px;width:640px;height:640px" src="assets/mail/glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" id="mlBack" aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
   <p class="ml-title">우편함</p>
   <p class="ml-lead">받은 공감과 마음구슬 소식이 모이는 곳이에요.</p>
   <button class="ml-allread" id="mlAll">모두 읽음</button>
@@ -3749,7 +3749,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <div class="ml-list" id="mlList"></div>
   <!-- 07-03 비었을 때 -->
   <div class="ml-empty" data-m="311">
-    <span class="ill"><img src="assets/mail/empty-sleep.svg?v=d1ed36092d" alt=""></span>
+    <span class="ill"><img src="assets/mail/empty-sleep.svg?v=ca5ae76d8f" alt=""></span>
     <b>아직 받은 공감이 없어요</b>
     <p>광장에서 다른 마음을 둘러보다 보면<br>누군가 내 마음에도 공감을 보내 줄 거예요</p>
     <button class="btn" id="mlEmptyGo">광장 둘러보기</button>
@@ -3758,17 +3758,17 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 </section>
 
 <section class="screen hidden" id="s-mail-news">
-  <img class="ml-glow" style="left:20px;top:-344px;width:660px;height:660px" src="assets/mail/glow-top.svg?v=d1ed36092d" alt="">
-  <img class="ml-glow" style="left:-180px;bottom:-264px;width:640px;height:640px" src="assets/mail/glow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="ml-glow" style="left:20px;top:-344px;width:660px;height:660px" src="assets/mail/glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="ml-glow" style="left:-180px;bottom:-264px;width:640px;height:640px" src="assets/mail/glow-bottom.svg?v=ca5ae76d8f" alt="">
   <div class="mn-scroll">
     <div class="mn-in">
       <p class="mn-chip">새 소식</p>
       <p class="mn-h">섞인 마음 PLUS가 나왔어요</p>
       <p class="mn-date">2026년 12월 18일</p>
       <div class="mn-pic">
-        <span class="o s1"><img src="assets/mail/orb-seollem.svg?v=d1ed36092d" alt=""></span>
-        <span class="o s2"><img src="assets/mail/orb-pyeongon.svg?v=d1ed36092d" alt=""></span>
-        <span class="mix"><img src="assets/mail/mix-orb.svg?v=d1ed36092d" alt=""></span>
+        <span class="o s1"><img src="assets/mail/orb-seollem.svg?v=ca5ae76d8f" alt=""></span>
+        <span class="o s2"><img src="assets/mail/orb-pyeongon.svg?v=ca5ae76d8f" alt=""></span>
+        <span class="mix"><img src="assets/mail/mix-orb.svg?v=ca5ae76d8f" alt=""></span>
       </div>
       <div class="mn-body">
         <p>이제 두 가지 마음을 한 구슬에 담을 수 있어요.</p>
@@ -3778,7 +3778,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     </div>
   </div>
   <div class="mn-bottom"></div>
-  <button class="back" onclick="back()" aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+  <button class="back" onclick="back()" aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
   <p class="ml-title mn-title">소식</p>
   <button class="btn-main" data-b="102" id="mnGo">바로 가기</button>
   <p class="mn-cap" data-b="69">PLUS 알아보기로 이동해요</p>
@@ -3787,8 +3787,8 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 <!-- part: 53-push -->
 <!-- 12 알림: s-push = 12-01 알림 문구와 여는 화면 (알림을 누르면 그 화면으로). 12-02 는 대화 탭(s-chat) 위 토스트. 동작은 parts/53-push.js -->
 <section class="screen hidden" id="s-push">
-  <img class="ps-glow" style="left:20px;top:-346px;width:660px;height:660px" src="assets/push/glow-top.svg?v=d1ed36092d" alt="">
-  <img class="ps-glow" style="left:-180px;bottom:-236px;width:640px;height:640px" src="assets/push/glow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="ps-glow" style="left:20px;top:-346px;width:660px;height:660px" src="assets/push/glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="ps-glow" style="left:-180px;bottom:-236px;width:640px;height:640px" src="assets/push/glow-bottom.svg?v=ca5ae76d8f" alt="">
   <div class="ps-scroll">
     <p class="ps-h">알림 문구와 여는 화면</p>
     <p class="ps-d">푸시 알림을 누르면 오른쪽 화면이 바로 열려요. 새 메시지 알림에는 대화 내용을 보여 주지 않아요.</p>
@@ -3803,9 +3803,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 <section class="screen hidden set-scr" id="s-set">
   <div class="set-scroll" id="setScroll">
     <div class="set-long">
-      <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-      <img class="abs set-glow-mid" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-      <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+      <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+      <img class="abs set-glow-mid" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+      <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
       <p class="set-title">설정</p>
 
       <!-- 피그마 06-01 메모: 베타 = 「닉네임 바꾸기 ›」 → 06-10 바로 / 베타 이후(프로필 사진 들어올 때) = 「프로필 편집 ›」 → 06-11 로 되돌림 -->
@@ -3820,14 +3820,14 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       <div class="set-card" style="top:263px">
         <div class="set-row"><span>대화 요청 받기</span><button class="set-sw" data-sw="chatReq" role="switch" aria-label="대화 요청 받기"></button></div>
         <i class="set-div"></i>
-        <button class="set-row" id="setWho"><span>대화 상대</span><span class="rt"><em id="setWhoV">누구나</em><img src="assets/settings/chevron.svg?v=d1ed36092d" alt=""></span></button>
+        <button class="set-row" id="setWho"><span>대화 상대</span><span class="rt"><em id="setWhoV">누구나</em><img src="assets/settings/chevron.svg?v=ca5ae76d8f" alt=""></span></button>
       </div>
 
       <p class="set-lbl" style="top:400px">알림</p>
       <div class="set-card" style="top:427px">
         <div class="set-row"><span>대화 요청 알림</span><button class="set-sw" data-sw="set_chatNoti" role="switch" aria-label="대화 요청 알림"></button></div>
         <i class="set-div"></i>
-        <button class="set-row" data-go="s-set-noti"><span>일기 쓰기 알림</span><span class="rt"><em id="setNotiV">매일 오후 9:00</em><img src="assets/settings/chevron.svg?v=d1ed36092d" alt=""></span></button>
+        <button class="set-row" data-go="s-set-noti"><span>일기 쓰기 알림</span><span class="rt"><em id="setNotiV">매일 오후 9:00</em><img src="assets/settings/chevron.svg?v=ca5ae76d8f" alt=""></span></button>
       </div>
 
       <p class="set-lbl" style="top:564px">랭킹</p>
@@ -3842,16 +3842,16 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
       <p class="set-lbl" style="top:778px">안전</p>
       <div class="set-card" style="top:805px">
-        <button class="set-row" data-go="s-set-block"><span>차단 목록</span><span class="rt"><em id="setBlockN">3</em><img src="assets/settings/chevron.svg?v=d1ed36092d" alt=""></span></button>
+        <button class="set-row" data-go="s-set-block"><span>차단 목록</span><span class="rt"><em id="setBlockN">3</em><img src="assets/settings/chevron.svg?v=ca5ae76d8f" alt=""></span></button>
       </div>
 
       <p class="set-lbl" style="top:885px">정보</p>
       <div class="set-card" style="top:912px">
-        <button class="set-row" data-go="s-set-ask"><span>문의하기</span><span class="rt"><img src="assets/settings/chevron.svg?v=d1ed36092d" alt=""></span></button>
+        <button class="set-row" data-go="s-set-ask"><span>문의하기</span><span class="rt"><img src="assets/settings/chevron.svg?v=ca5ae76d8f" alt=""></span></button>
         <i class="set-div"></i>
-        <button class="set-row" id="setRestore"><span>구매 복원</span><span class="rt"><img src="assets/settings/chevron.svg?v=d1ed36092d" alt=""></span></button>
+        <button class="set-row" id="setRestore"><span>구매 복원</span><span class="rt"><img src="assets/settings/chevron.svg?v=ca5ae76d8f" alt=""></span></button>
         <i class="set-div"></i>
-        <button class="set-row" data-go="s-set-terms"><span>이용약관 · 개인정보 처리방침</span><span class="rt"><img src="assets/settings/chevron.svg?v=d1ed36092d" alt=""></span></button>
+        <button class="set-row" data-go="s-set-terms"><span>이용약관 · 개인정보 처리방침</span><span class="rt"><img src="assets/settings/chevron.svg?v=ca5ae76d8f" alt=""></span></button>
       </div>
 
       <div class="set-foot">
@@ -3864,9 +3864,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 06-02 차단 목록 / 06-04 비었을 때 (06-03 차단 풀기 확인은 팝업) -->
 <section class="screen hidden set-scr" id="s-set-block">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
   <p class="set-title">차단 목록</p>
   <div class="set-blk-has">
     <p class="set-blk-desc">차단하거나 숨긴 구슬은 광장에서 서로 보이지 않고<br>나에게 대화를 요청할 수 없어요.</p>
@@ -3876,7 +3876,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     </div>
   </div>
   <div class="set-empty" data-m="355">
-    <span class="ill"><img src="assets/settings/empty-sleep.svg?v=d1ed36092d" alt=""></span>
+    <span class="ill"><img src="assets/settings/empty-sleep.svg?v=ca5ae76d8f" alt=""></span>
     <b>차단한 구슬이 없어요</b>
     <p>불편한 구슬을 만나면 더보기(⋯)에서<br>차단하거나 숨길 수 있어요</p>
   </div>
@@ -3884,9 +3884,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 06-05 일기 쓰기 알림 시간 -->
 <section class="screen hidden set-scr" id="s-set-noti">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
   <p class="set-title">일기 쓰기 알림</p>
   <div class="set-box set-noti-on"><b>일기 쓰기 알림 받기</b><button class="set-sw" id="setNotiSw" role="switch" aria-label="일기 쓰기 알림 받기"></button></div>
   <p class="set-sublbl" style="top:216px">알림 받을 시간</p>
@@ -3903,9 +3903,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 06-06 문의하기 -->
 <section class="screen hidden set-scr" id="s-set-ask">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
   <p class="set-title">문의하기</p>
   <p class="set-sublbl" style="top:128px">문의 내용</p>
   <label class="set-box set-ask-txt"><textarea id="setAskTxt" maxlength="1000" placeholder="불편했던 점이나 바라는 점을 편하게 적어 주세요"></textarea><span id="setAskCnt">0 / 1000</span></label>
@@ -3917,9 +3917,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 06-07 약관 · 개인정보 처리방침 -->
 <section class="screen hidden set-scr" id="s-set-terms">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
   <p class="set-title">약관 · 개인정보 처리방침</p>
   <div class="set-tabs" id="setTabs"><i class="pill"></i><button data-t="terms" class="on">이용약관</button><button data-t="privacy">개인정보 처리방침</button></div>
   <div class="set-doc" id="setDoc">
@@ -3944,32 +3944,32 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 06-09 탈퇴하기 · 확인 -->
 <section class="screen hidden set-scr" id="s-set-leave">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
   <p class="set-title">탈퇴하기</p>
-  <span class="set-lv-orb"><img src="assets/settings/orb-sad.svg?v=d1ed36092d" alt=""></span>
+  <span class="set-lv-orb"><img src="assets/settings/orb-sad.svg?v=ca5ae76d8f" alt=""></span>
   <p class="set-lv-h">정말 떠나시나요?</p>
   <p class="set-lv-d">탈퇴하기 전에 꼭 확인해 주세요</p>
   <ul class="set-lv-box"><li>모든 구슬과 일기가 지워져요</li><li>PLUS 구매는 복원할 수 없어요</li><li>지운 기록은 되돌릴 수 없어요</li></ul>
-  <button class="set-lv-chk" id="setLvChk" role="checkbox" aria-checked="false"><i><img src="assets/check-mark.svg?v=d1ed36092d" alt=""></i>위 내용을 모두 확인했어요</button>
+  <button class="set-lv-chk" id="setLvChk" role="checkbox" aria-checked="false"><i><img src="assets/check-mark.svg?v=ca5ae76d8f" alt=""></i>위 내용을 모두 확인했어요</button>
   <button class="btn-main" data-b="114" id="setLvStay">계속 쓸게요</button>
   <button class="set-lv-go" data-b="60" id="setLvGo">탈퇴하기</button>
 </section>
 
 <!-- 06-09 탈퇴하기 · 완료 -->
 <section class="screen hidden set-scr" id="s-set-bye">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
   <div class="set-bye" data-m="400"><b>탈퇴가 끝났어요</b><p>그동안 마음을 나눠 주셔서 고마워요.<br>언제든 다시 만나요.</p></div>
   <button class="btn-main" data-b="46" id="setByeGo">처음으로</button>
 </section>
 
 <!-- 06-10 닉네임 바꾸기 -->
 <section class="screen hidden set-scr" id="s-set-nick">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
   <p class="set-title">닉네임 바꾸기</p>
   <p class="set-sublbl" style="top:132px">지금 닉네임</p>
   <div class="set-nk-now"><b id="setNkNow">새벽산책</b><span id="setNkSince">12월 18일부터 쓰는 중</span></div>
@@ -3984,17 +3984,17 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 06-11 프로필 편집 / 06-18 사진 바뀐 뒤 (06-12 시트, 06-13·14·16·17·19 팝업은 이 위에 겹침) -->
 <section class="screen hidden set-scr" id="s-set-profile">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" data-set-back aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
   <p class="set-title">프로필 편집</p>
   <div class="set-pf">
     <button class="set-pf-photo" id="setPfPhoto" aria-label="프로필 사진 바꾸기">
       <span class="ph" id="setPfPh"></span>
-      <span class="cam"><img src="assets/settings/ic-camera.svg?v=d1ed36092d" alt=""></span>
+      <span class="cam"><img src="assets/settings/ic-camera.svg?v=ca5ae76d8f" alt=""></span>
     </button>
     <button class="set-pf-chg" id="setPfChg">사진 바꾸기</button>
-    <div class="set-pf-card"><button class="set-pf-row" id="setPfNick"><span>닉네임</span><em id="setPfNickV">새벽산책</em><img src="assets/settings/chev-small.svg?v=d1ed36092d" alt=""></button></div>
+    <div class="set-pf-card"><button class="set-pf-row" id="setPfNick"><span>닉네임</span><em id="setPfNickV">새벽산책</em><img src="assets/settings/chev-small.svg?v=ca5ae76d8f" alt=""></button></div>
     <div class="set-pf-info"><p>사진과 닉네임은 랭킹의 주간 공감 순위와 내 설정에만 보여요. 광장과 대화는 계속 익명이에요.</p><span>얼굴·연락처가 보이는 사진은 피해 주세요.</span></div>
   </div>
   <input type="file" id="setFileAlbum" accept="image/*" hidden>
@@ -4005,9 +4005,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 <section class="screen hidden set-scr" id="s-set-crop">
   <div class="set-cr-top"><button id="setCrCancel">취소</button><b>사진 자르기</b><button class="ok" id="setCrDone">완료</button></div>
   <div class="set-cr-box" id="setCrBox" data-m="230">
-    <img class="pic" id="setCrImg" src="assets/settings/photo-cat.png?v=d1ed36092d" alt="" draggable="false">
-    <img class="mask" src="assets/settings/crop-mask.svg?v=d1ed36092d" alt="">
-    <img class="ring" src="assets/settings/crop-ring.svg?v=d1ed36092d" alt="">
+    <img class="pic" id="setCrImg" src="assets/settings/photo-cat.png?v=ca5ae76d8f" alt="" draggable="false">
+    <img class="mask" src="assets/settings/crop-mask.svg?v=ca5ae76d8f" alt="">
+    <img class="ring" src="assets/settings/crop-ring.svg?v=ca5ae76d8f" alt="">
   </div>
   <p class="set-cr-hint" data-m="700">두 손가락으로 크기를 바꾸고<br>끌어서 위치를 맞춰요</p>
   <button class="set-cr-again" data-b="82" id="setCrAgain">다시 고르기</button>
@@ -4030,62 +4030,62 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 <!-- part: 80-pay -->
 <!-- 08 결제 (PLUS · 광고 제거) 08-01 ~ 08-15. 상태·흐름은 parts/80-pay.js -->
 <section class="screen hidden" id="s-pay">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
 
   <p class="py-head">PLUS 알아보기</p>
   <p class="py-lead">한 번 결제로 광고 없이, 섞인 마음 구슬까지 써요.</p>
-  <button class="py-x" id="pyClose" aria-label="닫기"><i><img src="assets/pay/close.svg?v=d1ed36092d" alt=""></i></button>
+  <button class="py-x" id="pyClose" aria-label="닫기"><i><img src="assets/pay/close.svg?v=ca5ae76d8f" alt=""></i></button>
 
   <!-- 광고판 · 넘김 (8초) -->
   <div class="py-hero" id="pyHero">
     <div class="py-track" id="pyTrack">
       <div class="py-slide plus">
-        <img class="py-sglow" src="assets/pay/slide-glow-plus.svg?v=d1ed36092d" alt="">
+        <img class="py-sglow" src="assets/pay/slide-glow-plus.svg?v=ca5ae76d8f" alt="">
         <span class="py-badge">PLUS</span>
         <p class="py-st">두 마음이 섞인 날도<br>있잖아요</p>
         <p class="py-sd">섞인 마음 구슬로<br>오늘을 더 정확하게 남겨요</p>
-        <span class="py-orb" style="left:249px;top:135px;width:130px;height:130px"><img src="assets/pay/slide1-big.svg?v=d1ed36092d" alt=""></span>
-        <span class="py-orb" style="left:196px;top:186px;width:72px;height:72px"><img src="assets/pay/mix-gippeum-pyeongon.svg?v=d1ed36092d" alt=""></span>
-        <span class="py-orb" style="left:311px;top:73px;width:60px;height:60px"><img src="assets/pay/slide1-small.svg?v=d1ed36092d" alt=""></span>
-        <img class="py-sp" style="left:160px;top:200px;width:7px" src="assets/pay/sp1.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:378px;top:148px;width:6px" src="assets/pay/sp2.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:222px;top:128px;width:5px" src="assets/pay/sp3.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:300px;top:290px;width:8px" src="assets/pay/sp4.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:40px;top:233px;width:6px" src="assets/pay/sp5.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:165px;top:242px;width:4px" src="assets/pay/sp6.svg?v=d1ed36092d" alt="">
+        <span class="py-orb" style="left:249px;top:135px;width:130px;height:130px"><img src="assets/pay/slide1-big.svg?v=ca5ae76d8f" alt=""></span>
+        <span class="py-orb" style="left:196px;top:186px;width:72px;height:72px"><img src="assets/pay/mix-gippeum-pyeongon.svg?v=ca5ae76d8f" alt=""></span>
+        <span class="py-orb" style="left:311px;top:73px;width:60px;height:60px"><img src="assets/pay/slide1-small.svg?v=ca5ae76d8f" alt=""></span>
+        <img class="py-sp" style="left:160px;top:200px;width:7px" src="assets/pay/sp1.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:378px;top:148px;width:6px" src="assets/pay/sp2.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:222px;top:128px;width:5px" src="assets/pay/sp3.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:300px;top:290px;width:8px" src="assets/pay/sp4.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:40px;top:233px;width:6px" src="assets/pay/sp5.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:165px;top:242px;width:4px" src="assets/pay/sp6.svg?v=ca5ae76d8f" alt="">
         <div class="py-tags"><span>섞인 마음 구슬 15가지</span><span>특별한 표정</span></div>
       </div>
       <div class="py-slide ad">
-        <img class="py-sglow" src="assets/pay/slide-glow-ad.svg?v=d1ed36092d" alt="">
+        <img class="py-sglow" src="assets/pay/slide-glow-ad.svg?v=ca5ae76d8f" alt="">
         <span class="py-badge">광고 제거</span>
         <p class="py-st">광고 없이<br>마음에만 집중해요</p>
         <p class="py-sd">한 번 결제로 광고가<br>다시 보이지 않아요</p>
-        <img class="py-sp" style="left:160px;top:200px;width:7px" src="assets/pay/tsp1.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:374px;top:170px;width:6px" src="assets/pay/tsp2.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:223px;top:155px;width:5px" src="assets/pay/tsp3.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:300px;top:290px;width:8px" src="assets/pay/tsp4.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:103px;top:241px;width:6px" src="assets/pay/tsp2.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:51px;top:215px;width:4px" src="assets/pay/tsp5.svg?v=d1ed36092d" alt="">
+        <img class="py-sp" style="left:160px;top:200px;width:7px" src="assets/pay/tsp1.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:374px;top:170px;width:6px" src="assets/pay/tsp2.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:223px;top:155px;width:5px" src="assets/pay/tsp3.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:300px;top:290px;width:8px" src="assets/pay/tsp4.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:103px;top:241px;width:6px" src="assets/pay/tsp2.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:51px;top:215px;width:4px" src="assets/pay/tsp5.svg?v=ca5ae76d8f" alt="">
         <div class="py-adcard"><span class="ad">AD</span><i style="top:12.66px;width:60px;background:#e6e4ec"></i><i style="top:28.66px;width:40px;background:#efeef3"></i></div>
         <i class="py-strike"></i>
-        <span class="py-orb" style="left:235px;top:139px;width:130px;height:130px"><img src="assets/pay/orb-pyeongon.svg?v=d1ed36092d" alt=""></span>
+        <span class="py-orb" style="left:235px;top:139px;width:130px;height:130px"><img src="assets/pay/orb-pyeongon.svg?v=ca5ae76d8f" alt=""></span>
         <div class="py-tags"><span>광고 없이 깔끔하게</span><span>2,900원 한 번 결제</span></div>
       </div>
       <div class="py-slide plus">
-        <img class="py-sglow" src="assets/pay/slide-glow-plus.svg?v=d1ed36092d" alt="">
+        <img class="py-sglow" src="assets/pay/slide-glow-plus.svg?v=ca5ae76d8f" alt="">
         <span class="py-badge">PLUS</span>
         <p class="py-st">두 마음이 섞인 날도<br>있잖아요</p>
         <p class="py-sd">섞인 마음 구슬로<br>오늘을 더 정확하게 남겨요</p>
-        <span class="py-orb" style="left:249px;top:135px;width:130px;height:130px"><img src="assets/pay/mix-seollem-buran.svg?v=d1ed36092d" alt=""></span>
-        <span class="py-orb" style="left:196px;top:186px;width:72px;height:72px"><img src="assets/pay/mix-gippeum-pyeongon.svg?v=d1ed36092d" alt=""></span>
-        <span class="py-orb" style="left:311px;top:73px;width:60px;height:60px"><img src="assets/pay/mix-seulpeum-hwanam.svg?v=d1ed36092d" alt=""></span>
-        <img class="py-sp" style="left:160px;top:200px;width:7px" src="assets/pay/sp1.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:378px;top:148px;width:6px" src="assets/pay/sp2.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:222px;top:128px;width:5px" src="assets/pay/sp3.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:300px;top:290px;width:8px" src="assets/pay/sp4.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:40px;top:233px;width:6px" src="assets/pay/sp5.svg?v=d1ed36092d" alt="">
-        <img class="py-sp" style="left:165px;top:242px;width:4px" src="assets/pay/sp6.svg?v=d1ed36092d" alt="">
+        <span class="py-orb" style="left:249px;top:135px;width:130px;height:130px"><img src="assets/pay/mix-seollem-buran.svg?v=ca5ae76d8f" alt=""></span>
+        <span class="py-orb" style="left:196px;top:186px;width:72px;height:72px"><img src="assets/pay/mix-gippeum-pyeongon.svg?v=ca5ae76d8f" alt=""></span>
+        <span class="py-orb" style="left:311px;top:73px;width:60px;height:60px"><img src="assets/pay/mix-seulpeum-hwanam.svg?v=ca5ae76d8f" alt=""></span>
+        <img class="py-sp" style="left:160px;top:200px;width:7px" src="assets/pay/sp1.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:378px;top:148px;width:6px" src="assets/pay/sp2.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:222px;top:128px;width:5px" src="assets/pay/sp3.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:300px;top:290px;width:8px" src="assets/pay/sp4.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:40px;top:233px;width:6px" src="assets/pay/sp5.svg?v=ca5ae76d8f" alt="">
+        <img class="py-sp" style="left:165px;top:242px;width:4px" src="assets/pay/sp6.svg?v=ca5ae76d8f" alt="">
         <div class="py-tags"><span>섞인 마음 구슬 15가지</span><span>특별한 표정</span></div>
       </div>
     </div>
@@ -4097,16 +4097,16 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <img class="radio" alt="">
     <span class="cnt">
       <span class="row"><span class="nm">광고 제거</span><span class="pr"><em>한 번 결제</em><b>2,900원</b></span></span>
-      <span class="bn"><img src="assets/pay/check-xs.svg?v=d1ed36092d" alt="">광고 없이 깔끔하게</span>
+      <span class="bn"><img src="assets/pay/check-xs.svg?v=ca5ae76d8f" alt="">광고 없이 깔끔하게</span>
     </span>
   </button>
   <button class="py-card" id="pyCardPlus" style="top:573px">
     <img class="radio" alt="">
     <span class="cnt">
       <span class="row"><span class="nm">PLUS<span class="tag" id="pyPlusTag">추천</span></span><span class="pr" id="pyPlusPr"><em>한 번 결제</em><b>4,900원</b></span></span>
-      <span class="bn"><img src="assets/pay/check-xs.svg?v=d1ed36092d" alt="">광고 없이 깔끔하게</span>
-      <span class="bn"><img src="assets/pay/check-xs.svg?v=d1ed36092d" alt="">섞인 마음 구슬 15가지 · 두 감정 함께 고르기</span>
-      <span class="bn"><img src="assets/pay/check-xs.svg?v=d1ed36092d" alt="">섞인 마음만의 특별한 표정</span>
+      <span class="bn"><img src="assets/pay/check-xs.svg?v=ca5ae76d8f" alt="">광고 없이 깔끔하게</span>
+      <span class="bn"><img src="assets/pay/check-xs.svg?v=ca5ae76d8f" alt="">섞인 마음 구슬 15가지 · 두 감정 함께 고르기</span>
+      <span class="bn"><img src="assets/pay/check-xs.svg?v=ca5ae76d8f" alt="">섞인 마음만의 특별한 표정</span>
     </span>
   </button>
   <p class="py-note" id="pyNote">2,000원만 더하면 섞인 마음 구슬까지 쓸 수 있어요</p>
@@ -4121,7 +4121,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       <i class="grip"></i>
       <p class="st" id="pySt">PLUS 결제</p>
       <div class="prod" id="pyProd">
-        <span class="o"><img id="pyProdImg" src="assets/pay/product-plus.svg?v=d1ed36092d" alt=""></span>
+        <span class="o"><img id="pyProdImg" src="assets/pay/product-plus.svg?v=ca5ae76d8f" alt=""></span>
         <span class="tx"><b id="pyProdN">마음구슬 PLUS</b><span id="pyProdS">한 번 결제 · 계속 사용</span></span>
         <b class="p" id="pyProdP">4,900원</b>
       </div>
@@ -4138,7 +4138,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <div class="py-layer py-center" id="pyLoadL">
     <div class="py-dim"></div>
     <button class="py-load" id="pyLoad">
-      <img class="spin" src="assets/pay/loading.svg?v=d1ed36092d" alt="">
+      <img class="spin" src="assets/pay/loading.svg?v=ca5ae76d8f" alt="">
       <b id="pyLoadT">결제하는 중이에요</b>
       <span id="pyLoadS">잠시만 기다려 주세요</span>
     </button>
@@ -4148,7 +4148,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <div class="py-layer py-center" id="pyPopL">
     <div class="py-dim"></div>
     <div class="py-pop" id="pyPop">
-      <span class="ic" id="pyPopIc"><img id="pyPopImg" src="assets/pay/alert.svg?v=d1ed36092d" alt=""></span>
+      <span class="ic" id="pyPopIc"><img id="pyPopImg" src="assets/pay/alert.svg?v=ca5ae76d8f" alt=""></span>
       <b id="pyPopT">결제하지 못했어요</b>
       <p id="pyPopD"></p>
       <div class="btns"><button class="sub" id="pyPopNo">닫기</button><button class="main" id="pyPopYes">다시 결제하기</button></div>
@@ -4158,16 +4158,16 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 08-04 PLUS 시작됨 / 08-09 광고 제거 완료 -->
 <section class="screen hidden" id="s-pay-done">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <img class="abs py-dglow" id="pdGlow" data-m="200" src="assets/pay/done-glow-plus.svg?v=d1ed36092d" alt="">
-  <span class="py-orb py-dorb" data-m="280" style="left:155px;width:130px;height:130px"><img id="pdOrb" src="assets/pay/done-orb-plus.svg?v=d1ed36092d" alt=""></span>
-  <img class="abs pd-sp" data-m="268" style="left:118px;width:9px" src="assets/pay/dsp1.svg?v=d1ed36092d" alt="">
-  <img class="abs pd-sp" data-m="300" style="left:316px;width:7px" src="assets/pay/dsp2.svg?v=d1ed36092d" alt="">
-  <img class="abs pd-sp" data-m="250" style="left:300px;width:5px" src="assets/pay/dsp3.svg?v=d1ed36092d" alt="">
-  <img class="abs pd-sp" data-m="400" style="left:132px;width:6px" src="assets/pay/dsp4.svg?v=d1ed36092d" alt="">
-  <img class="abs pd-sp" data-m="410" style="left:312px;width:8px" src="assets/pay/dsp5.svg?v=d1ed36092d" alt="">
-  <img class="abs pd-sp" data-m="236" style="left:220px;width:5px" src="assets/pay/dsp6.svg?v=d1ed36092d" alt="">
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <img class="abs py-dglow" id="pdGlow" data-m="200" src="assets/pay/done-glow-plus.svg?v=ca5ae76d8f" alt="">
+  <span class="py-orb py-dorb" data-m="280" style="left:155px;width:130px;height:130px"><img id="pdOrb" src="assets/pay/done-orb-plus.svg?v=ca5ae76d8f" alt=""></span>
+  <img class="abs pd-sp" data-m="268" style="left:118px;width:9px" src="assets/pay/dsp1.svg?v=ca5ae76d8f" alt="">
+  <img class="abs pd-sp" data-m="300" style="left:316px;width:7px" src="assets/pay/dsp2.svg?v=ca5ae76d8f" alt="">
+  <img class="abs pd-sp" data-m="250" style="left:300px;width:5px" src="assets/pay/dsp3.svg?v=ca5ae76d8f" alt="">
+  <img class="abs pd-sp" data-m="400" style="left:132px;width:6px" src="assets/pay/dsp4.svg?v=ca5ae76d8f" alt="">
+  <img class="abs pd-sp" data-m="410" style="left:312px;width:8px" src="assets/pay/dsp5.svg?v=ca5ae76d8f" alt="">
+  <img class="abs pd-sp" data-m="236" style="left:220px;width:5px" src="assets/pay/dsp6.svg?v=ca5ae76d8f" alt="">
   <span class="pd-badge" id="pdBadge" data-m="458">PLUS</span>
   <p class="pd-t" id="pdT" data-m="496">PLUS가 시작됐어요</p>
   <p class="pd-d" id="pdD" data-m="540">이제 두 마음을 함께 고를 수 있어요.<br>광고도 더 이상 보이지 않아요.</p>
@@ -4179,9 +4179,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 11-02 제재 · 이용 정지 중 -->
 <section class="screen hidden sys-scr" id="s-sys-suspend">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <span class="sys-xorb" style="top:140px"><img class="o" src="assets/sys/orb-ban.svg?v=d1ed36092d" alt=""><img class="e1" src="assets/sys/x-eye.svg?v=d1ed36092d" alt=""><img class="e2" src="assets/sys/x-eye.svg?v=d1ed36092d" alt=""><img class="m" src="assets/sys/mouth.svg?v=d1ed36092d" alt=""></span>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <span class="sys-xorb" style="top:140px"><img class="o" src="assets/sys/orb-ban.svg?v=ca5ae76d8f" alt=""><img class="e1" src="assets/sys/x-eye.svg?v=ca5ae76d8f" alt=""><img class="e2" src="assets/sys/x-eye.svg?v=ca5ae76d8f" alt=""><img class="m" src="assets/sys/mouth.svg?v=ca5ae76d8f" alt=""></span>
   <p class="sys-t" style="top:272px">이용이 잠시 정지됐어요</p>
   <div class="sys-card c" style="top:324px"><b class="left" id="sysLeft">3일 남음</b><span id="sysUntil">12월 25일 오후 3:00까지</span></div>
   <div class="sys-card" style="top:424px"><em>사유</em><p>연락처나 SNS를 계속 물어봤어요 (신고 3건)</p></div>
@@ -4199,9 +4199,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 11-03 제재 · 영구 이용 제한 -->
 <section class="screen hidden sys-scr" id="s-sys-ban">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <span class="sys-xorb" style="top:140px"><img class="o" src="assets/sys/orb-ban.svg?v=d1ed36092d" alt=""><img class="e1" src="assets/sys/x-eye.svg?v=d1ed36092d" alt=""><img class="e2" src="assets/sys/x-eye.svg?v=d1ed36092d" alt=""><img class="m" src="assets/sys/mouth.svg?v=d1ed36092d" alt=""></span>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <span class="sys-xorb" style="top:140px"><img class="o" src="assets/sys/orb-ban.svg?v=ca5ae76d8f" alt=""><img class="e1" src="assets/sys/x-eye.svg?v=ca5ae76d8f" alt=""><img class="e2" src="assets/sys/x-eye.svg?v=ca5ae76d8f" alt=""><img class="m" src="assets/sys/mouth.svg?v=ca5ae76d8f" alt=""></span>
   <p class="sys-t" style="top:272px;line-height:1.4">마음구슬을 더 이상<br>이용할 수 없어요</p>
   <div class="sys-card" style="top:360px"><em>사유</em><p>성적인 말을 반복했어요<br>(경고 1회 · 정지 1회 이후)</p></div>
   <div class="sys-card teal" style="top:480px"><b>지금까지 쓴 일기는 30일 동안 내려받을 수 있어요.</b><span>1월 21일까지 · 그 뒤에는 모두 지워져요</span></div>
@@ -4212,9 +4212,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 11-04 제재 · 이의 신청 -->
 <section class="screen hidden sys-scr" id="s-sys-appeal">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" id="sysApBack" aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" id="sysApBack" aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
   <p class="sys-head">이의 신청</p>
   <p class="sys-t" style="top:128px;font-size:24px;line-height:1.4">어떤 점이 잘못됐는지<br>알려 주세요</p>
   <div class="sys-card row" style="top:224px"><span>받은 조치</span><b id="sysApWhat">이용 정지 3일 · 12월 22일</b></div>
@@ -4228,9 +4228,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 11-08 운영 · 서버 점검 -->
 <section class="screen hidden sys-scr" id="s-sys-maint">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <span class="sys-morb" data-m="212"><img src="assets/sys/orb-maint.svg?v=d1ed36092d" alt=""></span>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <span class="sys-morb" data-m="212"><img src="assets/sys/orb-maint.svg?v=ca5ae76d8f" alt=""></span>
   <p class="sys-t" data-m="356" style="line-height:1.4">더 좋은 마음구슬을 위해<br>점검하고 있어요</p>
   <div class="sys-card c" data-m="452" style="gap:4px"><em>점검 시간</em><b class="time">12월 24일 오전 2:00 ~ 오전 5:00</b></div>
   <p class="sys-d" data-m="550">점검 중에는 앱을 쓸 수 없어요.<br>쓰던 일기는 안전하게 남아 있어요.</p>
@@ -4292,30 +4292,30 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <button class="btn-main sys-gray del" id="sysSendDel">지우기</button>
   </div>
 </div>
-<button class="sys-offline" id="sysOffline"><img src="assets/sys/dot-offline.svg?v=d1ed36092d" alt="">인터넷 연결이 끊겼어요 · 다시 연결하는 중…</button>
+<button class="sys-offline" id="sysOffline"><img src="assets/sys/dot-offline.svg?v=ca5ae76d8f" alt="">인터넷 연결이 끊겼어요 · 다시 연결하는 중…</button>
 
 <!-- part: 90-mix -->
 <!-- 09-01 섞인 마음 · 감정 고르기 (없음 / 한 마음 / 두 마음) — PLUS 전용 -->
 <section class="screen hidden mx" id="s-mix-pick">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
   <div class="mx-glow" data-m="257"><i id="mxPickGlow"></i></div>
   <div class="mx-mixglow" id="mxPickMix" data-m="251"></div>
-  <img class="mx-sleep" data-m="277.8" src="assets/mix/sleep-orb.svg?v=d1ed36092d" alt="">
-  <img class="zz" data-m="286" src="assets/zz.svg?v=d1ed36092d" alt="">
-  <img class="spark" data-m="286" style="left:332px;width:7px" src="assets/sparkle-1.svg?v=d1ed36092d" alt="">
-  <img class="spark" data-m="470" style="left:118px;width:6px;animation-delay:.8s" src="assets/sparkle-2.svg?v=d1ed36092d" alt="">
-  <img class="spark" data-m="360" style="left:72px;width:5px;animation-delay:1.5s" src="assets/sparkle-3.svg?v=d1ed36092d" alt="">
+  <img class="mx-sleep" data-m="277.8" src="assets/mix/sleep-orb.svg?v=ca5ae76d8f" alt="">
+  <img class="zz" data-m="286" src="assets/zz.svg?v=ca5ae76d8f" alt="">
+  <img class="spark" data-m="286" style="left:332px;width:7px" src="assets/sparkle-1.svg?v=ca5ae76d8f" alt="">
+  <img class="spark" data-m="470" style="left:118px;width:6px;animation-delay:.8s" src="assets/sparkle-2.svg?v=ca5ae76d8f" alt="">
+  <img class="spark" data-m="360" style="left:72px;width:5px;animation-delay:1.5s" src="assets/sparkle-3.svg?v=ca5ae76d8f" alt="">
 
   <p class="date mx-date">12월 16일 수요일</p>
   <p class="today-title">오늘의 마음</p>
-  <div class="mx-attend"><img src="assets/home/ic-gift.svg?v=d1ed36092d" alt=""><b>출석 선물 하얀 방까지 2일</b><img class="dots" src="assets/home/attend-dots.svg?v=d1ed36092d" alt=""></div>
+  <div class="mx-attend"><img src="assets/home/ic-gift.svg?v=ca5ae76d8f" alt=""><b>출석 선물 하얀 방까지 2일</b><img class="dots" src="assets/home/attend-dots.svg?v=ca5ae76d8f" alt=""></div>
   <div class="mx-topbtns">
-    <button class="deco" data-to="13-01" aria-label="꾸미기"><img src="assets/home/ic-deco.svg?v=d1ed36092d" alt=""></button><i></i>
-    <button data-to="07-01" aria-label="우편"><img class="mail" src="assets/home/ic-mail.svg?v=d1ed36092d" alt=""></button><i></i>
-    <button data-to="06-01" aria-label="설정"><img src="assets/home/ic-settings.svg?v=d1ed36092d" alt=""></button>
+    <button class="deco" data-to="13-01" aria-label="꾸미기"><img src="assets/home/ic-deco.svg?v=ca5ae76d8f" alt=""></button><i></i>
+    <button data-to="07-01" aria-label="우편"><img class="mail" src="assets/home/ic-mail.svg?v=ca5ae76d8f" alt=""></button><i></i>
+    <button data-to="06-01" aria-label="설정"><img src="assets/home/ic-settings.svg?v=ca5ae76d8f" alt=""></button>
   </div>
-  <div class="mx-tip"><img src="assets/home/tail.svg?v=d1ed36092d" alt=""><span>구슬 방을 꾸며 보세요</span></div>
+  <div class="mx-tip"><img src="assets/home/tail.svg?v=ca5ae76d8f" alt=""><span>구슬 방을 꾸며 보세요</span></div>
 
   <div class="mx-guide" data-m="492"><b id="mxPickTitle">아직 잠들어 있어요</b><span id="mxPickSub">오늘의 마음을 고르면 구슬이 깨어나요</span></div>
   <div class="emos mx-emos" id="mxEmos" data-m="598"></div>
@@ -4325,27 +4325,27 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 09-02 깨어남 / 09-03 마음 바꾸기 열림 / 09-04 일기 저장 후 — 한 마음·두 마음 모두 이 화면 하나 -->
 <section class="screen hidden mx" id="s-mix-home">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
   <div class="mx-glow" data-m="244"><i id="mxGlowA"></i></div>
   <div class="mx-glow" data-m="244"><i id="mxGlowB" style="opacity:0"></i></div>
 
   <p class="date mx-date">12월 16일 수요일</p>
   <p class="today-title">오늘의 마음</p>
-  <div class="mx-attend"><img src="assets/home/ic-gift.svg?v=d1ed36092d" alt=""><b>출석 선물 하얀 방까지 2일</b><img class="dots" src="assets/home/attend-dots.svg?v=d1ed36092d" alt=""></div>
+  <div class="mx-attend"><img src="assets/home/ic-gift.svg?v=ca5ae76d8f" alt=""><b>출석 선물 하얀 방까지 2일</b><img class="dots" src="assets/home/attend-dots.svg?v=ca5ae76d8f" alt=""></div>
   <div class="mx-topbtns">
-    <button class="deco" data-to="13-01" aria-label="꾸미기"><img src="assets/home/ic-deco.svg?v=d1ed36092d" alt=""></button><i></i>
-    <button data-to="07-01" aria-label="우편"><img class="mail" src="assets/home/ic-mail.svg?v=d1ed36092d" alt=""></button><i></i>
-    <button data-to="06-01" aria-label="설정"><img src="assets/home/ic-settings.svg?v=d1ed36092d" alt=""></button>
+    <button class="deco" data-to="13-01" aria-label="꾸미기"><img src="assets/home/ic-deco.svg?v=ca5ae76d8f" alt=""></button><i></i>
+    <button data-to="07-01" aria-label="우편"><img class="mail" src="assets/home/ic-mail.svg?v=ca5ae76d8f" alt=""></button><i></i>
+    <button data-to="06-01" aria-label="설정"><img src="assets/home/ic-settings.svg?v=ca5ae76d8f" alt=""></button>
   </div>
-  <div class="mx-tip"><img src="assets/home/tail.svg?v=d1ed36092d" alt=""><span>구슬 방을 꾸며 보세요</span></div>
+  <div class="mx-tip"><img src="assets/home/tail.svg?v=ca5ae76d8f" alt=""><span>구슬 방을 꾸며 보세요</span></div>
 
-  <img class="mx-floor" id="mxFloor" data-m="425" src="assets/mix/floor.svg?v=d1ed36092d" alt="">
+  <img class="mx-floor" id="mxFloor" data-m="425" src="assets/mix/floor.svg?v=ca5ae76d8f" alt="">
   <div class="big-orb mx-orb" id="mixOrb" data-m="309"></div>
   <div id="mxOrbSlot"></div>
   <div class="mx-spark" id="mxSpark" data-m="272"></div>
 
-  <button class="mx-chip" id="mxChip" data-m="474"><i class="dot" id="mxChipDot"></i><b id="mxChipName">설렘 + 기쁨</b><img class="chev" src="assets/home/chev-down.svg?v=d1ed36092d" alt=""></button>
+  <button class="mx-chip" id="mxChip" data-m="474"><i class="dot" id="mxChipDot"></i><b id="mxChipName">설렘 + 기쁨</b><img class="chev" src="assets/home/chev-down.svg?v=ca5ae76d8f" alt=""></button>
   <button class="mx-chip-hit" id="mxChipHit" data-m="464" aria-label="마음 바꾸기"></button>
 
   <!-- 09-02: 깨어남 안내 + 일기 쓰기 -->
@@ -4374,8 +4374,8 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 <!-- 10 랭킹 (10-01 ~ 10-10). 그리기·상태는 parts/95-rank.js -->
 <!-- 10-01 오늘의 마음 / 10-03 주간 공감 순위 (탭 하나로) + 10-04 참여 안내 시트 · 10-07 신고 시트·접수됨 · 10-08 새 주 · 10-09/10-10 빈 상태 -->
 <section class="screen hidden" id="s-rank">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
 
   <!-- 오늘의 마음 -->
   <div class="rk-scroll" id="rkToday">
@@ -4422,8 +4422,8 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <!-- 10-03 내 순위 · 고정 -->
   <button class="rk-mybar" id="rkMyBar" onclick="go('s-rank-me')">
     <span class="l"><span class="rk-mylbl"><small>내 순위</small><b id="rkMyRank">23위</b></span>
-      <img class="ph" src="assets/rank/p-me.jpg?v=d1ed36092d" alt=""><b class="nm" id="rkMyNick">새벽산책</b></span>
-    <span class="r"><b>♥ 41</b><img src="assets/rank/chev-w.svg?v=d1ed36092d" alt=""></span>
+      <img class="ph" src="assets/rank/p-me.jpg?v=ca5ae76d8f" alt=""><b class="nm" id="rkMyNick">새벽산책</b></span>
+    <span class="r"><b>♥ 41</b><img src="assets/rank/chev-w.svg?v=ca5ae76d8f" alt=""></span>
   </button>
 
   <nav class="tabbar" data-tab="square"></nav>
@@ -4432,7 +4432,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <div class="rk-dim" id="rkJoin" onclick="if(event.target===this)rkJoinLater()">
     <div class="rk-sheet join">
       <i class="grip"></i>
-      <span class="orb"><img class="rk-myorb" src="assets/orb-seollem.svg?v=d1ed36092d" alt=""></span>
+      <span class="orb"><img class="rk-myorb" src="assets/orb-seollem.svg?v=ca5ae76d8f" alt=""></span>
       <p class="t">주간 공감 순위에 참여할까요?</p>
       <p class="d">닉네임과 이번 주 공감 수만 보여요.<br>어떤 글인지는 알 수 없어요.</p>
       <div class="vis">
@@ -4451,10 +4451,10 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       <i class="grip"></i>
       <div class="hd"><p class="t" id="rkRepT">‘바다냄새’ 프로필을 신고할까요?</p><p class="d">신고한 내용은 상대에게 알려지지 않아요.<br>운영팀이 확인한 뒤 조치해요.</p></div>
       <div class="opts" id="rkRepOpts">
-        <button data-r="nick">불쾌한 닉네임이에요<img src="assets/rank/radio-off.svg?v=d1ed36092d" alt=""></button>
-        <button data-r="photo">부적절한 프로필 사진<img src="assets/rank/radio-off.svg?v=d1ed36092d" alt=""></button>
-        <button data-r="ad">광고예요<img src="assets/rank/radio-off.svg?v=d1ed36092d" alt=""></button>
-        <button data-r="etc">기타<img src="assets/rank/radio-off.svg?v=d1ed36092d" alt=""></button>
+        <button data-r="nick">불쾌한 닉네임이에요<img src="assets/rank/radio-off.svg?v=ca5ae76d8f" alt=""></button>
+        <button data-r="photo">부적절한 프로필 사진<img src="assets/rank/radio-off.svg?v=ca5ae76d8f" alt=""></button>
+        <button data-r="ad">광고예요<img src="assets/rank/radio-off.svg?v=ca5ae76d8f" alt=""></button>
+        <button data-r="etc">기타<img src="assets/rank/radio-off.svg?v=ca5ae76d8f" alt=""></button>
       </div>
       <p class="info">신고하면 이 프로필은 내 순위 목록에서 바로 가려져요.<br>상대에게는 알리지 않아요.</p>
       <button class="rk-warn" id="rkRepGo" disabled onclick="rkReportSend()">신고하기</button>
@@ -4478,9 +4478,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 10-02 감정별 보기 -->
 <section class="screen hidden" id="s-rank-emo">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" onclick="back()"><img src="assets/angle-left.svg?v=d1ed36092d" alt="뒤로"></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" onclick="back()"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt="뒤로"></button>
   <p class="rk-bar-t">감정별 순위</p>
   <div class="rk-chips" id="rkChips"></div>
   <div class="rk-scroll rk-es" id="rkEmoScroll">
@@ -4494,9 +4494,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 10-04A 닉네임 정하기 -->
 <section class="screen hidden" id="s-rank-nick">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" onclick="back()"><img src="assets/angle-left.svg?v=d1ed36092d" alt="뒤로"></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" onclick="back()"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt="뒤로"></button>
   <h1 class="rk-nk-h">랭킹에서 쓸<br>닉네임을 정해요</h1>
   <p class="rk-nk-d">주간 공감 순위에 참여하려면 닉네임이 필요해요</p>
   <p class="abs" style="left:28px;top:264px;font-size:13px;font-weight:700;color:#57546a">닉네임</p>
@@ -4507,20 +4507,20 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   </label>
   <p class="okmsg" id="rkNickMsg" style="top:354px"></p>
   <p class="abs" style="left:28px;top:388px;font-size:13px;font-weight:500;color:var(--dim);line-height:1.6">· 2~10자, 한글·영문·숫자만 쓸 수 있어요<br>· 욕설이나 남을 불쾌하게 하는 말은 쓸 수 없어요</p>
-  <div class="rk-nk-note"><span class="orb"><img class="rk-myorb" src="assets/orb-seollem.svg?v=d1ed36092d" alt=""></span><span><b>랭킹에만 보여요</b><small>광장과 대화는 계속 익명이에요.</small></span></div>
+  <div class="rk-nk-note"><span class="orb"><img class="rk-myorb" src="assets/orb-seollem.svg?v=ca5ae76d8f" alt=""></span><span><b>랭킹에만 보여요</b><small>광장과 대화는 계속 익명이에요.</small></span></div>
   <button class="btn-main" id="rkNickGo" data-b="102" disabled onclick="rkNickDone()">이 닉네임으로 참여하기</button>
 </section>
 
 <!-- 10-05 내 순위 (+ 10-06 참여 끄기 확인) -->
 <section class="screen hidden" id="s-rank-me">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" onclick="back()"><img src="assets/angle-left.svg?v=d1ed36092d" alt="뒤로"></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" onclick="back()"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt="뒤로"></button>
   <p class="rk-bar-t">내 순위</p>
   <div class="rk-me">
     <div class="rk-me-card">
       <div class="tx"><p class="a" id="rkMeNick">새벽산책 · 이번 주</p><p class="b">23위</p><p class="c">받은 공감 41개</p><span class="up">▲ 지난주보다 8계단 올랐어요</span></div>
-      <span class="orb"><img class="rk-myorb" src="assets/orb-seollem.svg?v=d1ed36092d" alt=""></span>
+      <span class="orb"><img class="rk-myorb" src="assets/orb-seollem.svg?v=ca5ae76d8f" alt=""></span>
     </div>
     <p class="rk-me-hd">지난주와 비교</p>
     <div class="rk-cmp">
@@ -4533,7 +4533,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <div class="rk-set">
       <button class="row" onclick="rkToggleJoin()"><span>주간 순위 참여</span><i class="rk-sw on" id="rkSw"></i></button>
       <i class="ln"></i>
-      <button class="row" onclick="later('06-10')"><span class="f">닉네임 바꾸기</span><small id="rkSetNick">새벽산책</small><img src="assets/rank/chev.svg?v=d1ed36092d" alt=""></button>
+      <button class="row" onclick="later('06-10')"><span class="f">닉네임 바꾸기</span><small id="rkSetNick">새벽산책</small><img src="assets/rank/chev.svg?v=ca5ae76d8f" alt=""></button>
     </div>
     <p class="rk-me-foot">어떤 글로 공감을 받았는지는 순위에 보이지 않아요</p>
   </div>
@@ -4551,18 +4551,18 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 <!-- 13-01 내 방 / 13-02 미리 입혀 보기 / 13-04 구매 확인 / 13-05 구매 완료 / 13-06 결제 실패 / 13-07 저장 안 하고 나가기
      13-14 출석 선물 받은 뒤 / 13-15 시즌 묶음 자리 / 13-18 판매 끝난 뒤 · 산 사람 -->
 <section class="screen hidden dk-roomscreen" id="s-deco">
-  <img class="dk-glow-t" src="assets/deco/glow-top.svg?v=d1ed36092d" alt="">
-  <img class="dk-glow-b" src="assets/deco/glow-bottom.svg?v=d1ed36092d" alt="">
+  <img class="dk-glow-t" src="assets/deco/glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="dk-glow-b" src="assets/deco/glow-bottom.svg?v=ca5ae76d8f" alt="">
   <div class="dk-room"><img class="bg" alt=""><i class="light"></i></div>
   <i class="dk-fade-b"></i><i class="dk-fade-t"></i>
-  <img class="dk-floor" src="assets/deco/floor-shadow.svg?v=d1ed36092d" alt="">
+  <img class="dk-floor" src="assets/deco/floor-shadow.svg?v=ca5ae76d8f" alt="">
   <div class="dk-orb float"><img alt=""></div>
   <div class="dk-spark" id="dkSpark"></div>
 
-  <button class="dk-back" id="dkBack" aria-label="뒤로"><img src="assets/deco/back-white.svg?v=d1ed36092d" alt=""></button>
+  <button class="dk-back" id="dkBack" aria-label="뒤로"><img src="assets/deco/back-white.svg?v=ca5ae76d8f" alt=""></button>
   <p class="dk-title">내 방 꾸미기</p>
   <button class="dk-save" id="dkSave">저장</button>
-  <div class="dk-peekchip" id="dkPeekChip"><img src="assets/deco/dot-rose.svg?v=d1ed36092d" alt=""><span></span></div>
+  <div class="dk-peekchip" id="dkPeekChip"><img src="assets/deco/dot-rose.svg?v=ca5ae76d8f" alt=""><span></span></div>
 
   <div class="dk-list" id="dkList">
     <button class="dk-season" id="dkSeason">
@@ -4571,9 +4571,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       <span class="c1">시즌 한정</span><span class="c2">D-9</span>
       <b class="t">겨울밤 묶음 · 배경 3개</b>
       <b class="p">4,900원</b><span class="u">1월 31일까지</span>
-      <span class="th" style="left:210px"><img src="assets/deco/room-nanro.jpg?v=d1ed36092d" alt=""></span>
-      <span class="th" style="left:250px"><img src="assets/deco/room-aurora.jpg?v=d1ed36092d" alt=""></span>
-      <span class="th" style="left:290px"><img src="assets/deco/room-dalbit.jpg?v=d1ed36092d" alt=""></span>
+      <span class="th" style="left:210px"><img src="assets/deco/room-nanro.jpg?v=ca5ae76d8f" alt=""></span>
+      <span class="th" style="left:250px"><img src="assets/deco/room-aurora.jpg?v=ca5ae76d8f" alt=""></span>
+      <span class="th" style="left:290px"><img src="assets/deco/room-dalbit.jpg?v=ca5ae76d8f" alt=""></span>
       <span class="ar">›</span>
     </button>
     <div class="dk-head"><b id="dkHeadT">배경</b><span id="dkHeadN">11개 중 2개 가짐</span></div>
@@ -4607,14 +4607,14 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 13-16 시즌 묶음 미리 보기 / 13-17 시즌 묶음 구매 확인 -->
 <section class="screen hidden dk-roomscreen" id="s-deco-season">
-  <img class="dk-glow-t" src="assets/deco/glow-top.svg?v=d1ed36092d" alt="">
+  <img class="dk-glow-t" src="assets/deco/glow-top.svg?v=ca5ae76d8f" alt="">
   <div class="dk-room"><img class="bg" alt=""><i class="light"></i></div>
   <i class="dk-fade-b"></i><i class="dk-fade-t"></i>
-  <img class="dk-floor" src="assets/deco/floor-shadow.svg?v=d1ed36092d" alt="">
+  <img class="dk-floor" src="assets/deco/floor-shadow.svg?v=ca5ae76d8f" alt="">
   <div class="dk-orb float"><img alt=""></div>
-  <button class="dk-back" onclick="back()" aria-label="뒤로"><img src="assets/deco/back-white.svg?v=d1ed36092d" alt=""></button>
+  <button class="dk-back" onclick="back()" aria-label="뒤로"><img src="assets/deco/back-white.svg?v=ca5ae76d8f" alt=""></button>
   <p class="dk-title">겨울밤 묶음</p>
-  <div class="dk-arrows" style="top:349px"><button data-d="-1" aria-label="이전"><img src="assets/deco/arrow-left.svg?v=d1ed36092d" alt=""></button><button data-d="1" aria-label="다음"><img src="assets/deco/arrow-right.svg?v=d1ed36092d" alt=""></button></div>
+  <div class="dk-arrows" style="top:349px"><button data-d="-1" aria-label="이전"><img src="assets/deco/arrow-left.svg?v=ca5ae76d8f" alt=""></button><button data-d="1" aria-label="다음"><img src="assets/deco/arrow-right.svg?v=ca5ae76d8f" alt=""></button></div>
   <div class="dk-dots" id="dkSDots"></div>
   <div class="dk-ssheet">
     <i class="grip"></i>
@@ -4629,9 +4629,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 13-08 오늘 감정에 맞춘 방 -->
 <section class="screen hidden" id="s-deco-mood">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" onclick="back()" aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" onclick="back()" aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
   <p class="dk-ptitle">감정 조명</p>
   <p class="dk-mh">같은 방, 감정마다 조명만 달라요</p>
   <p class="dk-md">오늘 감정을 바꾸면 방 조명도 함께 바뀌어요</p>
@@ -4640,29 +4640,29 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 13-10 구슬 보기 · 다른 사람의 방 (+ 배경 예시들) / 13-18 판매 끝난 뒤 · 안 산 사람 -->
 <section class="screen hidden dk-roomscreen dk-other" id="s-deco-other">
-  <img class="dk-sq" src="assets/deco/square-blur.svg?v=d1ed36092d" alt="">
+  <img class="dk-sq" src="assets/deco/square-blur.svg?v=ca5ae76d8f" alt="">
   <i class="dk-veil"></i>
-  <img class="dk-sqg" style="left:-247px;top:-138px;width:544px;height:544px" src="assets/deco/sq-glow1.svg?v=d1ed36092d" alt="">
-  <img class="dk-sqg" style="left:167px;top:113px;width:519px;height:519px" src="assets/deco/sq-glow2.svg?v=d1ed36092d" alt="">
-  <img class="dk-sqg" style="left:-156px;top:527px;width:636px;height:592px" src="assets/deco/sq-glow3.svg?v=d1ed36092d" alt="">
+  <img class="dk-sqg" style="left:-247px;top:-138px;width:544px;height:544px" src="assets/deco/sq-glow1.svg?v=ca5ae76d8f" alt="">
+  <img class="dk-sqg" style="left:167px;top:113px;width:519px;height:519px" src="assets/deco/sq-glow2.svg?v=ca5ae76d8f" alt="">
+  <img class="dk-sqg" style="left:-156px;top:527px;width:636px;height:592px" src="assets/deco/sq-glow3.svg?v=ca5ae76d8f" alt="">
   <i class="dk-cover"></i>
   <div class="dk-room"><img class="bg" alt=""><i class="light"></i></div>
   <i class="dk-fade-b"></i><i class="dk-fade-t"></i>
-  <img class="dk-floor" src="assets/deco/floor-shadow.svg?v=d1ed36092d" alt="">
+  <img class="dk-floor" src="assets/deco/floor-shadow.svg?v=ca5ae76d8f" alt="">
   <div class="dk-orb float"><img alt=""></div>
-  <img class="dk-bubble" id="dkOBubble" src="assets/deco/bubble.svg?v=d1ed36092d" alt="">
-  <img class="dk-badge" id="dkOBadge" src="assets/deco/chat-badge.svg?v=d1ed36092d" alt="">
-  <div class="dk-arrows" id="dkOArrows" style="top:349px"><button data-d="-1" aria-label="이전"><img src="assets/deco/arrow-left.svg?v=d1ed36092d" alt=""></button><button data-d="1" aria-label="다음"><img src="assets/deco/arrow-right.svg?v=d1ed36092d" alt=""></button></div>
+  <img class="dk-bubble" id="dkOBubble" src="assets/deco/bubble.svg?v=ca5ae76d8f" alt="">
+  <img class="dk-badge" id="dkOBadge" src="assets/deco/chat-badge.svg?v=ca5ae76d8f" alt="">
+  <div class="dk-arrows" id="dkOArrows" style="top:349px"><button data-d="-1" aria-label="이전"><img src="assets/deco/arrow-left.svg?v=ca5ae76d8f" alt=""></button><button data-d="1" aria-label="다음"><img src="assets/deco/arrow-right.svg?v=ca5ae76d8f" alt=""></button></div>
 
   <p class="dk-title" style="left:0;right:0;text-align:center">누군가의 속마음</p>
-  <button class="dk-round" style="left:320px" id="dkOMore" aria-label="더보기"><i><img src="assets/deco/ic-more.svg?v=d1ed36092d" alt=""></i></button>
-  <button class="dk-round" style="left:372px" onclick="back()" aria-label="닫기"><i><img src="assets/deco/ic-close.svg?v=d1ed36092d" alt=""></i></button>
+  <button class="dk-round" style="left:320px" id="dkOMore" aria-label="더보기"><i><img src="assets/deco/ic-more.svg?v=ca5ae76d8f" alt=""></i></button>
+  <button class="dk-round" style="left:372px" onclick="back()" aria-label="닫기"><i><img src="assets/deco/ic-close.svg?v=ca5ae76d8f" alt=""></i></button>
 
   <div class="dk-ocont">
     <span class="dk-emo"><i id="dkODot"></i><b id="dkOEmo">평온</b></span>
     <p class="dk-q" id="dkOQ"></p>
     <span class="dk-tm" id="dkOT"></span>
-    <span class="dk-tag" id="dkOTag"><img src="assets/deco/ic-chat-sm.svg?v=d1ed36092d" alt=""><span></span></span>
+    <span class="dk-tag" id="dkOTag"><img src="assets/deco/ic-chat-sm.svg?v=ca5ae76d8f" alt=""><span></span></span>
     <button class="dk-bgc" id="dkOBg"><span></span><em>›</em></button>
   </div>
   <div class="dk-obtns" data-b="32">
@@ -4674,7 +4674,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <div class="dk-dim" id="dkEnded">
     <div class="dk-esheet">
       <i class="grip"></i>
-      <span class="th"><img id="dkEImg" src="assets/deco/room-dalbit.jpg?v=d1ed36092d" alt=""></span>
+      <span class="th"><img id="dkEImg" src="assets/deco/room-dalbit.jpg?v=ca5ae76d8f" alt=""></span>
       <b class="n" id="dkEN">눈 오는 창가</b>
       <span class="s">겨울밤 묶음 · 2026.12 ~ 2027.01</span>
       <div class="info"><b>판매가 끝난 시즌 배경이에요</b><span>지금은 살 수 없어요. 다음 시즌 배경을 기다려 주세요</span></div>
@@ -4685,9 +4685,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
 <!-- 13-12 설정 · 산 꾸미기 · 복원 -->
 <section class="screen hidden" id="s-deco-restore">
-  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=d1ed36092d" alt="">
-  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=d1ed36092d" alt="">
-  <button class="back" onclick="back()" aria-label="뒤로"><img src="assets/angle-left.svg?v=d1ed36092d" alt=""></button>
+  <img class="abs glow-top" src="assets/bg-glow-top.svg?v=ca5ae76d8f" alt="">
+  <img class="abs glow-bottom" src="assets/bg-glow-bottom.svg?v=ca5ae76d8f" alt="">
+  <button class="back" onclick="back()" aria-label="뒤로"><img src="assets/angle-left.svg?v=ca5ae76d8f" alt=""></button>
   <p class="dk-ptitle">산 꾸미기</p>
   <div class="dk-rest">
     <p class="h">구매한 꾸미기</p>
@@ -4717,7 +4717,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <b class="t">5일 동안 마음을 남겼어요</b>
     <p class="d">선물로 「하얀 방」을 받았어요.<br>내 방 꾸미기에서 바로 입혀 볼 수 있어요.</p>
     <div class="stamps"></div>
-    <div class="pv"><img class="bg" src="assets/deco/room-hayan.jpg?v=d1ed36092d" alt=""><img class="fl" src="assets/deco/floor-shadow.svg?v=d1ed36092d" alt=""><span class="o"><img id="dkGiftOrb" alt=""></span></div>
+    <div class="pv"><img class="bg" src="assets/deco/room-hayan.jpg?v=ca5ae76d8f" alt=""><img class="fl" src="assets/deco/floor-shadow.svg?v=ca5ae76d8f" alt=""><span class="o"><img id="dkGiftOrb" alt=""></span></div>
     <p class="c">하얀 방 · 출석 선물로만 받을 수 있어요</p>
     <div class="bt"><button class="dk-b gray" id="dkGiftLater">나중에</button><button class="dk-b" id="dkGiftGo">입혀 보기</button></div>
   </div>
@@ -4733,7 +4733,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <button class="wg wg-m" id="wgM" style="left:38px;top:84px" aria-label="마음구슬 위젯 · 오늘로"></button>
     <button class="wg wg-s" id="wgS" style="left:38px;top:290px" aria-label="마음구슬 위젯 · 오늘로"></button>
     <p class="wg-lb" style="left:83px;top:464px">마음구슬</p>
-    <button class="wg-app" id="wgApp" style="left:238px;top:290px" aria-label="마음구슬 앱"><img class="lt" src="assets/widget/icon-light.svg?v=d1ed36092d" alt=""><span class="o"><img src="assets/widget/icon-orb.svg?v=d1ed36092d" alt=""></span></button>
+    <button class="wg-app" id="wgApp" style="left:238px;top:290px" aria-label="마음구슬 앱"><img class="lt" src="assets/widget/icon-light.svg?v=ca5ae76d8f" alt=""><span class="o"><img src="assets/widget/icon-orb.svg?v=ca5ae76d8f" alt=""></span></button>
     <i class="wg-app other" style="left:324px;top:290px;background:rgba(191,217,238,.85)"></i>
     <i class="wg-app other" style="left:238px;top:378px;background:rgba(247,221,150,.85)"></i>
     <i class="wg-app other" style="left:324px;top:378px;background:rgba(201,231,210,.85)"></i>
@@ -5141,7 +5141,7 @@ const emos=document.getElementById('emos');
 let picked=null, woke=false;
 EMO.forEach(e=>{
   const b=document.createElement('button'); b.className='emo'; b.dataset.k=e.k;
-  b.innerHTML=`<span class="o"><img src="assets/orb-${e.k}.svg?v=d1ed36092d" alt=""></span><span class="l">${e.n}</span><img class="ring" src="assets/select-ring.svg?v=d1ed36092d" alt="">`;
+  b.innerHTML=`<span class="o"><img src="assets/orb-${e.k}.svg?v=ca5ae76d8f" alt=""></span><span class="l">${e.n}</span><img class="ring" src="assets/select-ring.svg?v=ca5ae76d8f" alt="">`;
   b.onclick=()=>pick(e);
   emos.appendChild(b);
 });
@@ -5179,7 +5179,7 @@ const SND=(()=>{
   function decode(ab){ const c=decoder(); if(!c) return Promise.reject(new Error('Web Audio 없음'));
     return new Promise((res,rej)=>{ try{ const p=c.decodeAudioData(ab,res,rej); if(p&&p.catch) p.catch(rej); }catch(e){ rej(e); } }); }
   function load(name){
-    if(!pend[name]) pend[name]=fetch(`assets/sound/${name}.m4a?v=d1ed36092d`).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.arrayBuffer(); })
+    if(!pend[name]) pend[name]=fetch(`assets/sound/${name}.m4a?v=ca5ae76d8f`).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.arrayBuffer(); })
       .then(decode).then(b=>(buf[name]=b)).catch(e=>{ console.warn('[sound] '+name+' 소리 없이 계속',e&&e.message||e); return null; });
     return pend[name];
   }
@@ -5269,7 +5269,7 @@ window.SND=SND;
 /* ===== 인트로 구슬: 설렘→기쁨→평온→슬픔→화남→불안, 0.9초마다 (0.6초 전환) ===== */
 document.querySelectorAll('.intro-orb.cycle').forEach(box=>{
   const face=box.querySelector('.face');
-  EMO.forEach((e,i)=>{const im=document.createElement('img');im.className='c'+(i===0?' on':'');im.src=`assets/intro-${e.k}.svg?v=d1ed36092d`;im.alt='';box.insertBefore(im,face);});
+  EMO.forEach((e,i)=>{const im=document.createElement('img');im.className='c'+(i===0?' on':'');im.src=`assets/intro-${e.k}.svg?v=ca5ae76d8f`;im.alt='';box.insertBefore(im,face);});
 });
 let introIdx=0, introTimer=0;
 const INTRO_MS=1800;
@@ -5316,7 +5316,7 @@ function layer(name,src){
 }
 async function awakeLayer(k){
   const d=layer('awake');
-  let t=await svgText(`assets/orb-${k}.svg?v=d1ed36092d`);
+  let t=await svgText(`assets/orb-${k}.svg?v=ca5ae76d8f`);
   t=t.replace(/<svg([^>]*?)width="[^"]*" height="[^"]*"/,'<svg$1');
   d.innerHTML=t;
   // 눈(흰자+눈동자)만 묶어서 깜빡이게
@@ -5359,7 +5359,7 @@ function clearWake(){ wakeTimers.forEach(clearTimeout); wakeTimers=[]; clearInte
 function sleepOrb(){
   clearWake(); eyeClips=[]; orb.className='big-orb'; orb.innerHTML='';
   const bg=document.getElementById('glowColor'); bg.style.transition='';
-  const s=layer('sleep','assets/orb-sleep.svg?v=d1ed36092d'); s.classList.add('on'); orb.appendChild(s);
+  const s=layer('sleep','assets/orb-sleep.svg?v=ca5ae76d8f'); s.classList.add('on'); orb.appendChild(s);
 }
 /* ===== 피그마 '구슬 감정 모션'의 스마트 애니메이트를 그대로 옮김 =====
    피그마는 단계 그림을 바꿔 끼우지 않고, 같은 레이어의 크기·투명도를 이어서 바꿈.
@@ -5417,8 +5417,8 @@ function blink(){
 async function wakeOrb(k,instant){
   clearWake();
   const L={};
-  for(let i=1;i<=3;i++){ L['s'+i]=layer('s'+i,`assets/wake/${k}-${i}b.svg?v=d1ed36092d`); orb.appendChild(L['s'+i]); }
-  L.halo=layer('halo',`assets/wake/${k}-halo.svg?v=d1ed36092d`); orb.insertBefore(L.halo,orb.firstChild);
+  for(let i=1;i<=3;i++){ L['s'+i]=layer('s'+i,`assets/wake/${k}-${i}b.svg?v=ca5ae76d8f`); orb.appendChild(L['s'+i]); }
+  L.halo=layer('halo',`assets/wake/${k}-halo.svg?v=ca5ae76d8f`); orb.insertBefore(L.halo,orb.firstChild);
   L.awake=await awakeLayer(k); orb.appendChild(L.awake);
   L.sleep=orb.querySelector('.sleep');
   makeEyeClips(L.awake);
@@ -5449,7 +5449,7 @@ async function wakeOrb(k,instant){
    만든 법: ?cap=1&t=초 로 구슬만 투명 배경에 찍고 → WebP로 묶음 (assets/wakevid/<감정>/000~105.webp) */
 const VID_N=106, VID_FPS=30, VID={};
 function loadVid(k){
-  return VID[k]||(VID[k]=Promise.all([...Array(VID_N)].map((_,i)=>{ const im=new Image(); im.src=`assets/wakevid/${k}/${String(i).padStart(3,'0')}.webp?v=d1ed36092d`; return im.decode().then(()=>im,()=>im); })));
+  return VID[k]||(VID[k]=Promise.all([...Array(VID_N)].map((_,i)=>{ const im=new Image(); im.src=`assets/wakevid/${k}/${String(i).padStart(3,'0')}.webp?v=ca5ae76d8f`; return im.decode().then(()=>im,()=>im); })));
 }
 async function playWake(k){
   const frames=await loadVid(k);
@@ -5526,7 +5526,7 @@ function fillTabbars(){
   document.querySelectorAll('nav.tabbar').forEach(nav=>{
     if(nav.dataset.filled===nav.dataset.tab) return;
     const on=nav.dataset.tab;
-    nav.innerHTML=TABS.map(t=>`<button class="tab${t.k===on?' on':''}" data-k="${t.k}" aria-label="${t.n}"${t.k===on?' aria-current="page"':''}><img src="assets/tabbar/${t.k}-${t.k===on?'on':'off'}.svg?v=d1ed36092d" alt=""><span>${t.n}</span></button>`).join('');
+    nav.innerHTML=TABS.map(t=>`<button class="tab${t.k===on?' on':''}" data-k="${t.k}" aria-label="${t.n}"${t.k===on?' aria-current="page"':''}><img src="assets/tabbar/${t.k}-${t.k===on?'on':'off'}.svg?v=ca5ae76d8f" alt=""><span>${t.n}</span></button>`).join('');
     nav.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ if(b.dataset.k!==on) goTab(b.dataset.k); });
     nav.dataset.filled=on;
   });
@@ -5861,9 +5861,9 @@ window.homeRender=function(anim){
 function weekHTML(k){
   const ti=(new Date().getDay()+6)%7, past=['gippeum','seulpeum','pyeongon','buran','hwanam','seollem'];
   return [...'월화수목금토일'].map((n,i)=>{
-    if(i<ti && !ST.newUser) return `<div class="d"><div class="c"><span class="hm-mini" style="left:6px;top:6px;width:28px;height:28px"><img src="assets/orb-${past[i]}.svg?v=d1ed36092d" alt=""></span></div><span>${n}</span></div>`; // 새 가입자는 지난 날 기록 없음
-    if(i===ti) return `<div class="d today"><div class="c today"><span class="hm-mini" style="left:2px;top:2px;width:32px;height:32px"><img src="assets/orb-${k}.svg?v=d1ed36092d" alt=""></span></div><span>${n}</span></div>`;
-    return `<div class="d"><div class="c"><img class="empty" src="assets/home/empty-day.png?v=d1ed36092d" alt=""></div><span>${n}</span></div>`;
+    if(i<ti && !ST.newUser) return `<div class="d"><div class="c"><span class="hm-mini" style="left:6px;top:6px;width:28px;height:28px"><img src="assets/orb-${past[i]}.svg?v=ca5ae76d8f" alt=""></span></div><span>${n}</span></div>`; // 새 가입자는 지난 날 기록 없음
+    if(i===ti) return `<div class="d today"><div class="c today"><span class="hm-mini" style="left:2px;top:2px;width:32px;height:32px"><img src="assets/orb-${k}.svg?v=ca5ae76d8f" alt=""></span></div><span>${n}</span></div>`;
+    return `<div class="d"><div class="c"><img class="empty" src="assets/home/empty-day.png?v=ca5ae76d8f" alt=""></div><span>${n}</span></div>`;
   }).join('');
 }
 
@@ -5911,7 +5911,7 @@ window.resetToday=function(){ const g=$('glowColor'); g.classList.remove('hm-lik
 window.openChangeSheet=function(){
   if(ST.diarySaved && window.changeGate){ changeGate(); return; }   // 01-14~ (12-change)
   const now=ST.emo;
-  $('hmPopRows').innerHTML=EMO.map(e=>`<button class="hm-row${e.k===now?' on':''}" data-k="${e.k}"><span class="hm-mini"><img src="assets/orb-${e.k}.svg?v=d1ed36092d" alt=""></span><em>${e.n}</em>${e.k===now?'<img class="ck" src="assets/home/check.svg?v=d1ed36092d" alt="">':''}</button>`).join('');
+  $('hmPopRows').innerHTML=EMO.map(e=>`<button class="hm-row${e.k===now?' on':''}" data-k="${e.k}"><span class="hm-mini"><img src="assets/orb-${e.k}.svg?v=ca5ae76d8f" alt=""></span><em>${e.n}</em>${e.k===now?'<img class="ck" src="assets/home/check.svg?v=ca5ae76d8f" alt="">':''}</button>`).join('');
   $('hmPopRows').querySelectorAll('.hm-row').forEach(b=>b.onclick=()=>{
     closeChangeSheet();
     if(b.dataset.k!==ST.emo) setTimeout(()=>applyEmotion(b.dataset.k),120);
@@ -5970,7 +5970,7 @@ function showChat(){
 }
 function hideChat(){ $('hmChatDim').classList.remove('show'); }
 $('hmChatOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  $('hmChatOpts').querySelectorAll('button').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.querySelector('img.rd').src=`assets/home/chat/radio-${on?'on':'off'}.svg?v=d1ed36092d`; });
+  $('hmChatOpts').querySelectorAll('button').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.querySelector('img.rd').src=`assets/home/chat/radio-${on?'on':'off'}.svg?v=ca5ae76d8f`; });
 });
 $('hmChatGo').onclick=()=>{ ST.chatGuideSeen=true; ST.home_chatWho=$('hmChatOpts').querySelector('.on').dataset.v; hideChat(); };
 
@@ -5993,7 +5993,7 @@ function showNewday(y){
     $('emos').addEventListener('click',hideNewday);
   }
   ndCard.dataset.k=e.k; const yd=new Date(Date.now()+864e5*dayShift); ndCard.dataset.date=yd.toISOString().slice(0,10);
-  ndCard.innerHTML=`<span class="hm-mini"><img src="assets/orb-${e.k}.svg?v=d1ed36092d" alt=""></span><b>새 하루가 시작됐어요</b><span>어제의 ${e.n} 구슬은 내 기록에 담겼어요</span><em>보기</em><img class="chev" src="assets/home/chev-right.svg?v=d1ed36092d" alt="">`;
+  ndCard.innerHTML=`<span class="hm-mini"><img src="assets/orb-${e.k}.svg?v=ca5ae76d8f" alt=""></span><b>새 하루가 시작됐어요</b><span>어제의 ${e.n} 구슬은 내 기록에 담겼어요</span><em>보기</em><img class="chev" src="assets/home/chev-right.svg?v=ca5ae76d8f" alt="">`;
   ndCard.style.display=''; ndCard.style.opacity=1; today.classList.add('hm-nd');
 }
 function hideNewday(){ if(!ndCard||ndCard.style.display==='none') return; today.classList.remove('hm-nd'); ndCard.style.opacity=0; setTimeout(()=>{ ndCard.style.display='none'; },300); }
@@ -6049,7 +6049,7 @@ function hmvLoad(k,kind){
   const v=document.createElement('video');
   v.className='hm-wakescreen'; v.dataset.k=k; v.dataset.kind=kind;
   v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload='auto'; if(kind==='loop') v.loop=true;
-  v.src=`assets/homemotion/${key}.mp4?v=d1ed36092d`;
+  v.src=`assets/homemotion/${key}.mp4?v=ca5ae76d8f`;
   HMV[key]=new Promise(res=>{
     let done=false; const ok=()=>{ if(!done){ done=true; res(v); } }, bad=()=>{ if(!done){ done=true; res(null); delete HMV[key]; } };
     v.addEventListener('canplaythrough',ok,{once:true}); v.addEventListener('loadeddata',()=>setTimeout(ok,150),{once:true});
@@ -6297,8 +6297,8 @@ $('dyShare').onclick=()=>setShare(!ST.diaryShare);
 function paintEmo(){
   const k=ST.emo||'seollem', e=EMO_BY(k)||EMO[0];
   const img=$('dyOrb');
-  if(e.k==='seollem'){ img.src='assets/diary/orb-seollem-44.svg?v=d1ed36092d'; img.classList.remove('lib'); }
-  else { img.src=`assets/orb-${e.k}.svg?v=d1ed36092d`; img.classList.add('lib'); }
+  if(e.k==='seollem'){ img.src='assets/diary/orb-seollem-44.svg?v=ca5ae76d8f'; img.classList.remove('lib'); }
+  else { img.src=`assets/orb-${e.k}.svg?v=ca5ae76d8f`; img.classList.add('lib'); }
   $('dyEmoName').textContent=`오늘은 ${e.n}`;
   $('dyQ').textContent=Q[e.k]||Q.seollem;
   const d=new Date(window.appNow?appNow():Date.now()); $('dyDate').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;
@@ -6399,10 +6399,10 @@ function fitKb(){
   if(cur!=='s-diary' || !vv || !document.body.classList.contains('mobile')){ tools.style.top=''; card.style.height=''; return; }
   const r=stage.getBoundingClientRect(), s=r.width/440||1;
   const visBottom=(vv.offsetTop+vv.height-r.top)/s;      // 무대 좌표로 보이는 아래 끝
-  const top=Math.min(556, Math.round(visBottom-60-4));
-  if(top>=556){ tools.style.top=''; card.style.height=''; return; }
+  const top=Math.min(524, Math.round(visBottom-60-4));
+  if(top>=524){ tools.style.top=''; card.style.height=''; return; }
   tools.style.top=top+'px';
-  card.style.height=Math.max(140, top-30-178)+'px';   // 안내 한 줄(도구 줄 위 20px) 자리 비움
+  card.style.height=Math.max(140, top-8-178)+'px';   // 안내 한 줄은 토글 아래 (Figma 12-30)
 }
 if(window.visualViewport){ visualViewport.addEventListener('resize',fitKb); visualViewport.addEventListener('scroll',fitKb); }
 addEventListener('resize',fitKb);
@@ -6493,7 +6493,7 @@ function chgOpenPicker(){
   const now=ST.emo;
   document.querySelector('#chgPicker .chg-list-t').textContent=`오늘의 마음 바꾸기 · ${chgLeft()}번`;
   document.getElementById('chgRows').innerHTML=EMO.map(e=>
-    `<button class="chg-row${e.k===now?' on':''}" data-k="${e.k}"><span class="o"><img src="assets/change/mini-${e.k}.svg?v=d1ed36092d" alt=""></span><em>${e.n}</em></button>`).join('');
+    `<button class="chg-row${e.k===now?' on':''}" data-k="${e.k}"><span class="o"><img src="assets/change/mini-${e.k}.svg?v=ca5ae76d8f" alt=""></span><em>${e.n}</em></button>`).join('');
   document.querySelectorAll('#chgRows .chg-row').forEach(b=>b.onclick=()=>{ if(b.dataset.k!==now) chgPick(b.dataset.k); });
   document.querySelector('#chgPicker .chg-list').classList.toggle('plus',!!ST.plus);
   chgShow('chgPicker');
@@ -6557,7 +6557,7 @@ ROUTES['01-14']=()=>{ const go2=()=>window.changeGate&&changeGate(); if(cur!=='s
    확인용 주소: #s-square?sq=guide|empty|hidden|down|none|ad  (예: /?sq=ad#s-square) */
 (function(){
 const K={'불안':'buran','기쁨':'gippeum','설렘':'seollem','화남':'hwanam','평온':'pyeongon','슬픔':'seulpeum'};
-// [x, y, 감정, 섞인 구슬 그림(assets/square/mix-*.svg?v=d1ed36092d), 표시: v=마음의 소리 c=대화 가능]
+// [x, y, 감정, 섞인 구슬 그림(assets/square/mix-*.svg?v=ca5ae76d8f), 표시: v=마음의 소리 c=대화 가능]
 const RAW=`19,23,불안|89,23,기쁨|159,23,설렘,,me|229,23,기쁨,a|299,23,화남
 19,93,평온|89,93,슬픔|159,93,불안,,vc|229,93,불안,b|299,93,슬픔|369,93,기쁨
 19,163,슬픔,c|89,163,기쁨|159,163,설렘|229,163,화남,d|299,163,설렘,,c
@@ -6596,7 +6596,7 @@ FILTERS.forEach(f=>{
   const b=document.createElement('button'); b.className='sq-chip'; b.dataset.k=f.k;
   const e=EMO_BY(f.k);
   if(f.k==='mix'){ const d=document.createElement('i'); d.className='sq-div'; fbox.appendChild(d); }
-  b.innerHTML=(e?`<img src="assets/square/dot-${f.k}.svg?v=d1ed36092d" alt="">`:f.k==='mix'?'<i class="mixdot"></i>':'')+(f.n||e.n);
+  b.innerHTML=(e?`<img src="assets/square/dot-${f.k}.svg?v=ca5ae76d8f" alt="">`:f.k==='mix'?'<i class="mixdot"></i>':'')+(f.n||e.n);
   b.onclick=()=>sqFilter(f.k);
   fbox.appendChild(b);
 });
@@ -6629,12 +6629,12 @@ function orbEl(o){
   const b=document.createElement('button'); b.className='sq-orb'; b.dataset.id=o.id;
   const k=o.me?myEmo():o.k;
   const mm=o.me&&myMix();
-  const src=mm?`assets/mix/orb-${mm.join('-')}.svg?v=d1ed36092d`:(o.mix&&filter==='mix')?`assets/square/mix-${o.mix}.svg?v=d1ed36092d`:`assets/orb-${k}.svg?v=d1ed36092d`; // 전체·감정 칩에선 섞인 그림 대신 단색
-  b.innerHTML=(o.me?'<img class="ring" src="assets/square/my-ring.svg?v=d1ed36092d" alt="">':'')
+  const src=mm?`assets/mix/orb-${mm.join('-')}.svg?v=ca5ae76d8f`:(o.mix&&filter==='mix')?`assets/square/mix-${o.mix}.svg?v=ca5ae76d8f`:`assets/orb-${k}.svg?v=ca5ae76d8f`; // 전체·감정 칩에선 섞인 그림 대신 단색
+  b.innerHTML=(o.me?'<img class="ring" src="assets/square/my-ring.svg?v=ca5ae76d8f" alt="">':'')
     +`<span class="b"></span>`
-    +(o.me?'<img class="star" src="assets/square/my-star.svg?v=d1ed36092d" alt="">':'')
-    +(o.v?'<img class="vc" src="assets/square/voice.svg?v=d1ed36092d" alt="">':'')
-    +(o.c?'<img class="ch" src="assets/square/chat-badge.svg?v=d1ed36092d" alt="">':'');
+    +(o.me?'<img class="star" src="assets/square/my-star.svg?v=ca5ae76d8f" alt="">':'')
+    +(o.v?'<img class="vc" src="assets/square/voice.svg?v=ca5ae76d8f" alt="">':'')
+    +(o.c?'<img class="ch" src="assets/square/chat-badge.svg?v=ca5ae76d8f" alt="">':'');
   b.setAttribute('aria-label',(o.me?'내 구슬 · ':'')+EMO_BY(k).n+' 구슬');
   b.style.animationDelay=(-((o.x*7+o.y*13)%3600)/1000)+'s';
   b.style.animationDuration=(3.2+((o.x+o.y)%5)*.25)+'s';
@@ -6676,13 +6676,13 @@ function sqFillOrb(slot,src){
 }
 function adEl(){
   const d=document.createElement('div'); d.className='sq-ad'; d.id='sqAd';
-  d.innerHTML=`<img class="pic" src="assets/square/ad-tea.jpg?v=d1ed36092d" alt="">
+  d.innerHTML=`<img class="pic" src="assets/square/ad-tea.jpg?v=ca5ae76d8f" alt="">
     <div class="tx"><div class="row1"><span class="tag">광고</span><span class="brand">포근잠 티하우스</span></div>
     <p class="name">캐모마일 숙면 허브티 20티백</p>
     <div class="price"><span class="p">30%</span><span class="n">12,600원</span><span class="o">18,000원</span></div>
     <div class="meta"><span class="s">★ 4.8</span><span class="c">(2,341)</span><span class="v">· 무료배송 · 내일 도착</span></div>
     <i class="gap"></i><button class="buy">구매하기  ›</button></div>
-    <button class="x" aria-label="광고 닫기"><img src="assets/square/close-thin.svg?v=d1ed36092d" alt=""></button>`;
+    <button class="x" aria-label="광고 닫기"><img src="assets/square/close-thin.svg?v=ca5ae76d8f" alt=""></button>`;
   d.querySelector('.buy').onclick=()=>toast('광고 상품 페이지로 이동해요 (프로토타입)');
   d.querySelector('.x').onclick=()=>sqCloseAd();
   return d;
@@ -6864,10 +6864,10 @@ function chatRender(){
 function drawSheet(){
   sheet.classList.toggle('off',!draftOn);
   $('ctSw').setAttribute('aria-checked',draftOn);
-  $('ctSwImg').src=`assets/chat/switch-${draftOn?'on':'off'}.svg?v=d1ed36092d`;
+  $('ctSwImg').src=`assets/chat/switch-${draftOn?'on':'off'}.svg?v=ca5ae76d8f`;
   $('ctOpts').querySelectorAll('button').forEach(b=>{
     const sel=b.dataset.v===draftWho; b.classList.toggle('on',sel);
-    b.querySelector('.rd').src=`assets/chat/radio-${sel?'on':'off'}.svg?v=d1ed36092d`;
+    b.querySelector('.rd').src=`assets/chat/radio-${sel?'on':'off'}.svg?v=ca5ae76d8f`;
   });
   $('ctInfo').innerHTML=draftOn?INFO.on:INFO.off;
 }
@@ -6932,7 +6932,7 @@ function orbSrc(k,s){
   if(k==='seollem') return R+(s<=30?'orb26-seollem':s<=50?'end-a':'orb100-seollem')+'.svg';
   if(k==='gippeum'&&s<=30) return R+'orb28-gippeum.svg';
   if(k==='gippeum'&&s>=100) return R+'big-gippeum.svg';
-  return `assets/chat/orb-${k}.svg?v=d1ed36092d`;
+  return `assets/chat/orb-${k}.svg?v=ca5ae76d8f`;
 }
 const orbIn=(el,k,s)=>{ el.innerHTML=`<img src="${orbSrc(k,s)}" alt="">`; };
 const orbHTML=(k,s)=>`<span class="c4-orb" style="width:${s}px;height:${s}px"><img src="${orbSrc(k,s)}" alt=""></span>`;
@@ -7259,7 +7259,7 @@ const REASONS=['자해 · 위기가 걱정돼요','불쾌한 말이나 욕을 �
 const REASON_SUB={0:'이 사람이 위험해 보이면 알려 주세요. 가장 먼저 확인할게요.'};
 let repSel=-1;
 function drawReport(){
-  $('c4RepOpts').innerHTML=REASONS.map((t,i)=>`<button data-i="${i}" class="${i===repSel?'on':''}${REASON_SUB[i]?' sub2':''}"><span>${t}${REASON_SUB[i]?`<small>${REASON_SUB[i]}</small>`:''}</span><img src="assets/chatroom/radio-${i===repSel?'on':'off'}.svg?v=d1ed36092d" alt=""></button>`).join('');
+  $('c4RepOpts').innerHTML=REASONS.map((t,i)=>`<button data-i="${i}" class="${i===repSel?'on':''}${REASON_SUB[i]?' sub2':''}"><span>${t}${REASON_SUB[i]?`<small>${REASON_SUB[i]}</small>`:''}</span><img src="assets/chatroom/radio-${i===repSel?'on':'off'}.svg?v=ca5ae76d8f" alt=""></button>`).join('');
   $('c4RepGo').disabled=repSel<0;
 }
 function openReport(sel=-1){ repSel=sel; drawReport(); openDim($('c4RepDim')); }
@@ -7354,7 +7354,7 @@ function closeOv(){ OVS.forEach(id=>closeDim($(id))); }
 let whoDraft='all';
 function drawWho(){
   $('c4WhoOpts').querySelectorAll('button').forEach(b=>{
-    const on=b.dataset.v===whoDraft; b.classList.toggle('on',on); b.querySelector('.rd').src=`assets/chat/radio-${on?'on':'off'}.svg?v=d1ed36092d`;
+    const on=b.dataset.v===whoDraft; b.classList.toggle('on',on); b.querySelector('.rd').src=`assets/chat/radio-${on?'on':'off'}.svg?v=ca5ae76d8f`;
   });
 }
 function openWho(){ whoDraft=ST.home_chatWho||'all'; $('c4WhoEmo').textContent=(EMO_BY(myK())||EMO[0]).n; drawWho(); openDim($('c4WhoDim')); }
@@ -7528,7 +7528,7 @@ const SAMPLE={
   buran:'“내일 발표가 있는데\n자꾸 잘못될 생각만 나”'
 };
 const BIG=['gippeum','seollem','pyeongon','hwanam']; // assets/orb 에 208px 그림이 있는 감정
-const orbSrc=k=>BIG.includes(k)?`assets/orb/orb-${k}.svg?v=d1ed36092d`:`assets/orb-${k}.svg?v=d1ed36092d`;
+const orbSrc=k=>BIG.includes(k)?`assets/orb/orb-${k}.svg?v=ca5ae76d8f`:`assets/orb-${k}.svg?v=ca5ae76d8f`;
 const KIND_OF={'03-01':'chat','03-02':'text','03-03':'talk','03-04':'emo'};
 function normKind(o){
   let k=(o&&o.kind)||'';
@@ -7579,7 +7579,7 @@ function draw(){
   $('obOrbImg').src=orbSrc(e.k);
   $('obVoice').style.display=hasText(e)?'':'none';
   $('obChat').style.display=canTalk(e)?'':'none';
-  $('obDot').src=`assets/square/dot-${e.k}.svg?v=d1ed36092d`;
+  $('obDot').src=`assets/square/dot-${e.k}.svg?v=ca5ae76d8f`;
   $('obEmoN').textContent=emo.n;
   const q=$('obQ'); q.textContent=hasText(e)?e.q:'오늘의 감정만 골랐어요'; q.classList.toggle('only',!hasText(e));
   $('obTime').textContent=e.t+' · 익명';
@@ -7653,7 +7653,7 @@ const REASONS=['자해 · 위기가 걱정돼요','불쾌한 말이나 욕이 �
 let reason=null;
 function drawReasons(){
   // 맨 위 '자해 · 위기가 걱정돼요' + 설명 (오너 결정 2026-12-30)
-  $('obReasons').innerHTML=REASONS.map((r,i)=>`<button data-i="${i}" class="${reason===i?'on':''}${i===0?' sub2':''}" aria-pressed="${reason===i}"><span>${r}${i===0?'<small>이 사람이 위험해 보이면 알려 주세요. 가장 먼저 확인할게요.</small>':''}</span><img src="assets/orb/radio-${reason===i?'on':'off'}.svg?v=d1ed36092d" alt=""></button>`).join('');
+  $('obReasons').innerHTML=REASONS.map((r,i)=>`<button data-i="${i}" class="${reason===i?'on':''}${i===0?' sub2':''}" aria-pressed="${reason===i}"><span>${r}${i===0?'<small>이 사람이 위험해 보이면 알려 주세요. 가장 먼저 확인할게요.</small>':''}</span><img src="assets/orb/radio-${reason===i?'on':'off'}.svg?v=ca5ae76d8f" alt=""></button>`).join('');
   $('obReasons').querySelectorAll('button').forEach(b=>b.onclick=()=>{ reason=+b.dataset.i; drawReasons(); });
   $('obReportGo').disabled=reason===null;
 }
@@ -7716,7 +7716,7 @@ function drawMe(){
   const k=ST.emo||'seollem', down=!!ST.sqDown;
   paintOrbRoom(me,ST.deco_bg||'gibon',k);
   me.classList.toggle('down',down);
-  $('omOrbImg').src=orbSrc(k); $('omDot').src=`assets/square/dot-${k}.svg?v=d1ed36092d`; $('omEmoN').textContent=EMO_BY(k).n;
+  $('omOrbImg').src=orbSrc(k); $('omDot').src=`assets/square/dot-${k}.svg?v=ca5ae76d8f`; $('omEmoN').textContent=EMO_BY(k).n;
   // 글: 일기를 저장해 광장에 올렸으면 그 글(앞 두 문장), 감정만 골랐으면 안내, 바로 열기(상태 없음)는 피그마 예시
   const q=$('omQ'); let txt=null;
   // 03-14 나만 보는 글: 「나만 볼게요」로 저장한 일기 — 광장에 없음, 공감 칩·받은 공감 보기·별 배지 숨김
@@ -7730,7 +7730,7 @@ function drawMe(){
   const at=ST.home_diaryAt?'오늘 '+hm(new Date(ST.home_diaryAt)):'오늘 오후 7:42';
   $('omTime').textContent=at+(priv?' · 나만 보는 글이에요':down?' · 광장에서 내렸어요':' · 광장에 떠 있어요');
   const tag=$('omTag'); tag.className='ob-tag '+(down?'down':'mine');
-  tag.querySelector('img').src=down?'assets/orb/chat-sm.svg?v=d1ed36092d':'assets/orb/heart-sm.svg?v=d1ed36092d';   // 받은 공감 = 로즈 하트 (오너 12-30)
+  tag.querySelector('img').src=down?'assets/orb/chat-sm.svg?v=ca5ae76d8f':'assets/orb/heart-sm.svg?v=ca5ae76d8f';   // 받은 공감 = 로즈 하트 (오너 12-30)
   $('omTagT').textContent=down?'일기는 내 기록에 그대로 있어요':'오늘 공감 3개를 받았어요';
   $('omMain').textContent=down?'광장에 다시 올리기':'받은 공감 보기';
   $('omMoreBtn').classList.toggle('inert',down); // 03-12 에선 더보기 연결 없음
@@ -8358,7 +8358,7 @@ function dayRender(){
     $('rcNone').classList.toggle('past',!isToday);
     return;
   }
-  $('rcDayOrb').src=`assets/record/orb-${r.k}.svg?v=d1ed36092d`;
+  $('rcDayOrb').src=`assets/record/orb-${r.k}.svg?v=ca5ae76d8f`;
   $('rcDayDate').textContent=mdw(d);
   $('rcDayName').textContent=(isToday?'오늘은 ':'이날은 ')+NAME(r.k);
   const t=$('rcDayText');
@@ -8391,7 +8391,7 @@ function moveMonth(n){
 
 /* ---------- 05-02 월간 / 05-04 주간 / 05-06 기록 없는 달 / 05-07 기록 없는 주 ----------
    주는 월요일 시작 (시나리오). 보는 달 ST.rec_rym ('YYYY-MM', 캘린더의 ST.rec_ym 과 따로), 보는 주 ST.rec_wk (그 주 월요일 'YYYY-MM-DD').
-   작은 구슬은 표정 없는 글래스 구슬(assets/intro-*.svg?v=d1ed36092d, 32 칸 · 본체 26.88), '이달의 마음'은 표정 있는 구슬 32(assets/record/orb-*.svg?v=d1ed36092d). */
+   작은 구슬은 표정 없는 글래스 구슬(assets/intro-*.svg?v=ca5ae76d8f, 32 칸 · 본체 26.88), '이달의 마음'은 표정 있는 구슬 32(assets/record/orb-*.svg?v=ca5ae76d8f). */
 const DOT={gippeum:'#ffb877',seollem:'#f48fc0',pyeongon:'#7dd3b0',seulpeum:'#86b8f0',buran:'#b5a1f0',hwanam:'#ee8a94'}; // 피그마 감정 흐름 점
 const ROW=['gippeum','seollem','pyeongon','seulpeum','buran','hwanam']; // 감정 흐름 줄 (위 → 아래)
 const NAMEC={...DARK,pyeongon:'#3e9c7c'}; // '이달의 마음은 평온' 글자색 (평온만 피그마 값)
@@ -8403,7 +8403,7 @@ const thisMon=()=>key(monOf(TODAY));
 const mdot=d=>`${d.getMonth()+1}.${d.getDate()}`;
 const minYm=()=>S0().slice(0,7), maxYm=()=>TK().slice(0,7);
 const minWk=()=>key(monOf(parse(S0()))), maxWk=()=>thisMon();
-const orbS=k=>`<span class="rc-ob"><img src="assets/intro-${k}.svg?v=d1ed36092d" alt=""></span>`; // 표정 없는 작은 구슬 32
+const orbS=k=>`<span class="rc-ob"><img src="assets/intro-${k}.svg?v=ca5ae76d8f" alt=""></span>`; // 표정 없는 작은 구슬 32
 function monthWeeks(ym){ const f=ymDate(ym), l=new Date(f.getFullYear(),f.getMonth()+1,0), out=[]; for(let w=monOf(f);w<=l;w=addD(w,7)) out.push(w); return out; }
 const overlaps=(mk,ym)=>[...Array(7)].some((_,i)=>key(addD(parse(mk),i)).slice(0,7)===ym);
 function count(ks){ const c={}; K.forEach(k=>c[k]=0); let n=0; ks.forEach(k=>{ const r=rec(k); if(r){ c[r.k]++; n++; } }); return {c,n}; }
@@ -8431,7 +8431,7 @@ function monthRender(){
     return 'month-empty';
   }
   const top=[...K].sort((a,b)=>c[b]-c[a]||K.indexOf(a)-K.indexOf(b))[0];
-  $('rrTopOrb').src=`assets/record/orb-${top}.svg?v=d1ed36092d`;
+  $('rrTopOrb').src=`assets/record/orb-${top}.svg?v=ca5ae76d8f`;
   $('rrTopCap').textContent=isNow?'이달의 마음은':`${m+1}월의 마음은`;
   $('rrTopName').textContent=NAME(top); $('rrTopName').style.color=NAMEC[top];
   $('rrTopSub').textContent=`${n}일 기록 · ${NAME(top)} ${c[top]}일`;
@@ -8516,7 +8516,7 @@ function diaryRender(){
   const k=diaryKey||ST.rec_sel||TK(), r=rec(k)||{k:'seollem',text:FIGMA_TEXT,at:null}, d=parse(k), isToday=k===TK();
   const e=EMO_BY(r.k);
   $('rdTitle').textContent=mdw(d);
-  $('rdOrb').src=`assets/orb-${r.k}.svg?v=d1ed36092d`;
+  $('rdOrb').src=`assets/orb-${r.k}.svg?v=ca5ae76d8f`;
   $('rdGlow').style.background=LIGHT[r.k];
   $('rdDot').style.background=LIGHT[r.k];
   $('rdName').textContent=e.n;
@@ -8635,9 +8635,9 @@ function mailRender(){
   list.forEach(m=>{
     if(m.g!==g){ g=m.g; h+=`<p class="ml-g">${g}</p>`; }
     const k=m.k==='same'?(ST.emo||'seollem'):m.k;
-    const o=m.icon==='mix'?`<img class="full" src="assets/mail/mix.svg?v=d1ed36092d" alt="">`
-          :m.icon?`<img class="full" src="assets/mail/ic-bg.svg?v=d1ed36092d" alt=""><img class="ic" src="assets/mail/ic-${m.icon}.svg?v=d1ed36092d" alt="">`
-          :`<img src="assets/mail/orb-${k}.svg?v=d1ed36092d" alt="">`;
+    const o=m.icon==='mix'?`<img class="full" src="assets/mail/mix.svg?v=ca5ae76d8f" alt="">`
+          :m.icon?`<img class="full" src="assets/mail/ic-bg.svg?v=ca5ae76d8f" alt=""><img class="ic" src="assets/mail/ic-${m.icon}.svg?v=ca5ae76d8f" alt="">`
+          :`<img src="assets/mail/orb-${k}.svg?v=ca5ae76d8f" alt="">`;
     h+=`<button class="ml-it${isRead(m)?' read':''}" data-id="${m.id}"><span class="o">${o}</span><span class="t">${val(m.t)}</span><span class="s">${val(m.s)}</span><span class="tm"><i></i>${m.tm}</span></button>`;
   });
   const L=$('mlList'); L.innerHTML=h;
@@ -8698,7 +8698,7 @@ const PUSH={
 };
 /* 베타 범위 (오너 결정 2026-12-30): 대화 요청 · 대화 메시지 · 대화방 닫힘 알림만 베타. 나머지 알림 줄에 「베타 이후」 (이 알림 목록 화면에만, 앱 화면 안엔 안 붙임) */
 const BETA_LATER=['empathy','rank','notice'];
-const card=(p,tag='button')=>`<${tag} class="ps-card"><span class="ic"><img src="assets/push/orb-${p.orb}.svg?v=d1ed36092d" alt=""></span><span class="tx"><span class="ap"><b>마음구슬</b><span>지금</span></span><span class="ms">${p.msg}</span>${p.hide?`<span class="hd">${p.hide}</span>`:''}</span></${tag}>`;
+const card=(p,tag='button')=>`<${tag} class="ps-card"><span class="ic"><img src="assets/push/orb-${p.orb}.svg?v=ca5ae76d8f" alt=""></span><span class="tx"><span class="ap"><b>마음구슬</b><span>지금</span></span><span class="ms">${p.msg}</span>${p.hide?`<span class="hd">${p.hide}</span>`:''}</span></${tag}>`;
 
 /* 12-01 목록 */
 let h='';
@@ -8810,9 +8810,9 @@ dim.onclick=e=>{ if(e.target===dim && dimFn) dimFn(); };
 
 /* ---------- 06-01 설정 ---------- */
 /* 기본 프로필 구슬: 예시 데이터는 시안대로 설렘 구슬, 새로 가입한 사람(ST.newUser)은 오늘 감정 구슬(아직 안 골랐으면 잠든 구슬) */
-function myOrb(){ if(!ST.newUser) return null; return ST.emo&&EMO_BY(ST.emo)?{src:`assets/orb-${ST.emo}.svg?v=d1ed36092d`,cls:'emo'}:{src:'assets/orb-sleep.svg?v=d1ed36092d',cls:'sleep'}; }
+function myOrb(){ if(!ST.newUser) return null; return ST.emo&&EMO_BY(ST.emo)?{src:`assets/orb-${ST.emo}.svg?v=ca5ae76d8f`,cls:'emo'}:{src:'assets/orb-sleep.svg?v=ca5ae76d8f',cls:'sleep'}; }
 function avHTML(){ if(ST.set_photo) return `<img class="ph" src="${ST.set_photo}" alt="">`; const o=myOrb();
-  return o?`<img class="orb ${o.cls}" src="${o.src}" alt="">`:'<img class="orb" src="assets/settings/orb-profile.svg?v=d1ed36092d" alt="">'; }
+  return o?`<img class="orb ${o.cls}" src="${o.src}" alt="">`:'<img class="orb" src="assets/settings/orb-profile.svg?v=ca5ae76d8f" alt="">'; }
 function timeTxt(n){ return `${n.ap?'오후':'오전'} ${n.h}:${pad(n.m)}`; }
 function boingOn(){ try{ return localStorage.getItem('mg.boing')!=='off'; }catch(e){ return true; } } // 기본 켜짐 (오너 12-29)
 function setRender(){
@@ -8985,7 +8985,7 @@ $('setNkGo').onclick=()=>{
 /* ---------- 06-11 프로필 편집 / 06-12 시트 / 사진 팝업 ---------- */
 function profRender(){
   const o=myOrb();
-  $('setPfPh').innerHTML=ST.set_photo?`<img class="pic" src="${ST.set_photo}" alt="">`:o?`<img class="orb my" src="${o.src}" alt="">`:'<img class="orb" src="assets/settings/orb-big.svg?v=d1ed36092d" alt="">';
+  $('setPfPh').innerHTML=ST.set_photo?`<img class="pic" src="${ST.set_photo}" alt="">`:o?`<img class="orb my" src="${o.src}" alt="">`:'<img class="orb" src="assets/settings/orb-big.svg?v=ca5ae76d8f" alt="">';
   $('setPfNickV').textContent=nickOf();
 }
 const sdim=$('setSheetDim'), sheet=sdim.querySelector('.set-sheet');
@@ -9040,7 +9040,7 @@ function pickFile(k){ const inp=$(k==='camera'?'setFileCam':'setFileAlbum'); inp
 
 /* ---------- 06-15 사진 자르기 ---------- */
 const box=$('setCrBox'), cimg=$('setCrImg');
-const crop={src:'assets/settings/photo-cat.png?v=d1ed36092d', w:440, h:440, s0:1, z:1, x:0, y:0};
+const crop={src:'assets/settings/photo-cat.png?v=ca5ae76d8f', w:440, h:440, s0:1, z:1, x:0, y:0};
 const C0=40, C1=400; // 원(지름 360)이 틀 안에서 차지하는 자리
 function crDraw(){
   const S=crop.s0*crop.z, W=crop.w*S, H=crop.h*S;
@@ -9117,7 +9117,7 @@ ROUTES['06-12']=()=>{ open('s-set-profile'); setTimeout(openSheet,300); };
 const q=new URLSearchParams(location.search), opts=(q.get('set')||'').split(',');
 const has=k=>opts.includes(k);
 if(has('empty')) ST.set_blocked=[];
-if(has('photo')||has('sheet')||has('del')) ST.set_photo='assets/settings/photo-cat.png?v=d1ed36092d';
+if(has('photo')||has('sheet')||has('del')) ST.set_photo='assets/settings/photo-cat.png?v=ca5ae76d8f';
 if(has('off')) ST.set_noti.on=false;
 if(has('denied')) ST.set_perm='denied';
 if(has('reject')) ST.set_reject=true;
@@ -9655,12 +9655,12 @@ function meltOld(from){
 }
 async function mixWake(ks,instant){
   const my=++mxToken, key=keyOf(ks);
-  const t=await getText(`assets/mix/orb-${key}.svg?v=d1ed36092d`);
+  const t=await getText(`assets/mix/orb-${key}.svg?v=ca5ae76d8f`);
   if(my!==mxToken) return;
   clearMix();
   [...mixOrb.children].forEach(ch=>{ if(!ch.classList.contains('mx-old')) ch.remove(); });
   mixOrb.style.display=''; mxKey=key;
-  const L={ halo:ly('halo',mixGlowSVG(ks)), sleep:ly('sleep','<img src="assets/mix/sleep-orb.svg?v=d1ed36092d" alt="">'), color:ly('color',inline(t)) };
+  const L={ halo:ly('halo',mixGlowSVG(ks)), sleep:ly('sleep','<img src="assets/mix/sleep-orb.svg?v=ca5ae76d8f" alt="">'), color:ly('color',inline(t)) };
   if(!instant){ L.color.style.opacity=0; L.halo.style.opacity=0; }
   mixOrb.prepend(L.halo,L.sleep,L.color);
   const rig=mx.rig=rigEyes(L.color.querySelector('svg'));
@@ -9701,7 +9701,7 @@ let sel=[];
 const emos=$('mxEmos');
 EMO.forEach(e=>{
   const b=document.createElement('button'); b.className='emo'; b.dataset.k=e.k;
-  b.innerHTML=`<span class="o"><img src="assets/orb-${e.k}.svg?v=d1ed36092d" alt=""></span><span class="l">${e.n}</span><img class="ring" src="assets/select-ring.svg?v=d1ed36092d" alt="">`;
+  b.innerHTML=`<span class="o"><img src="assets/orb-${e.k}.svg?v=ca5ae76d8f" alt=""></span><span class="l">${e.n}</span><img class="ring" src="assets/select-ring.svg?v=ca5ae76d8f" alt="">`;
   b.onclick=()=>{ sel=sel.includes(e.k)?sel.filter(x=>x!==e.k):(sel.length<2?norm([...sel,e.k]):sel); paintPick(); if(sel.length===1) loadVid(sel[0]); };
   emos.appendChild(b);
 });
@@ -9762,11 +9762,11 @@ function render(anim){
 }
 function weekHTML(ks){
   const ti=(new Date().getDay()+6)%7, past=['gippeum','seulpeum','pyeongon','buran','hwanam','seollem'];
-  const todaySrc= ks.length===2 ? `assets/mix/orb-${keyOf(ks)}.svg?v=d1ed36092d` : `assets/orb-${ks[0]}.svg?v=d1ed36092d`;
+  const todaySrc= ks.length===2 ? `assets/mix/orb-${keyOf(ks)}.svg?v=ca5ae76d8f` : `assets/orb-${ks[0]}.svg?v=ca5ae76d8f`;
   return [...'월화수목금토일'].map((n,i)=>{
-    if(i<ti && !ST.newUser) return `<div class="d"><div class="c"><span class="hm-mini" style="left:6px;top:6px;width:28px;height:28px"><img src="assets/orb-${past[i]}.svg?v=d1ed36092d" alt=""></span></div><span>${n}</span></div>`; // 새 가입자는 지난 날 기록 없음
+    if(i<ti && !ST.newUser) return `<div class="d"><div class="c"><span class="hm-mini" style="left:6px;top:6px;width:28px;height:28px"><img src="assets/orb-${past[i]}.svg?v=ca5ae76d8f" alt=""></span></div><span>${n}</span></div>`; // 새 가입자는 지난 날 기록 없음
     if(i===ti) return `<div class="d today"><div class="c today"><span class="hm-mini" style="left:2px;top:2px;width:32px;height:32px"><img src="${todaySrc}" alt=""></span></div><span>${n}</span></div>`;
-    return `<div class="d"><div class="c"><img class="empty" src="assets/home/empty-day.png?v=d1ed36092d" alt=""></div><span>${n}</span></div>`;
+    return `<div class="d"><div class="c"><img class="empty" src="assets/home/empty-day.png?v=ca5ae76d8f" alt=""></div><span>${n}</span></div>`;
   }).join('');
 }
 // 화면에 맞는 구슬이 떠 있게 (깨어남 애니메이션 없이)
@@ -9793,10 +9793,10 @@ function openSheet(force){
   if(ST.diarySaved && force!==true) return;      // 09-04: 칩은 눌리지 않음 (Figma 연결 없음). 01-20 에서 올 때만 열림
   const now=keyOf(cur_ks());
   const row=(ks,icon)=>{ const k=keyOf(ks), on=k===now;
-    return `<button class="mx-row${on?' on':''}" data-k="${k}">${icon}<em>${nameOf(ks)}</em>${on?'<img class="ck" src="assets/home/check.svg?v=d1ed36092d" alt="">':''}</button>`; };
-  $('mxRows').innerHTML = EMO.map(e=>row([e.k],`<span class="hm-mini"><img src="assets/orb-${e.k}.svg?v=d1ed36092d" alt=""></span>`)).join('')
+    return `<button class="mx-row${on?' on':''}" data-k="${k}">${icon}<em>${nameOf(ks)}</em>${on?'<img class="ck" src="assets/home/check.svg?v=ca5ae76d8f" alt="">':''}</button>`; };
+  $('mxRows').innerHTML = EMO.map(e=>row([e.k],`<span class="hm-mini"><img src="assets/orb-${e.k}.svg?v=ca5ae76d8f" alt=""></span>`)).join('')
     + `<div class="mx-sep">섞인 마음<span class="b">PLUS</span></div>`
-    + PAIRS.map(p=>row(p,`<img class="half" src="assets/mix/half-${keyOf(p)}.svg?v=d1ed36092d" alt="">`)).join('');
+    + PAIRS.map(p=>row(p,`<img class="half" src="assets/mix/half-${keyOf(p)}.svg?v=ca5ae76d8f" alt="">`)).join('');
   $('mxRows').scrollTop=0;
   $('mxRows').querySelectorAll('.mx-row').forEach(b=>b.onclick=()=>{
     closeSheet(); const ks=b.dataset.k.split('-');
@@ -9869,7 +9869,7 @@ const baseDiaryShow=ON_SHOW['s-diary'];
 if(baseDiaryShow) ON_SHOW['s-diary']=function(){
   baseDiaryShow.apply(this,arguments);
   if(ST.mix_on && ST.mix_emos){ const im=$('dyOrb'), lb=$('dyEmoName');
-    if(im){ im.src=`assets/mix/orb-${keyOf(ST.mix_emos)}.svg?v=d1ed36092d`; im.classList.add('lib'); }
+    if(im){ im.src=`assets/mix/orb-${keyOf(ST.mix_emos)}.svg?v=ca5ae76d8f`; im.classList.add('lib'); }
     if(lb) lb.textContent=`오늘은 ${nameOf(ST.mix_emos)}`; }
 };
 
@@ -9962,8 +9962,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const myNick=()=>ST.rank_nick||DEFAULT_NICK;
 
 /* 구슬 그림: 기쁨은 기본 구슬, 나머지는 빛 번진 구슬 (Figma 그대로) */
-const orb40=k=>k==='gippeum'?`<span class="rk-o40"><img class="p" src="assets/orb-gippeum.svg?v=d1ed36092d" alt=""></span>`:`<span class="rk-o40"><img class="g" src="assets/rank/orbg-${k}.svg?v=d1ed36092d" alt=""></span>`;
-const orb42=k=>`<span class="o42">${k==='gippeum'?'<img class="p" src="assets/orb-gippeum.svg?v=d1ed36092d" alt="">':`<img class="g" src="assets/rank/orbg-${k}.svg?v=d1ed36092d" alt="">`}</span>`;
+const orb40=k=>k==='gippeum'?`<span class="rk-o40"><img class="p" src="assets/orb-gippeum.svg?v=ca5ae76d8f" alt=""></span>`:`<span class="rk-o40"><img class="g" src="assets/rank/orbg-${k}.svg?v=ca5ae76d8f" alt=""></span>`;
+const orb42=k=>`<span class="o42">${k==='gippeum'?'<img class="p" src="assets/orb-gippeum.svg?v=ca5ae76d8f" alt="">':`<img class="g" src="assets/rank/orbg-${k}.svg?v=ca5ae76d8f" alt="">`}</span>`;
 const photo=p=>p.ph?`<img class="photo" src="assets/rank/${p.ph}" style="width:${p.w}px;height:${p.hh}px" alt="">`:orb42(p.k);
 function openPost(k,t){ later('03-01',{k,text:t,from:'rank'}); }
 
@@ -9971,7 +9971,7 @@ function openPost(k,t){ later('03-01',{k,text:t,from:'rank'}); }
 function renderToday(){
   $('rkCards').innerHTML=EMO_ORDER.map(k=>{ const r=TODAY.find(x=>x[1]===k); const e=EMO_BY(k);
     return `<button class="rk-card" data-k="${k}" style="background:linear-gradient(${CARD_BG[k]},${CARD_BG[k]}),#fff">
-      <span class="o"><img src="assets/orb-${k}.svg?v=d1ed36092d" alt=""></span><span class="n">${e.n} 1위</span><span class="x">${esc(r[0])}</span><span class="h">♥ ${r[3]}</span></button>`; }).join('');
+      <span class="o"><img src="assets/orb-${k}.svg?v=ca5ae76d8f" alt=""></span><span class="n">${e.n} 1위</span><span class="x">${esc(r[0])}</span><span class="h">♥ ${r[3]}</span></button>`; }).join('');
   $('rkCards').querySelectorAll('.rk-card').forEach(b=>b.onclick=()=>{ emoK=b.dataset.k; go('s-rank-emo'); });
   $('rkTop').innerHTML=TODAY.map((r,i)=>`<button class="rk-row" data-i="${i}"><span class="rk-no${i<3?' hi':''}">${i+1}</span>${orb40(r[1])}
     <span class="tx"><b>${esc(r[0])}</b><span>${EMO_BY(r[1]).n} · ${r[2]}</span></span><span class="h">♥ ${r[3]}</span></button>`).join('');
@@ -10009,7 +10009,7 @@ function render(){
   renderWeek();
   setMyOrbs();
 }
-function setMyOrbs(){ document.querySelectorAll('.rk-myorb').forEach(img=>img.src=`assets/orb-${ST.emo||'seollem'}.svg?v=d1ed36092d`); }
+function setMyOrbs(){ document.querySelectorAll('.rk-myorb').forEach(img=>img.src=`assets/orb-${ST.emo||'seollem'}.svg?v=ca5ae76d8f`); }
 
 /* 탭 바꾸기 */
 window.rkTab=function(t){
@@ -10035,7 +10035,7 @@ function openReport(n){
   paintReasons(); sheet('rkReport',true);
 }
 function paintReasons(){
-  $('rkRepOpts').querySelectorAll('button').forEach(b=>{ const on=b.dataset.r===repReason; b.classList.toggle('on',on); b.querySelector('img').src=`assets/rank/radio-${on?'on':'off'}.svg?v=d1ed36092d`; });
+  $('rkRepOpts').querySelectorAll('button').forEach(b=>{ const on=b.dataset.r===repReason; b.classList.toggle('on',on); b.querySelector('img').src=`assets/rank/radio-${on?'on':'off'}.svg?v=ca5ae76d8f`; });
   $('rkRepGo').disabled=!repReason;
 }
 $('rkRepOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>{ repReason=b.dataset.r; paintReasons(); });
@@ -10057,7 +10057,7 @@ window.rkNewWeekOk=function(){ rkPop('rkNewWeek',false); };
 
 /* ---------- 10-02 감정별 보기 ---------- */
 const chips=$('rkChips');
-chips.innerHTML=EMO_ORDER.map(k=>`<button class="rk-chip" data-k="${k}"><img src="assets/rank/dot-${k}.svg?v=d1ed36092d" alt="">${EMO_BY(k).n}</button>`).join('');
+chips.innerHTML=EMO_ORDER.map(k=>`<button class="rk-chip" data-k="${k}"><img src="assets/rank/dot-${k}.svg?v=ca5ae76d8f" alt="">${EMO_BY(k).n}</button>`).join('');
 chips.querySelectorAll('.rk-chip').forEach(b=>b.onclick=()=>{
   if(b.dataset.k===emoK) return;
   emoK=b.dataset.k; const sc=$('rkEmoScroll'); sc.classList.add('fading');
@@ -10070,7 +10070,7 @@ function renderEmo(){
   chips.querySelectorAll('.rk-chip').forEach(c=>c.classList.toggle('on',c.dataset.k===k));
   const hero=$('rkHero');
   hero.style.background=`linear-gradient(${CARD_BG[k]},${CARD_BG[k]}),#fff`;
-  hero.innerHTML=`<span class="o"><img src="assets/orb-${k}.svg?v=d1ed36092d" alt=""></span><span class="tx"><span class="a">오늘의 ${e.n} 1위</span><span class="b">${esc(h[0])}</span><span class="c">${h[1]}  ·  ♥ ${h[2]}</span></span>`;
+  hero.innerHTML=`<span class="o"><img src="assets/orb-${k}.svg?v=ca5ae76d8f" alt=""></span><span class="tx"><span class="a">오늘의 ${e.n} 1위</span><span class="b">${esc(h[0])}</span><span class="c">${h[1]}  ·  ♥ ${h[2]}</span></span>`;
   hero.onclick=()=>openPost(k,h[0]);
   $('rkEmoHd').textContent=`오늘 ${e.n} 마음 순위`;
   $('rkEmoList').innerHTML=L.slice(1).map((r,i)=>`<button class="rk-row" data-i="${i+1}"><span class="rk-no${i<2?' hi':''}">${i+2}</span>${orb40(k)}
@@ -10187,7 +10187,7 @@ renderToday(); render();
 (function(){
 const $=id=>document.getElementById(id);
 const SCR=()=>cur;  // base 의 지금 화면(let cur)
-const IMG=id=>id==='none'?'assets/deco/room-none.svg?v=d1ed36092d':`assets/deco/room-${({snow:'dalbit',hosu:'aurora'})[id]||id}.jpg`;   // 피그마: 눈 오는 창가=달빛 방 그림, 노을 방=난롯불 그림
+const IMG=id=>id==='none'?'assets/deco/room-none.svg?v=ca5ae76d8f':`assets/deco/room-${({snow:'dalbit',hosu:'aurora'})[id]||id}.jpg`;   // 피그마: 눈 오는 창가=달빛 방 그림, 노을 방=난롯불 그림
 const LIGHT={sleep:'201,194,217',seollem:'248,158,204',gippeum:'255,201,143',pyeongon:'159,224,198',seulpeum:'156,200,245',hwanam:'245,154,166',buran:'198,180,244'};
 const LNAME={seollem:'분홍빛',gippeum:'노란빛',pyeongon:'연두빛',seulpeum:'푸른빛',hwanam:'붉은빛',buran:'보랏빛'};
 const BG=[
@@ -10229,14 +10229,14 @@ window.roomIsLight=id=>LIGHT_ROOMS.includes(id);
 function paintRoom(sec,bgId,k){
   sec.classList.toggle('nobg',bgId==='none');
   sec.classList.toggle('lightbg',roomIsLight(bgId));
-  const bk=sec.querySelector('.dk-back img'); if(bk) bk.src=(bgId==='none'||roomIsLight(bgId))?'assets/deco/back-dark.svg?v=d1ed36092d':'assets/deco/back-white.svg?v=d1ed36092d';
+  const bk=sec.querySelector('.dk-back img'); if(bk) bk.src=(bgId==='none'||roomIsLight(bgId))?'assets/deco/back-dark.svg?v=ca5ae76d8f':'assets/deco/back-white.svg?v=ca5ae76d8f';
   const im=sec.querySelector('.dk-room .bg'), src=IMG(bgId);
   if(im.getAttribute('src')!==src){
     const had=!!im.getAttribute('src'); im.src=src;
     if(had){ im.classList.remove('in'); void im.offsetWidth; im.classList.add('in'); }
   }
   sec.style.setProperty('--lt',LIGHT[k]);
-  sec.querySelector('.dk-orb img').src=`assets/orb-${k}.svg?v=d1ed36092d`;
+  sec.querySelector('.dk-orb img').src=`assets/orb-${k}.svg?v=ca5ae76d8f`;
 }
 
 /* ---------- 알림 (토스트 카드) ---------- */
@@ -10263,8 +10263,8 @@ function cardHTML(it){
   let chip='', lk='', st='', stc='';
   if(it.season) chip='<span class="chip dark">겨울밤 한정</span>';
   if(it.gift) chip='<span class="chip">출석 선물</span>';
-  if(it.gift && !own) lk='<span class="lk"><img src="assets/deco/gift.svg?v=d1ed36092d" alt=""></span>';   // 출석 선물: 받기 전 선물 아이콘, 받은 뒤 아이콘 없음 (Figma 13-19, 2026.12.30)
-  else if(!own) lk='<span class="lk"><img src="assets/deco/lock.svg?v=d1ed36092d" alt=""></span>';
+  if(it.gift && !own) lk='<span class="lk"><img src="assets/deco/gift.svg?v=ca5ae76d8f" alt=""></span>';   // 출석 선물: 받기 전 선물 아이콘, 받은 뒤 아이콘 없음 (Figma 13-19, 2026.12.30)
+  else if(!own) lk='<span class="lk"><img src="assets/deco/lock.svg?v=ca5ae76d8f" alt=""></span>';
   if(on){ st='사용 중 ✓'; stc='rose'; }
   else if(pk){ st='보는 중'; stc='rose'; }
   else if(it.free||it.id==='gibon'){ st='무료'; stc='sub'; } // 기본 방도 '무료' (2026.12.29 사용자 테스트 반영, '가진 것'과 헷갈리지 않게)
@@ -10392,7 +10392,7 @@ ON_SHOW['s-deco-season']=()=>seasonRender();
 ON_SHOW['s-deco-mood']=()=>{
   $('dkMoods').innerHTML=EMO.map(e=>`<div class="dk-mood${e.k===ST.emo?' cur':''}"><div class="rm"><img class="bg" src="${IMG(ST.deco_bg)}" alt="">
     <i class="light" style="background:radial-gradient(50% 50% at 50% 50%,rgba(${LIGHT[e.k]},.5) 0%,rgba(${LIGHT[e.k]},.14) 100%)"></i>
-    <img class="fl" src="assets/deco/floor-shadow.svg?v=d1ed36092d" alt=""><span class="o"><img src="assets/orb-${e.k}.svg?v=d1ed36092d" alt=""></span></div>
+    <img class="fl" src="assets/deco/floor-shadow.svg?v=ca5ae76d8f" alt=""><span class="o"><img src="assets/orb-${e.k}.svg?v=ca5ae76d8f" alt=""></span></div>
     <span class="lb"><i style="background:rgb(${LIGHT[e.k]})"></i>${e.n} · ${LNAME[e.k]}</span></div>`).join('');
 };
 
@@ -10449,9 +10449,9 @@ $('dkRestore').onclick=()=>{
 };
 
 /* ---------- 13-13 출석 선물 · 5일 달성 ---------- */
-document.querySelector('#dkGift .stamps').innerHTML=[1,2,3,4,5].map(n=>`<span class="${n===5?'last':''}"><i><img src="assets/deco/check-sm.svg?v=d1ed36092d" alt=""></i>${n}일</span>`).join('');
+document.querySelector('#dkGift .stamps').innerHTML=[1,2,3,4,5].map(n=>`<span class="${n===5?'last':''}"><i><img src="assets/deco/check-sm.svg?v=ca5ae76d8f" alt=""></i>${n}일</span>`).join('');
 function openGift(){
-  $('dkGiftOrb').src=`assets/orb-${emo()}.svg?v=d1ed36092d`;
+  $('dkGiftOrb').src=`assets/orb-${emo()}.svg?v=ca5ae76d8f`;
   if(!ST.deco_own.includes('hayan')) ST.deco_own.push('hayan');
   ST.deco_gift=true; $('dkGift').classList.add('show');
 }
@@ -10549,8 +10549,8 @@ function weekHTML(k,big){
   const ti=(new Date().getDay()+6)%7;
   return [...'월화수목금토일'].map((n,i)=>{
     const o=i<ti?PAST[i]:i===ti?k:null, cls='d'+(i===ti?' today':'');
-    if(big) return `<span class="${cls}" style="width:30px">${o?`<span class="o mo" style="width:30px;height:30px"><img src="assets/orb-${o}.svg?v=d1ed36092d" alt=""></span>`:`<span style="position:relative;width:30px;height:30px;display:flex;align-items:center;justify-content:center"><i class="e"></i></span>`}<span class="lb">${n}</span></span>`;
-    return o?`<span class="o mo"><img src="assets/orb-${o}.svg?v=d1ed36092d" alt=""></span>`:`<i class="e" style="width:10px;height:10px"></i>`;
+    if(big) return `<span class="${cls}" style="width:30px">${o?`<span class="o mo" style="width:30px;height:30px"><img src="assets/orb-${o}.svg?v=ca5ae76d8f" alt=""></span>`:`<span style="position:relative;width:30px;height:30px;display:flex;align-items:center;justify-content:center"><i class="e"></i></span>`}<span class="lb">${n}</span></span>`;
+    return o?`<span class="o mo"><img src="assets/orb-${o}.svg?v=ca5ae76d8f" alt=""></span>`:`<i class="e" style="width:10px;height:10px"></i>`;
   }).join('');
 }
 function chip(k,x,y){ return `<span class="chip" style="left:${x}px;top:${y}px;transform:translateX(-50%)"><i></i>${EMO_BY(k).n}</span>`; }
@@ -10561,26 +10561,26 @@ function draw(el,v,k){
   if(after){ el.style.setProperty('--wg',C[k][0]); el.style.setProperty('--wg-dk',C[k][1]); }
   let h='';
   if(size==='s'&&!after) h=`<i class="gl" style="left:32.5px;top:7px;width:105px;height:105px"></i>
-    <span class="o" style="left:48px;top:22px;width:75px;height:75px"><img src="assets/widget/sleep-orb-zz.svg?v=d1ed36092d" alt=""></span>
+    <span class="o" style="left:48px;top:22px;width:75px;height:75px"><img src="assets/widget/sleep-orb-zz.svg?v=ca5ae76d8f" alt=""></span>
     <b class="q" style="left:12px;top:108px;width:146px;text-align:center">오늘 마음은 어때요?</b>
     <span class="sub" style="left:12px;top:130px;width:146px">눌러서 구슬 깨우기</span>`;
   if(size==='s'&&after) h=`<i class="gl" style="left:29px;top:4px;width:112px;height:112px"></i>
-    <span class="o" style="left:48px;top:22px;width:75px;height:75px"><img src="assets/orb-${k}.svg?v=d1ed36092d" alt=""></span>
+    <span class="o" style="left:48px;top:22px;width:75px;height:75px"><img src="assets/orb-${k}.svg?v=ca5ae76d8f" alt=""></span>
     ${chip(k,85,112)}<span class="sub" style="left:12px;top:140px;width:146px">${t.full}</span>`;
   if(size==='m'&&after) h=`<i class="gl" style="left:18.5px;top:12.8px;width:112px;height:112px"></i>
-    <span class="o" style="left:37.5px;top:30.8px;width:75px;height:75px"><img src="assets/orb-${k}.svg?v=d1ed36092d" alt=""></span>
+    <span class="o" style="left:37.5px;top:30.8px;width:75px;height:75px"><img src="assets/orb-${k}.svg?v=ca5ae76d8f" alt=""></span>
     ${chip(k,75,119)}<span class="dt" style="left:150px;top:30.6px">${t.short} · 오늘의 마음</span>
     <p class="q" style="left:150px;top:50.6px;width:190px">${q2(quote())}</p>
     <span class="week" style="left:150px;top:118.7px;width:190px;height:22px;justify-content:space-between">${weekHTML(k)}</span>`;
   if(size==='m'&&!after) h=`<i class="gl" style="left:12px;top:8px;width:140px;height:140px"></i>
-    <span class="o" style="left:34px;top:30px;width:96px;height:96px"><img src="assets/widget/sleep-orb.svg?v=d1ed36092d" alt=""></span>
+    <span class="o" style="left:34px;top:30px;width:96px;height:96px"><img src="assets/widget/sleep-orb.svg?v=ca5ae76d8f" alt=""></span>
     <span class="dt" style="left:160px;top:24px">${t.full}</span>
     <p class="big" style="left:160px;top:44px;width:190px">아직 오늘 마음을<br>남기지 않았어요</p>
     <span class="att" style="left:160px;top:122px">${ST.deco_gift?'하얀 방을 받았어요':'출석 선물 하얀 방까지 2일'}<span>${[1,1,1,0,0].map(o=>`<i class="${o||ST.deco_gift?'on':''}"></i>`).join('')}</span></span>`;
   if(size==='l') h=`<span class="dt" style="left:22px;top:22px">${t.full}</span>
     <b style="left:22px;top:40px;font-size:17px;line-height:1.4;color:#1f1d2b">오늘의 마음</b>
     <i class="gl" style="left:101.5px;top:55px;width:161px;height:161px"></i>
-    <span class="o" style="left:129.5px;top:80px;width:105px;height:105px"><img src="assets/orb-${k}.svg?v=d1ed36092d" alt=""></span>
+    <span class="o" style="left:129.5px;top:80px;width:105px;height:105px"><img src="assets/orb-${k}.svg?v=ca5ae76d8f" alt=""></span>
     ${chip(k,182,201)}<p class="q" style="left:32px;top:240px;width:300px;text-align:center">${quote()===PROMPT?PROMPT:`“${quote()}”`}</p>
     <i style="left:22px;top:281px;width:320px;height:1px;background:#ece9f1"></i>
     <span class="dt" style="left:22px;top:291px;color:#737083">이번 주 마음</span>
