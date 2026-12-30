@@ -440,6 +440,9 @@ video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object
 /* 영상이 도는 동안엔 영상 안 그림자만 (DOM 그림자 겹침 방지) */
 #s-home.ws-loop>.hm-floor{visibility:hidden}
 
+/* 깨어남 첫 0.4초: 오늘 화면의 잠든 빛·고른 감정 빛을 영상 위에서 녹여 없앰 (잠든 구슬은 .ws-ghost 가 같이) */
+#s-today.ws-on.ws-dissolve>#glowSleep,#s-today.ws-on.ws-dissolve>#glowColor{visibility:visible!important}
+
 </style>
 <style data-part="11-diary">
 /* ===== 01-08 일기 쓰기 (s-diary) ===== */
@@ -6079,8 +6082,18 @@ window.playWake=async function(k){
   box.insertBefore(v,box.querySelector('section.screen'));          // 화면들 아래 층, loop 영상보다 위
   if(fromHome && !prevLoop) home.classList.add('ws-fade');
   home.classList.add('ws-on'); if(!fromHome) today.classList.add('ws-on');
-  [...orb.children].forEach(ch=>{ if(!ch.classList.contains('hm-old')) ch.remove(); });
-  const tg=document.getElementById('glowColor'); if(tg) tg.style.opacity=1;
+  if(!fromHome){
+    // 01-02 → 깨어남: 고른 감정 빛·잠든 구슬(정지 화면)을 영상 첫 장면 위에서 0.4초 동안 녹여 없앰 → 색이 뚝 바뀌지 않게
+    const ghost=document.createElement('div'); ghost.className='hm-old ws-ghost';
+    [...orb.children].forEach(ch=>{ if(!ch.classList.contains('hm-old')) ghost.appendChild(ch); }); orb.appendChild(ghost);
+    today.classList.add('ws-dissolve');
+    ['glowColor','glowSleep'].forEach(id=>{ const g=document.getElementById(id); if(g){ g.style.transition='opacity .4s ease-out'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ g.style.opacity=0; })); } });
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ ghost.style.transition='opacity .4s ease-out'; ghost.style.opacity=0; }));
+    wakeTimers.push(setTimeout(()=>{ ghost.remove(); today.classList.remove('ws-dissolve'); ['glowColor','glowSleep'].forEach(id=>{ const g=document.getElementById(id); if(g) g.style.transition=''; }); },450));
+  } else {
+    [...orb.children].forEach(ch=>{ if(!ch.classList.contains('hm-old')) ch.remove(); });
+    const tg=document.getElementById('glowColor'); if(tg) tg.style.opacity=1;
+  }
   try{ await v.play(); }catch(e){ v.remove(); home.classList.remove('ws-on','ws-fade'); today.classList.remove('ws-on'); return basePlayWake(k); }
   try{ SND.wake(k); }catch(e){}
   if(fromHome&&prevLoop) requestAnimationFrame(()=>{ v.style.transition='opacity .3s ease'; v.style.opacity=1; setTimeout(()=>{ if(loopV===prevLoop){ prevLoop.pause(); prevLoop.remove(); loopV=null; } },320); });
