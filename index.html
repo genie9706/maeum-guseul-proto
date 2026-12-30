@@ -416,6 +416,13 @@ html.hm-tipseen .hm-tip{display:none}
 #s-today.hm-wout{background:transparent}
 #s-today.hm-wout>.glow-top,#s-today.hm-wout>.glow-bottom,#s-today.hm-wout>.date,#s-today.hm-wout>.hm-attend,#s-today.hm-wout>.hm-topbtns,#s-today.hm-wout>.hm-tip,#s-today.hm-wout>.today-title,#s-today.hm-wout>#glowColor,#s-today.hm-wout>.guide{visibility:hidden}
 #s-today.hm-wout.go>*{opacity:0!important;transition:opacity .45s ease}
+/* 깨어남 화면 영상 (맨 아래 층) — 재생 중엔 홈 빛 숨김 */
+video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+#s-home.ws-on,#s-today.ws-on{background:transparent!important}
+#s-home.ws-on>.glow-top,#s-home.ws-on>.glow-bottom,#s-home.ws-on>.hm-glow,#s-today.ws-on>.glow-top,#s-today.ws-on>.glow-bottom,#s-today.ws-on>#glowSleep,#s-today.ws-on>#glowColor{visibility:hidden}
+/* 01-06 마음 바꿈: 이전 감정 배경이 0.3초 동안 사라지며 아래 영상이 드러남 */
+#s-home.ws-fade.ws-on>.glow-top,#s-home.ws-fade.ws-on>.glow-bottom,#s-home.ws-fade.ws-on>.hm-glow{visibility:visible;animation:wsOut .3s ease forwards}
+@keyframes wsOut{to{opacity:0}}
 
 </style>
 <style data-part="11-diary">
@@ -5863,6 +5870,59 @@ if(hm==='plus' && location.hash==='#s-today') setTimeout(openPlus,50);
   ROUTES['01-10']=()=>toToday();
   ROUTES['01-13']=()=>newDay();
 })();
+
+/* ===== 깨어남 · 마음 바꿈: 배경까지 통째로 뽑은 화면 영상 (희진이 2026-12-30, assets/wakescreen/<k>.mp4)
+   880x1912 · 30fps · 106프레임 = 3.5초. 첫 프레임 = 01-01 잠든 화면, 끝 = 01-06 깨어난 홈 (글자·버튼 없음)
+   홈 맨 아래 층에 깔고, 재생하는 동안 홈 빛(.hm-glow)과 새 구슬은 숨김 → 끝나면 살아 있는 구슬로 바꿔 끼움.
+   방 배경을 깔았거나(ST.deco_bg) 영상을 못 불러오면 예전 방식(구슬 프레임 + 빛 투명도) 그대로 */
+const WS={};
+const wsHome=()=>document.getElementById('s-home'), wsToday=()=>document.getElementById('s-today');
+function wsLoad(k){
+  if(WS[k]) return WS[k];
+  const v=document.createElement('video');
+  v.className='hm-wakescreen'; v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload='auto';
+  v.src=`assets/wakescreen/${k}.mp4`;
+  WS[k]=new Promise(res=>{
+    let done=false; const ok=()=>{ if(!done){ done=true; res(v); } }, bad=()=>{ if(!done){ done=true; res(null); delete WS[k]; } };
+    v.addEventListener('canplaythrough',ok,{once:true}); v.addEventListener('loadeddata',()=>setTimeout(ok,150),{once:true});
+    v.addEventListener('error',bad,{once:true}); setTimeout(()=>v.readyState>=2?ok():bad(),4000);
+    v.load();
+  });
+  return WS[k];
+}
+// 감정을 고르는 순간 미리 불러 둠
+const wsPick=window.pick;
+window.pick=function(e){ wsPick(e); if(e) wsLoad(e.k); };
+const basePlayWake=window.playWake;
+window.playWake=async function(k){
+  const home=wsHome(), today=wsToday();
+  const q=new URLSearchParams(location.search);
+  if((ST.deco_bg && ST.deco_bg!=='none') || q.has('cap') || q.has('t') || q.has('oldwake')) return basePlayWake(k);
+  const v=await wsLoad(k);
+  if(!v) return basePlayWake(k);
+  clearWake();
+  const fromHome=cur==='s-home' && home.querySelector('.hm-old');   // 01-06 마음 바꿈: 이전 감정 화면에서 시작
+  const box=home.parentElement;
+  box.querySelectorAll('video.hm-wakescreen').forEach(x=>x!==v&&x.remove());
+  v.pause(); try{ v.currentTime=0; }catch(e){}
+  box.insertBefore(v,box.firstChild);                 // 화면들 아래 층 (오늘 → 홈 넘어가는 동안 둘 다 그 위에)
+  if(fromHome) home.classList.add('ws-fade');
+  home.classList.add('ws-on'); if(!fromHome) today.classList.add('ws-on');
+  [...orb.children].forEach(ch=>{ if(!ch.classList.contains('hm-old')) ch.remove(); });
+  const tg=document.getElementById('glowColor'); if(tg) tg.style.opacity=1;
+  try{ await v.play(); }catch(e){ v.remove(); home.classList.remove('ws-on','ws-fade'); today.classList.remove('ws-on'); return basePlayWake(k); }
+  try{ SND.wake(k); }catch(e){}
+  const finish=async()=>{
+    if(!v.isConnected) return;
+    await wakeOrb(k,true);
+    home.querySelectorAll('.hm-glow').forEach(g=>{ g.getAnimations().forEach(a=>a.cancel()); g.style.opacity=1; });
+    home.classList.remove('ws-on','ws-fade'); today.classList.remove('ws-on');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ v.remove(); v.pause(); }));
+    if(window.afterWake) afterWake(k);
+  };
+  v.onended=finish;
+  wakeTimers.push(setTimeout(()=>{ if(v.isConnected && !v.ended && v.currentTime>=3.4) finish(); },4200));
+};
 
 </script>
 <script data-part="11-diary">
