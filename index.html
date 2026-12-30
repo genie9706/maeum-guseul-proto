@@ -484,7 +484,7 @@ html.hm-tipseen .hm-tip{display:none}
 /* 01-08 광장에 올리기 위 안내 한 줄 (2026.12.29 사용자 테스트 반영, Figma 01-23: 12 Medium #57546a, y536) */
 #s-diary .dy-sharehint{position:absolute;left:30px;top:-20px;width:380px;font-size:12px;font-weight:500;line-height:14px;color:#57546a;white-space:nowrap;pointer-events:none}
 /* 걸린 말 밑줄 (01-24) — 겹 글(dyMirror) 안 */
-#s-diary .dy-mirror u{text-decoration:underline;text-decoration-color:#d43f5a;text-decoration-thickness:2px;text-underline-offset:4px}
+#s-diary .dy-mirror u{text-decoration:underline;text-decoration-color:#A9506F;text-decoration-thickness:2px;text-underline-offset:4px}
 /* 바텀시트 (01-23 · 01-24 · 01-25) — 04 대화 시트와 같은 모양 */
 #s-diary .dy-sdim{position:absolute;inset:0;z-index:45;background:rgba(31,29,43,.34);opacity:0;pointer-events:none;transition:opacity .28s}
 #s-diary .dy-sdim.show{opacity:1;pointer-events:auto}
@@ -5552,7 +5552,7 @@ function crisisDue(){ const d=new Date().toDateString(); if(typeof ST==='undefin
 /* 걸린 말 밑줄 (04-26 · 01-24 "걸린 말에 밑줄을 그어 둘게요"): 입력칸 위에 같은 글자 모양의 투명한 겹 글을 얹고 걸린 낱말만 밑줄.
    글을 고치면(입력) 바로 지워짐. 일기는 자체 겹 글(dyMirror)이 있어서 spans 만 씀 */
 const gcss=document.createElement('style');
-gcss.textContent='.g-mark{position:absolute;pointer-events:none;overflow:hidden;color:transparent;-webkit-text-fill-color:transparent;z-index:2;box-sizing:border-box;border-color:transparent!important;background:none!important}.g-mark u,.g-u{text-decoration:underline;text-decoration-color:#d43f5a;text-decoration-thickness:2px;text-underline-offset:4px}';
+gcss.textContent='.g-mark{position:absolute;pointer-events:none;overflow:hidden;color:transparent;-webkit-text-fill-color:transparent;z-index:2;box-sizing:border-box;border-color:transparent!important;background:none!important}.g-mark u,.g-u{text-decoration:underline;text-decoration-color:#A9506F;text-decoration-thickness:2px;text-underline-offset:4px}';
 document.head.appendChild(gcss);
 const escH=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function markHTML(v,spans){
