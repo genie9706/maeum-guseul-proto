@@ -265,7 +265,7 @@ body.desktop #side{display:block}
 #s-home .hm-glow i{display:block;width:100%;height:100%;border-radius:50%;background:#f89ecc;opacity:.3;filter:blur(45px);transition:opacity .6s ease}
 #s-home.saved .hm-glow i{opacity:.25}
 #s-home .hm-date{text-align:left;padding:0;z-index:3}
-#s-home .hm-floor{position:absolute;left:166px;width:108px;height:55px;pointer-events:none}
+#s-home .hm-floor{position:absolute;left:166px;width:108px;height:55px;pointer-events:none;background:url(assets/home/floor.svg) center/100% 100% no-repeat}
 /* 바닥 그림자: 자리는 고정, 구슬이 뜨면 옅고 작게 · 내려오면 진하게 (구슬 float 3.2s 와 같은 박자) */
 #s-home:has(.big-orb.floating) .hm-floor{transform-origin:50% 50%;animation:floorBreath 3.2s ease-in-out infinite}
 @keyframes floorBreath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.5}}
@@ -425,6 +425,21 @@ video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object
 #s-home.ws-fade.ws-on>.glow-top,#s-home.ws-fade.ws-on>.glow-bottom,#s-home.ws-fade.ws-on>.hm-glow{visibility:visible;animation:wsOut .3s ease forwards}
 @keyframes wsOut{to{opacity:0}}
 
+/* ===== 영상 모습(hm-vl): 홈 영상(assets/homemotion)이 쓰일 때, 눌러서 바뀌는 살아 있는 구슬을 영상 프레임과 똑같이 (희진이 값 2026-12-30)
+   뒤 빛 = 구슬 가운데 반지름 130 동그라미 · 흐림 45 · 감정 테두리 색(--rim) · 투명도 .45(바닥) ↔ .57(꼭대기)
+   바닥 그림자 = 구슬 가운데 83.5 아래 · 가우스(가로 σ19.5 · 세로 σ2.69 = 87×12 비율) · 감정 그림자 색(--shc) · 최대 .365, 꼭대기 크기 .82 · 투명도 ×.5 (제자리)
+   구슬 안 뒤 빛(halo)·구슬 안 그림자(.gl-big)는 영상에 없어서 숨김. 둥둥 박자 = 영상과 같은 사인 곡선 (1-cos)/2 */
+#s-home.hm-vl .hm-glow{opacity:.7895}
+#s-home.hm-vl .hm-glow i{opacity:.57}
+#s-home.hm-vl:not(.ws-on):has(.big-orb.floating) .hm-glow{animation:hmGlowBreath 3.2s cubic-bezier(.37,0,.63,1) infinite}
+@keyframes hmGlowBreath{0%,100%{opacity:.7895}50%{opacity:1}}
+#s-home.hm-vl .hm-floor{left:160px;width:120px;height:16.552px;background:radial-gradient(closest-side,rgb(var(--shc) / 0.3650) 0%,rgb(var(--shc) / 0.3620) 4.17%,rgb(var(--shc) / 0.3532) 8.33%,rgb(var(--shc) / 0.3390) 12.50%,rgb(var(--shc) / 0.3200) 16.67%,rgb(var(--shc) / 0.2972) 20.83%,rgb(var(--shc) / 0.2715) 25%,rgb(var(--shc) / 0.2440) 29.17%,rgb(var(--shc) / 0.2157) 33.33%,rgb(var(--shc) / 0.1876) 37.50%,rgb(var(--shc) / 0.1605) 41.67%,rgb(var(--shc) / 0.1350) 45.83%,rgb(var(--shc) / 0.1118) 50%,rgb(var(--shc) / 0.0910) 54.17%,rgb(var(--shc) / 0.0729) 58.33%,rgb(var(--shc) / 0.0574) 62.50%,rgb(var(--shc) / 0.0445) 66.67%,rgb(var(--shc) / 0.0339) 70.83%,rgb(var(--shc) / 0.0255) 75%,rgb(var(--shc) / 0.0188) 79.17%,rgb(var(--shc) / 0.0136) 83.33%,rgb(var(--shc) / 0.0097) 87.50%,rgb(var(--shc) / 0.0068) 91.67%,rgb(var(--shc) / 0.0047) 95.83%,rgb(var(--shc) / 0.0000) 100%)}
+#s-home.hm-vl:has(.big-orb.floating) .hm-floor{animation-timing-function:cubic-bezier(.37,0,.63,1)}
+#s-home.hm-vl .big-orb.floating{animation-timing-function:cubic-bezier(.37,0,.63,1)}
+#s-home.hm-vl #bigOrb>.ly.halo,#s-home.hm-vl #bigOrb .gl-big{visibility:hidden}
+/* 영상이 도는 동안엔 영상 안 그림자만 (DOM 그림자 겹침 방지) */
+#s-home.ws-loop>.hm-floor{visibility:hidden}
+
 </style>
 <style data-part="11-diary">
 /* ===== 01-08 일기 쓰기 (s-diary) ===== */
@@ -449,7 +464,8 @@ video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object
 #s-diary.edit .dy-change{display:none}
 #s-diary.edit .dy-relink{display:block}
 
-#s-diary .dy-card{position:absolute;left:20px;top:178px;width:400px;height:364px;border-radius:24px;background:#fff;box-shadow:0 10px 15px rgba(38,26,64,.07);transition:height .2s}
+#s-diary .dy-card{position:absolute;left:20px;top:178px;width:400px;height:348px;   /* 재테스트 12-30: 아래 안내 한 줄(y536)과 겹치지 않게 364→348 (카드 끝 y526) */
+  border-radius:24px;background:#fff;box-shadow:0 10px 15px rgba(38,26,64,.07);transition:height .2s}
 #s-diary .dy-q{position:absolute;left:24px;right:24px;top:22px;font-size:13px;font-weight:500;line-height:16px;color:#737083}
 #s-diary .dy-ed{position:absolute;left:24px;top:50px;width:352px;bottom:44px}
 #s-diary .dy-ed textarea,#s-diary .dy-mirror{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0 0 4px;border:0;outline:0;background:transparent;
@@ -695,6 +711,13 @@ video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object
 .sq-orb>.b svg{display:block;width:100%;height:100%;overflow:visible}
 
 .sq-sheet>*{flex:none}
+
+/* 02-04 숨긴 뒤 토스트 · 되돌리기 (Figma 550:52340: x96 y797 248x42, #1f1d2b, 14px, 되돌리기 #ffc7d9 굵게 밑줄) */
+.sq-undo{position:absolute;left:50%;bottom:117px;transform:translateX(-50%) translateY(10px);display:flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:100px;background:#1f1d2b;color:#fff;font-size:14px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:6}
+.sq-undo.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.sq-undo img{width:18px;height:18px}
+.sq-undo i{width:4px}
+.sq-undo button{font-size:14px;font-weight:700;color:#ffc7d9;text-decoration:underline;text-underline-offset:2px}
 
 </style>
 <style data-part="30-chat">
@@ -1005,6 +1028,12 @@ video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object
 .c4-pop .urg{display:none;margin-top:10px;font-size:13px;font-weight:700;line-height:normal;color:#57546a}
 #c4RepDone.crisis .urg{display:block}
 
+/* 04-06 받은 요청 ⋯ (03-05 와 같은 원형 더보기, Figma 04-28: x320 y64) */
+.c4-rqmore{left:320px;display:none}
+#s-chat-req.recv .c4-rqmore{display:block}
+/* 04-28 받은 요청 · 더보기: 04-10 시트에서 대화 나가기 뺌 */
+#s-chat-req .c4-more [data-act="leave"],#s-chat-req .c4-more hr.lv{display:none}
+
 </style>
 <style data-part="40-orb">
 /* ===== 03 구슬 보기 ===== */
@@ -1100,6 +1129,7 @@ video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object
 .ob-menu{display:flex;align-items:center;gap:12px;width:392px;height:68px;text-align:left}
 .ob-menu .ic{display:flex;padding:12px;border-radius:100px;background:#fdf3f7}
 .ob-menu .ic.y{background:#fdf9f3}
+.ob-menu .ic.g{background:#f3f2f7}   /* 숨기기 = icon/eye-off #57546A (Figma 1350:19), 차단 = 빨간 ban */
 .ob-menu .ic img{width:24px;height:24px}
 .ob-menu .tx{display:flex;flex-direction:column;gap:3px;white-space:nowrap;line-height:normal}
 .ob-menu b{font-size:16px;font-weight:700;color:var(--ink)}
@@ -1161,6 +1191,9 @@ video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object
 .ob-reasons button small{display:block;margin-top:3px;font-size:12px;font-weight:500;line-height:normal;color:#57546a}
 .ob-pop .urg{display:none;margin-top:10px;font-size:13px;font-weight:700;line-height:normal;color:#57546a}
 #obDone.crisis .urg{display:block}
+
+/* 03-14 내 구슬 · 나만 보는 글: 공감 칩 · 받은 공감 보기 · 별 배지 숨김 */
+#s-orb-me.private .ob-tag,#s-orb-me.private .ob-btns,#s-orb-me.private .ob-orb .star{display:none}
 
 </style>
 <style data-part="45-poke">
@@ -1346,6 +1379,9 @@ button.rw-r:active{background:#f6f4fa}
 .rd-stats b{font-size:18px;font-weight:700;color:var(--ink)}
 .rd-stats span{font-size:12px;font-weight:500;color:var(--dim)}
 .rd-stats i{flex:none;width:1px;height:28px;background:var(--line)}
+.rd-stats .rd-priv{display:none;font-size:14px;font-weight:500;color:#57546a;line-height:28px}
+.rd-stats.private>*{display:none}
+.rd-stats.private>.rd-priv{display:flex}
 
 </style>
 <style data-part="52-mail">
@@ -2809,7 +2845,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   </div>
   <div class="hm-tip" id="hmTip"><img src="assets/home/tail.svg" alt=""><span>구슬 방을 꾸며 보세요</span></div>
 
-  <img class="hm-floor" data-m="429" src="assets/home/floor.svg" alt="">
+  <i class="hm-floor" data-m="429"></i>
   <div id="homeOrbSlot"></div>
   <svg class="hm-spark" id="hmSpark" data-m="274" viewBox="0 0 295 218" aria-hidden="true">
     <defs><filter id="hmSparkBlur" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="1.1"/></filter></defs>
@@ -3036,7 +3072,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <!-- 머리말 -->
   <div class="sq-head">
     <div class="sq-title"><span>마음 광장</span><button class="sq-rank" onclick="later('10-01')">랭킹</button></div>
-    <p class="sq-sub">오늘 <b>312개의 마음</b>이 떠 있어요 <span>· 다른 마음은 오늘 어땠을까요?</span></p>
+    <p class="sq-sub">오늘 <b id="sqCount">312개의 마음</b>이 떠 있어요 <span>· 다른 마음은 오늘 어땠을까요?</span></p>
   </div>
 
   <!-- 감정 필터 (가로 스크롤) -->
@@ -3049,6 +3085,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <span class="d">오늘 마음을 고르면 광장에 함께 떠요</span>
     <img class="chev" src="assets/square/chev.svg" alt="">
   </button>
+
+  <!-- 02-04 숨긴 뒤 토스트 (되돌리기) -->
+  <div class="sq-undo" id="sqUndo" role="status"><img src="assets/orb/eye-off-white.svg" alt=""><span>이 구슬을 숨겼어요</span><i></i><button id="sqUndoBtn">되돌리기</button></div>
 
   <!-- 구슬 맵 (세로 스크롤) -->
   <div class="sq-map" id="sqMap"><div class="sq-inner" id="sqInner"></div></div>
@@ -3169,6 +3208,8 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
 
   <p class="c4-rq-title" id="c4RqTitle">대화를 요청했어요</p>
   <button class="c4-x" id="c4RqX" aria-label="닫기"><i><img src="assets/chatroom/close.svg" alt=""></i></button>
+  <!-- 04-06 받은 요청: 닫기 옆 ⋯ → 04-28 받은 요청 · 더보기 (신고하기 · 차단하기) -->
+  <button class="c4-x c4-rqmore" id="c4RqMore" aria-label="더보기"><i><img src="assets/orb/more.svg" alt=""></i></button>
 
   <div class="c4-rq-body" data-m="230">
     <div class="c4-rq-orbwrap">
@@ -3243,10 +3284,10 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
     <div class="c4-sheet c4-more">
       <i class="grip abs-grip"></i>
       <p class="mt" id="c4MoreT">평온 구슬과의 대화</p>
-      <button data-act="report"><i style="background:#fdf9f3"><img src="assets/chatroom/ic-alert.svg" alt=""></i><span><b>신고하기</b><small>불편한 말이나 행동을 알려 주세요</small></span></button>
+      <button data-act="report"><i style="background:#fdf9f3"><img src="assets/chatroom/ic-alert.svg" alt=""></i><span><b>신고하기</b><small id="c4MoreRepS">불편한 말이나 행동을 알려 주세요</small></span></button>
       <hr>
-      <button data-act="block"><i style="background:#fdf3f7"><img src="assets/chatroom/ic-ban.svg" alt=""></i><span><b>차단하기</b><small>이 사람과 대화 · 대화 요청이 모두 막혀요.<br>상대에게 알리지 않아요.</small></span></button>
-      <hr>
+      <button data-act="block"><i style="background:#fdf3f7"><img src="assets/chatroom/ic-ban.svg" alt=""></i><span><b>차단하기</b><small id="c4MoreBlkS">이 사람과 대화 · 대화 요청이 모두 막혀요.<br>상대에게 알리지 않아요.</small></span></button>
+      <hr class="lv">
       <button data-act="leave"><i style="background:#e7f4f2"><img src="assets/chatroom/ic-share.svg" alt=""></i><span><b>대화 나가기</b><small>대화가 바로 끝나고 다시 열 수 없어요</small></span></button>
     </div>
   </div>
@@ -3442,7 +3483,9 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       <p class="st">누군가의 속마음</p>
       <button class="ob-menu" id="obReportBtn"><span class="ic y"><img src="assets/orb/comment-alert.svg" alt=""></span><span class="tx"><b>신고하기</b><small>이 글이 불편하다면 알려 주세요</small></span></button>
       <i class="ob-line"></i>
-      <button class="ob-menu" id="obHideBtn"><span class="ic"><img src="assets/orb/ban.svg" alt=""></span><span class="tx"><b>이 구슬 숨기기</b><small>이 구슬만 내 광장에서 안 보여요. 상대는 몰라요.</small></span></button>
+      <button class="ob-menu" id="obHideBtn"><span class="ic g"><img src="assets/orb/eye-off.svg" alt=""></span><span class="tx"><b>이 구슬 숨기기</b><small>이 구슬만 내 광장에서 안 보여요. 상대는 몰라요.</small></span></button>
+      <i class="ob-line"></i>
+      <button class="ob-menu" id="obBlockBtn"><span class="ic"><img src="assets/orb/ban.svg" alt=""></span><span class="tx"><b>차단하기</b><small>구슬과 대화 요청이 모두 막혀요. 상대에게 알리지 않아요.</small></span></button>
     </div>
     <div class="ob-sheet report" id="obReport">
       <i class="grip"></i>
@@ -3461,11 +3504,19 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
       <div class="pb"><button class="no" data-act="no">취소</button><button class="warn" data-act="ok">신고하기</button></div>
     </div>
   </div>
+  <!-- 03-13 속마음 · 차단 확인 (04-13 팝업과 같은 모양) -->
+  <div class="ob-pdim" id="obBlock">
+    <div class="ob-pop">
+      <p class="pt" id="obBlockT">기쁨 구슬을 차단할까요?</p>
+      <p class="pd">차단하면 광장에서 서로 보이지 않고<br>대화 요청도 주고받을 수 없어요.<br>상대에게는 알리지 않아요.</p>
+      <div class="pb"><button class="no" data-act="no">취소</button><button class="ok" data-act="ok">차단하기</button></div>
+    </div>
+  </div>
   <!-- 03-07 신고 접수됨 -->
   <div class="ob-pdim" id="obDone">
     <div class="ob-pop">
       <p class="pt">신고가 접수됐어요</p>
-      <p class="pd">알려 줘서 고마워요. 운영팀이 확인할게요.<br>이 구슬은 광장에서 더 이상<br>보이지 않아요.<br>(신고 대응을 위해 본 내용은 90일 보관 합니다.)</p>
+      <p class="pd">알려 줘서 고마워요. 운영팀이 확인할게요.<br>이 구슬은 광장에서 더 이상<br>보이지 않아요.<br>(신고 대응을 위해 본 내용은 90일 보관해요.)</p>
       <p class="urg">급한 상황이면 112 · 119에 먼저 알려 주세요.</p>
       <div class="pb"><button class="ok" id="obDoneOk">확인</button></div>
     </div>
@@ -3638,6 +3689,7 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
           <p><b id="rdS1">3</b><span>받은 공감</span></p><i></i>
           <p><b id="rdS2">1</b><span>나눈 대화</span></p><i></i>
           <p><b id="rdS3">24시간</b><span id="rdS3l">광장에 떠 있었어요</span></p>
+          <p class="rd-priv">나만 보는 글이에요</p>
         </div>
       </div>
     </div>
@@ -4672,6 +4724,8 @@ button.wg-app{background:linear-gradient(180deg,#332e6b 0%,#6b529e 100%)}
   <button data-s="fail">로그인 실패 <span>로그인을 끝내지 못했어요</span></button>
   <button data-s="back">기록 이어받기 <span>다시 만나서 반가워요</span></button>
   <button data-s="dup">다른 기기에서 로그인됨 <span>오늘 화면 위 안내 팝업</span></button>
+  <button data-t="resume" id="scnResume">가입한 상태로 이어 보기 <span>이 기기에 저장된 가입 상태(일기·차단·대화)로 오늘부터</span></button>
+  <button data-t="recv">대화 요청 받아 보기 (테스트) <span>구슬 하나가 나에게 대화를 요청해요 · 차단·숨긴 구슬은 못 보내요</span></button>
   <button class="close" onclick="closeScn()">닫기</button>
 </div></div>
 <div id="toast"></div>
@@ -4689,6 +4743,8 @@ const EMO=[
 /* ===== 앱 상태 (01 오늘 · 02 광장 이후 화면들이 같이 씀) ===== */
 const ST={emo:null, diary:'', diarySaved:false, changes:0, plus:false, adFree:false, chatGuideSeen:false};
 const EMO_BY=k=>EMO.find(e=>e.k===k);
+/* 앱 안의 '지금': 「날짜 눌러 다음 날」(01-13)로 넘긴 날수(ST.dayShift)만큼 앞으로 — 일기 헤더·남긴 시각·내 기록이 같이 씀 (재테스트 12-30) */
+const appNow=()=>Date.now()+864e5*(ST.dayShift||0); window.appNow=appNow;
 /* 화면이 보일 때 부르는 함수: ON_SHOW['s-화면']=()=>{...} */
 const ON_SHOW={};
 function runShow(id){ try{ window.SND&&SND.onScreen(id); }catch(e){} try{ ON_SHOW[id]&&ON_SHOW[id](); }catch(e){ console.error(e); } }
@@ -4753,13 +4809,18 @@ function riseToLogin(){
 }
 /* ===== 시나리오 ===== */
 let scenario='new', failedOnce=false;
-function openScn(){ document.querySelectorAll('#scn button[data-s]').forEach(b=>b.classList.toggle('cur',b.dataset.s===scenario)); document.getElementById('scn').classList.add('show'); }
+function openScn(){ const rs=document.getElementById('scnResume'); if(rs) rs.style.display=(window.sessSaved&&sessSaved())?'':'none'; document.querySelectorAll('#scn button[data-s]').forEach(b=>b.classList.toggle('cur',b.dataset.s===scenario)); document.getElementById('scn').classList.add('show'); }
 function closeScn(){ document.getElementById('scn').classList.remove('show'); }
 document.querySelectorAll('#scn button[data-s]').forEach(b=>b.onclick=()=>{
   scenario=b.dataset.s; failedOnce=false; closeScn();
   if(scenario==='dup'){ goTodayAwake('pyeongon',true); return; }
   if(cur!=='s-login'){ jumpTo('s-login'); }
   toast('로그인 버튼을 눌러 보세요');
+});
+document.querySelectorAll('#scn button[data-t]').forEach(b=>b.onclick=()=>{
+  closeScn();
+  if(b.dataset.t==='resume'){ if(window.sessResume&&sessResume()) return; toast('이어 볼 가입 상태가 없어요'); return; }
+  if(b.dataset.t==='recv'){ if(!window.chatSimRecv) return; const id=chatSimRecv(); if(id&&cur!=='s-chat'&&cur!=='s-chat-list') setTimeout(()=>goTab('chat'),300); }
 });
 function jumpTo(id){ // 바로 그 화면으로 (기록 정리)
   navSettle(true);
@@ -4925,7 +4986,7 @@ function navStart(from,to,inCls,outCls){
 function navUserBack(){ const ev=window.event; const t=ev&&ev.isTrusted&&ev.target;
   return !!(t&&t.closest&&t.closest('.back,[data-set-back],[aria-label="뒤로"],[aria-label="닫기"]')); }
 function go(id,opt={}){
-  if(opt.reset){ hist.length=0; resetToday(); resetSignup(); Object.assign(ST,{emo:null,diary:'',diarySaved:false,changes:0,chatGuideSeen:false}); if(window.userMode) userMode(false); }
+  if(opt.reset){ if(window.sessClear) sessClear(); hist.length=0; resetToday(); resetSignup(); Object.assign(ST,{emo:null,diary:'',diarySaved:false,changes:0,chatGuideSeen:false}); if(window.userMode) userMode(false); }
   navSettle();
   const from=document.getElementById(cur), to=document.getElementById(id);
   if(!to) return;
@@ -5462,6 +5523,14 @@ function longDigits(n){
   return runs.some(r=>(r.match(/\d/g)||[]).length>=9);
 }
 const KW=/(인\s*스\s*타|ㅇㅅㅌ|insta(gram)?|카\s*톡|카\s*카\s*오\s*(톡|아이디|id)|ㅋㅌ|kakao|오픈\s*(채팅|톡|챗)|open\.kakao|텔\s*레\s*그\s*램|telegram|t\.me\/|페이스북|페북|facebook|트위터|twitter|틱톡|tiktok|디스코드|discord|라인\s*(아이디|id)|위챗|wechat|스냅챗|snapchat|아이디\s*(는|은|:|：)|\bid\s*[:：]|\bdm\b|디엠|전번|폰\s*번호|전화\s*번호|번호\s*(줘|알려|남겨|드릴|줄게))/i;
+/* 줄임말 메신저·SNS 이름 + 아이디 (ig abc_123 · 텔레 abc123 · 라인 abc123 · 디코 · 트위터/X · 엑스) — 재테스트 12-30
+   뒤에 오는 말이 영문(+숫자·_.)일 때만 막아서 "라인 맞춰", "라인업" 같은 보통 글은 그대로 (인스타·카톡 같은 이름은 원래대로 그 자체로 막음) */
+const KW_ID=/(^|[^a-z0-9가-힣])(ig|insta|인스타|인스타그램|텔레|텔레그램|텔그|tg|라인|line|디코|디스코드|discord|트위터|트윗|twitter|x|엑스|스냅|snap|페북|틱톡|위챗|카톡|카카오톡?|kakao|ㅋㅌ|ㅇㅅㅌ|오픈톡|dm|디엠)\s*(?:아이디|id|계정)?\s*(?:은|는|:|：|=|->|→)?\s*@?(?=[a-z0-9._]*[a-z])[a-z0-9._]{3,}/i;
+/* 전화 앞자리(010 등)가 있고 글 전체 숫자가 7개 이상 — 키캡·전각·보통 숫자 모두 같은 기준 ("1️⃣2️⃣3️⃣4️⃣ 연락줘 010") */
+function phoneSplit(n){
+  if(!/(^|\D)01[016789]/.test(n)) return false;
+  return (n.match(/\d/g)||[]).length>=7;
+}
 function contact(s,recent){
   const raw=String(s||''), n=norm(raw), sq=n.replace(/[\s.\-_·]/g,'');
   let why='';
@@ -5471,6 +5540,8 @@ function contact(s,recent){
   else if(/[a-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}/i.test(n)) why='이메일';
   else if(/(^|[\s(])@[a-z0-9_.]{2,}/i.test(n)) why='@아이디';
   else if(KW.test(n)) why='SNS·메신저';
+  else if(KW_ID.test(n)) why='SNS 아이디';
+  else if(phoneSplit(n)) why='전화번호 나눠 쓰기';
   if(!why && recent && recent.length){
     const joined=norm(recent.slice(-2).concat(raw).join(' '));
     if(longDigits(joined) || /(\+?82[\s.-]?)?0\d{1,2}[\s.-]?\d{3,4}[\s.-]?\d{4}/.test(joined)) why='나눠 보낸 숫자';
@@ -5517,6 +5588,16 @@ const BAD_RE=new RegExp('('+BAD_KO.join('|')+')','i');
 const BAD_EN_RE=new RegExp('('+BAD_EN.join('|')+')','i');
 /* 남을 향한 "너 (그냥) 죽어" 같은 말 — 낱말을 넘어 봄 */
 const ATTACK_RE=/(너|넌|니|느그|네가|니가|너네|너희|너같은)\s*(\S+\s*){0,2}?(죽어|죽어라|뒤져|뒈져|디져|꺼져|죽었으면|죽길|사라져)/;
+/* 특정 집단 + 비하 낱말 / 제거·멸시 표현 (재테스트 12-30: "장애인은 다 사라져야 돼", "장애인새끼")
+   일기·첫마디·대화·닉네임이 모두 이 badSpans 하나를 씀 */
+const GROUP='(?:장애인|장애우|장애자|여자|여성|남자|남성|페미|게이|레즈|동성애자|성소수자|트랜스젠더|흑인|백인|외국인|이민자|난민|조선족|중국인|중국놈|일본인|일본놈|동남아인?|탈북자|노인|늙은이|틀딱|급식충|전라도|경상도|충청도|무슬림|이슬람|개독|미혼모|노숙자)';
+const GB='(?:^|[^가-힣a-z])';                    // 집단 낱말 앞은 글자 아님 (미남자, 그여자 같은 건 빼고)
+const GJ='(?:들)?(?:은|는|이|가|도|을|를|이란|이라는|같은)?';   // 붙는 토씨
+const SLUR='(?:새끼|놈|년(?![도간대생차])|충(?![가-힣])|것들|종자|쓰레기(?=\\s*$|[.!?~]|야|들|같|임|다)|버러지|병신)';
+const KILL='(?:사라져야|사라져라|사라졌으면|없어져야|없어져라|없어졌으면|죽어야|죽어라|죽었으면|뒤져야|뒤져라|꺼져야|꺼져라|꺼졌으면|꺼져(?=\\s*$|[.!?~ ])|박멸|추방해야|쫓아내야|격리해야|태어나지\\s*말았어야|태어나지\\s*말아야)';
+const GROUP_SLUR=new RegExp(GB+GROUP+GJ+'\\s*'+SLUR);
+const GROUP_SLUR_SQ=new RegExp(GROUP+GJ+SLUR.replace('|년(?![도간대생차])',''));   // 띄어쓰기·기호 뺀 글용 ('여자 3년' 같은 건 빼려고 '년' 없음)
+const GROUP_KILL=new RegExp(GB+GROUP+GJ+'(?=\\s)(?:\\s+\\S+){0,3}?\\s*'+KILL);
 /* 보통 낱말(허용): 먼저 지우고 봄 */
 const OK_WORDS=/(시발점|시발역|시발택시|십팔번|시바견|시바이누|새끼손가락|새끼발가락|새끼줄|씨\s*발라\s*(먹|내|서|줘|주|놓|낸|야|요|드|버)|씨\s*발아|애자일|벙어리장갑|한남동|한남대교|홍어회|홍어삼합|홍어무침|병신년|개발새발|shiitake|shitake|essex|sussex)/gi;
 const LEET={'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','@':'a','$':'s','!':'i'};
@@ -5548,6 +5629,12 @@ function badSpans(s){
   }
   toks.forEach(k=>{ const e=ven(k.t); if(e&&BAD_EN_RE.test(e)) add(k.s,k.e); });
   const m=masked.match(ATTACK_RE); if(m){ const a=masked.indexOf(m[0]); add(a,a+m[0].length); }
+  // 집단 혐오: 띄어쓰기를 지운 글에서도 봄 (장애인 새 끼 → 장애인새끼)
+  [GROUP_SLUR,GROUP_KILL].forEach(re=>{ const g=masked.match(re); if(g){ const a=masked.indexOf(g[0]); add(a,a+g[0].length); } });
+  if(!spans.length){
+    const sq=collapse(masked.replace(/[^\p{L}]/gu,''));
+    if(GROUP_SLUR_SQ.test(sq)){ const t=toks.filter(k=>k.t.trim()); if(t.length) add(t[0].s,t[t.length-1].e); }
+  }
   return spans.sort((a,b)=>a.s-b.s);
 }
 function bad(s){ return badSpans(s).length>0; }
@@ -5620,6 +5707,11 @@ function limitInput(el,max){
   el.addEventListener('compositionend',()=>setTimeout(cut,0));
 }
 ['nick','setNkIn'].forEach(id=>limitInput(document.getElementById(id),10));
+/* 신고는 하루 5번까지 (재테스트 12-30) — 구슬·대화방·받은 요청이 같이 씀. ST.reportDay/reportN */
+const REPORT_MAX=5, REPORT_FULL='오늘은 신고를 더 할 수 없어요';
+function reportCan(){ if(typeof ST==='undefined') return true; const d=new Date().toDateString(); if(ST.reportDay!==d){ ST.reportDay=d; ST.reportN=0; } return (ST.reportN||0)<REPORT_MAX; }
+function reportUse(){ if(typeof ST==='undefined') return; reportCan(); ST.reportN=(ST.reportN||0)+1; }
+window.REPORT={can:reportCan,use:reportUse,MAX:REPORT_MAX,FULL:REPORT_FULL};
 window.GUARD={norm,contact,bad,badSpans,crisis,crisisDue,markField,unmark,markHTML,nickBad,nickReason,limitInput,safe,test,NICK_RULE,NICK_BAD,NICK_DUP};
 })();
 
@@ -5642,6 +5734,11 @@ const HM={
   seulpeum:{glow:'#9cc8f5',dk:'#3f6fa8',past:'슬펐던'},
   hwanam:{glow:'#f59aa6',dk:'#b84a5a',past:'화났던'},
   buran:{glow:'#c6b4f4',dk:'#6b55b0',past:'불안했던'},
+};
+/* 영상 모습(hm-vl, 10-home.css 끝): 홈 영상과 같은 뒤 빛 색(구슬 테두리 색) · 바닥 그림자 색 (희진이 render_home_motion GLOW · SHC) */
+const HM_V={
+  seollem:{rim:'#FCADCB',sh:'216.75 94.35 158.1'}, gippeum:{rim:'#FFCC9E',sh:'242.25 153 122.4'}, pyeongon:{rim:'#ADE4CA',sh:'94.35 183.6 165.75'},
+  seulpeum:{rim:'#B7CCF7',sh:'112.2 142.8 224.4'}, hwanam:{rim:'#FFA4B3',sh:'221.85 84.15 86.7'}, buran:{rim:'#DABAF7',sh:'140.25 119.85 216.75'},
 };
 const home=$('s-home'), today=$('s-today'), slot=$('homeOrbSlot');
 const SAMPLE_Q='퇴근길에 첫눈이 내렸다. 내일이 괜히 기다려진다.';
@@ -5675,7 +5772,9 @@ function setGlow(color,anim){
 window.homeRender=function(anim){
   const k=ST.emo||'seollem', e=EMO_BY(k), c=HM[k];
   home.style.setProperty('--emo',c.glow); home.style.setProperty('--emo-dk',c.dk);
-  setGlow(c.glow,!!anim);
+  const vl=home.classList.contains('hm-vl');
+  home.style.setProperty('--rim',HM_V[k].rim); home.style.setProperty('--shc',HM_V[k].sh);
+  setGlow(vl?HM_V[k].rim:c.glow,!!anim);
   $('hmDate').textContent=$('todayDate').textContent;
   $('hmChipName').textContent=e.n;
   $('hmTitle').textContent= ST.home_changes>0 ? `${e.n} 구슬로 바뀌었어요` : `${e.n} 구슬이 깨어났어요`;
@@ -5683,7 +5782,8 @@ window.homeRender=function(anim){
   const saved=!!ST.diarySaved;
   home.classList.toggle('saved',saved);
   paintTip();
-  home.querySelectorAll('.hm-glow').forEach(g=>g.dataset.m=saved?244:257);
+  home.querySelectorAll('.hm-glow').forEach(g=>g.dataset.m=(saved||vl)?244:257);   // 영상 모습: 빛 가운데 = 구슬 가운데(374)
+  home.querySelector('.hm-floor').dataset.m=vl?449.224:429;                          // 영상 모습: 그림자 가운데 = 구슬 가운데 + 83.5
   $('hmSpark').dataset.m=saved?237.75:274;
   if(saved){
     if(!ST.home_diaryAt) ST.home_diaryAt=Date.now();
@@ -5912,9 +6012,17 @@ async function startLoop(k,fade){
   else hideLive(true);
   return true;
 }
+/* 영상 → 살아 있는 구슬: 둥둥·빛·그림자 박자를 영상의 지금 시각에 맞춤 (영상 loop 0초 = 바닥, 3.2초 주기) → 눌러도 자리가 튀지 않음 */
+function syncFloatTo(ms){
+  const home=wsHome();
+  [orb,...home.querySelectorAll(':scope>.hm-floor,:scope>.hm-glow'),...orb.querySelectorAll('.gl-big')].forEach(el=>el.getAnimations().forEach(a=>{
+    if(typeof CSSAnimation!=='undefined' && a instanceof CSSAnimation && /^(float|floorBreath|hmGlowBreath|orbShadowStay)$/.test(a.animationName)) a.currentTime=ms; }));
+}
 function stopLoop(){
   if(!loopV) return;
+  const ph=((loopV.currentTime||0)%3.2)*1000;
   hideLive(false);
+  syncFloatTo(ph);
   const v=loopV; loopV=null; v.pause(); v.remove();
   if(cur==='s-home' && !blinkTimer && typeof blink==='function') blinkTimer=setInterval(blink,10000);
 }
@@ -5941,6 +6049,9 @@ setInterval(()=>{
   loopV.style.display=on?'':'none';
   if(on&&loopV.paused) loopV.play().catch(()=>{}); else if(!on&&!loopV.paused) loopV.pause();
 },400);
+// 영상 모습 표시(hm-vl): 영상을 쓰는 홈이면 살아 있는 구슬의 빛·그림자를 영상과 같게 (10-home.css 끝)
+const hmvRender=window.homeRender;
+window.homeRender=function(){ wsHome().classList.toggle('hm-vl',!hmvOff()); return hmvRender.apply(this,arguments); };
 const hmvShow=ON_SHOW['s-home'];
 ON_SHOW['s-home']=function(){
   const r=hmvShow&&hmvShow.apply(this,arguments);
@@ -5978,7 +6089,7 @@ window.playWake=async function(k){
     if(fin||!v.isConnected) return; fin=true;
     if(!hmvOff()) home.classList.add('ws-loop');                  // 살아 있는 구슬이 한 프레임도 비치지 않게 먼저 숨김
     await wakeOrb(k,true);
-    home.querySelectorAll('.hm-glow').forEach(g=>{ g.getAnimations().forEach(a=>a.cancel()); g.style.opacity=1; });
+    home.querySelectorAll('.hm-glow').forEach(g=>{ g.getAnimations().filter(a=>!(a instanceof CSSAnimation)).forEach(a=>a.cancel()); g.style.opacity=''; });
     home.classList.remove('ws-fade'); today.classList.remove('ws-on');
     const looped=await startLoop(k,false);                          // wake 끝 = loop 처음 → 같은 자리에서 바로
     if(!looped) home.classList.remove('ws-on','ws-loop');
@@ -5987,6 +6098,20 @@ window.playWake=async function(k){
   };
   v.onended=finish;
   wakeTimers.push(setTimeout(()=>{ if(v.isConnected && v.currentTime>=3.4) finish(); },4300));
+};
+
+/* 슬픔·화남은 눈썹이 눈 앞(위 층) — 오너 결정 2026-12-30 (희진이 영상과 같게). 홈의 살아 있는 구슬에만 */
+const BROW_FRONT={seulpeum:1,hwanam:1};
+function browsFront(k){
+  if(!BROW_FRONT[k]) return;
+  const f=orb.querySelector('[id="표정"]'); if(!f) return;
+  f.querySelectorAll('[id$="(Stroke)"]').forEach(b=>{ if(/^Vector \d+ \(Stroke\)$/.test(b.id)) f.appendChild(b); });
+}
+const wkBase=window.wakeOrb;
+window.wakeOrb=async function(k,instant){
+  const r=await wkBase.apply(this,arguments);
+  if(orb.closest('#s-home')||cur==='s-home') browsFront(k);
+  return r;
 };
 
 </script>
@@ -6031,7 +6156,7 @@ function paintEmo(){
   else { img.src=`assets/orb-${e.k}.svg`; img.classList.add('lib'); }
   $('dyEmoName').textContent=`오늘은 ${e.n}`;
   $('dyQ').textContent=Q[e.k]||Q.seollem;
-  const d=new Date(); $('dyDate').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;
+  const d=new Date(window.appNow?appNow():Date.now()); $('dyDate').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;
 }
 function show(){
   paintEmo();
@@ -6061,7 +6186,7 @@ function leave(){
   if(hist[hist.length-1]==='s-home') back();
   else { go('s-home',{fade:true}); hist.length=0; }
 }
-function store(){ ST.diary=ta.value; ST.diarySaved=true; ST.diaryDraft=''; }
+function store(){ ST.diary=ta.value; ST.diarySaved=true; ST.diaryDraft=''; if(!ST.home_diaryAt) ST.home_diaryAt=window.appNow?appNow():Date.now(); }   // 날짜 눌러 넘긴 날도 그 날짜로 (재테스트 12-30)
 function commit(){ store(); leave(); }
 /* 저장 마무리: 01-23 처음 한 번 광장 공개 안내 → 저장 → (나를 향한 힘든 말이면) 01-25 위기 안내(하루 한 번) → 01-10 */
 function finish(){
@@ -6132,7 +6257,7 @@ function fitKb(){
   const top=Math.min(556, Math.round(visBottom-60-4));
   if(top>=556){ tools.style.top=''; card.style.height=''; return; }
   tools.style.top=top+'px';
-  card.style.height=Math.max(140, top-14-178)+'px';
+  card.style.height=Math.max(140, top-30-178)+'px';   // 안내 한 줄(도구 줄 위 20px) 자리 비움
 }
 if(window.visualViewport){ visualViewport.addEventListener('resize',fitKb); visualViewport.addEventListener('scroll',fitKb); }
 addEventListener('resize',fitKb);
@@ -6400,6 +6525,7 @@ function adEl(){
   return d;
 }
 function render(){
+  updCount();
   const list=visible();
   const showAd = ST.sqAd && !adClosed && filter==='all';
   sec.classList.toggle('none', !myEmo());
@@ -6430,12 +6556,32 @@ window.sqFilter=function(k){
   setTimeout(()=>{ render(); map.scrollTop=0; inner.classList.remove('fading'); },160);
   const chip=fbox.querySelector(`[data-k="${k}"]`); chip&&chip.scrollIntoView({behavior:'smooth',inline:'nearest',block:'nearest'});
 };
-/* 02-04 남의 구슬 숨기기 (03 구슬 보기에서 부르면 됨) */
-window.sqHide=function(id){
+/* 02-04 남의 구슬 숨기기 (03 구슬 보기에서 부르면 됨)
+   광장에서 빠지고 06-02 차단 목록에 「광장에서 숨김」으로 · 토스트 「이 구슬을 숨겼어요 · 되돌리기」 (Figma 02-04) */
+let undoT=0;
+function showUndo(id){
+  const u=document.getElementById('sqUndo'); clearTimeout(undoT);
+  u.classList.add('show'); u.dataset.id=id;
+  undoT=setTimeout(()=>u.classList.remove("show"),5000);
+}
+window.sqHide=function(id,k){
   if(!ST.sqHidden.includes(id)) ST.sqHidden.push(id);
+  ST.set_blocked=ST.set_blocked||[];
+  if(window.setBlock && !ST.set_blocked.some(b=>b.id===id)) setBlock(k||(ORBS.find(o=>o.id===id)||{}).k,'광장에서 숨김',id);
   const el=inner.querySelector(`[data-id="${id}"]`); if(el) el.classList.add('gone');
-  toast('이 구슬을 광장에서 숨겼어요');
+  setTimeout(render,420);   // 자리에서 완전히 빼고 숫자도 줄임
+  updCount(); showUndo(id);
 };
+function sqUnhide(id){
+  ST.sqHidden=ST.sqHidden.filter(x=>x!==id);
+  ST.set_blocked=(ST.set_blocked||[]).filter(b=>!(b.id===id&&/광장에서 숨김/.test(b.d)));
+  document.getElementById('sqUndo').classList.remove('show');
+  render(); toast('다시 광장에 보여요');
+}
+document.getElementById('sqUndoBtn').onclick=()=>{ const id=document.getElementById('sqUndo').dataset.id; if(id) sqUnhide(id); };
+/* "오늘 N개의 마음": 숨기거나 신고·차단한 구슬만큼 줄임 (재테스트 12-30) */
+const SQ_TOTAL=312;
+function updCount(){ const n=new Set(ST.sqHidden||[]).size; document.getElementById('sqCount').textContent=`${Math.max(0,SQ_TOTAL-n)}개의 마음`; }
 /* 02-05 내 구슬 내리기 */
 window.sqTakeDown=function(){
   ST.sqDown=true;
@@ -6465,7 +6611,7 @@ ON_SHOW['s-square']=()=>{
     if(SQ==='empty'){ noPyeongon=true; filter='pyeongon'; }
   } else if(ST.emo) delete sec.dataset.demoMe;
   render(); map.scrollTop=0;
-  if(direct && SQ==='hidden'){ ST.sqHidden.push(HIDE_DEMO); render(); setTimeout(()=>toast('이 구슬을 광장에서 숨겼어요'),700); }
+  if(direct && SQ==='hidden'){ ST.sqHidden.push(HIDE_DEMO); render(); setTimeout(()=>showUndo(HIDE_DEMO),700); }
   if(direct && SQ==='down'){ ST.sqDown=true; render(); setTimeout(()=>toast('내 구슬을 광장에서 내렸어요'),700); }
   if(!ST.sqGuideSeen) setTimeout(openGuide, direct?0:450);
 };
@@ -6507,6 +6653,7 @@ setInterval(()=>{
 /* 들어오는 연결: 02-01 광장 · 02-02 광장 처음 안내 · 02-06 (내 구슬 없을 때도 02-01 과 같은 화면) */
 ROUTES['02-01']=()=>{ if(cur!=='s-square'){ go('s-square',{fade:true}); hist.length=0; } };
 ROUTES['02-06']=ROUTES['02-01'];
+ROUTES['02-04']=o=>{ const id=(o&&o.id)||'o24'; if(cur!=='s-square'){ go('s-square',{fade:true}); hist.length=0; } setTimeout(()=>window.sqHide&&sqHide(id),420); };
 ROUTES['02-02']=()=>{ ST.sqGuideSeen=false; if(cur!=='s-square'){ go('s-square',{fade:true}); hist.length=0; } else document.getElementById('sqGuide').classList.add('show'); };
 
 </script>
@@ -6717,6 +6864,18 @@ function goList(msg){
 const openDim=el=>el.classList.add('show');
 const closeDim=el=>el.classList.remove('show');
 
+/* ===== 신고·차단 대상 (대화방 04-10 / 받은 요청 04-28 이 같은 시트·팝업을 씀) =====
+   시트·팝업은 지금 화면 안으로 옮겨서 띄움 (hostDims). TG.src = 'room' | 'req' */
+const SHARED_DIMS=['c4MoreDim','c4RepDim','c4RepAsk','c4RepDone','c4Block','c4Leave'];
+let TG={src:'room'};
+const TXT0={};
+['c4MoreRepS','c4MoreBlkS'].forEach(id=>TXT0[id]=$(id).innerHTML);
+TXT0.blockD=document.querySelector('#c4Block .d').innerHTML;
+TXT0.askD=document.querySelector('#c4RepAsk .d').innerHTML;
+function hostDims(sec){ SHARED_DIMS.forEach(id=>{ const el=$(id); closeDim(el); if(el.parentElement!==sec) sec.appendChild(el); }); }
+/* 신고 하루 5번 (05-guard REPORT) */
+function reportOpen(sel){ if(window.REPORT&&!REPORT.can()){ toast(REPORT.FULL); return; } openReport(sel); }
+
 /* ===== 04-03~04-06 요청 화면 ===== */
 const rq=$('s-chat-req');
 let RQ={mode:'wait',d:null};
@@ -6727,7 +6886,7 @@ function btns(el,list){
 function renderReq(){
   const {mode}=RQ; const d=RQ.d||(mode==='recv'?ST.chat_recv[0]:ST.chat_sent[0])||{k:'gippeum'}; RQ.d=d;
   const k=d.k, e=EMO_BY(k)||EMO[1];
-  rq.className='screen '+mode; closeDim($('c4Cancel'));
+  rq.className='screen '+mode; closeDim($('c4Cancel')); SHARED_DIMS.forEach(id=>closeDim($(id)));
   orbIn($('c4RqOrb'),k,130);
   $('c4RqDot').style.background=e.c; $('c4RqEmo').textContent=e.n;
   rq.querySelectorAll('.c4-spk').forEach((s,i)=>{ if(i===2||i===3) s.style.background=e.c; });
@@ -6766,6 +6925,20 @@ function renderReq(){
     roomFromReq(id);
   }]]);
 }
+/* 04-06 ⋯ → 04-28 받은 요청 · 더보기 (신고하기 · 차단하기) */
+function openReqMore(){
+  const d=RQ.d||{}; const k=d.k||'pyeongon', id=d.id||seedId(k);
+  TG={src:'req',id,k,d}; hostDims(rq);
+  $('c4MoreT').textContent=`${NAME(k)}의 대화 요청`;
+  $('c4MoreRepS').textContent='불편한 첫마디나 구슬을 알려 주세요';
+  $('c4MoreBlkS').textContent='구슬과 대화 요청이 모두 막혀요. 상대에게 알리지 않아요.';
+  $('c4BlockT').textContent=`${NAME(k)}을 차단할까요?`;
+  document.querySelector('#c4Block .d').innerHTML='차단하면 광장에서 서로 보이지 않고<br>대화 요청도 주고받을 수 없어요.<br>상대에게는 알리지 않아요.';
+  document.querySelector('#c4RepAsk .d').innerHTML='신고하면 이 요청은 바로 사라지고<br>서로의 구슬이 더 이상 보이지 않아요.';
+  $('c4RepDoneD').innerHTML=`알려 줘서 고마워요. 운영팀이 확인할게요.<br>이 요청은 사라지고, ${NAME(k)}은<br>더 이상 보이지 않아요.`;
+  openDim($('c4MoreDim'));
+}
+$('c4RqMore').onclick=openReqMore;
 $('c4RqX').onclick=()=>{ if(RQ.mode==='recv'){ if(hist.length) back(); else goList(); } else toSquare(); };
 $('c4Cancel').onclick=e=>{
   const a=e.target.dataset.act;
@@ -6802,6 +6975,9 @@ function renderBar(){
 }
 function renderRoom(){
   const r=ensureRoom(RK); const k=r.k;
+  TG={src:'room'}; hostDims(room);
+  $('c4MoreRepS').innerHTML=TXT0.c4MoreRepS; $('c4MoreBlkS').innerHTML=TXT0.c4MoreBlkS;
+  document.querySelector('#c4Block .d').innerHTML=TXT0.blockD; document.querySelector('#c4RepAsk .d').innerHTML=TXT0.askD;
   [ 'c4MoreDim','c4RepDim','c4RepAsk','c4RepDone','c4Block','c4Leave','c4Warn' ].forEach(id=>closeDim($(id)));
   msgsEl.classList.remove('lift');
   clearTimeout(typingT);
@@ -6895,7 +7071,7 @@ $('c4MoreDim').onclick=e=>{
   if(e.target===e.currentTarget){ closeDim(e.currentTarget); return; }
   if(!b) return;
   closeDim($('c4MoreDim'));
-  if(b.dataset.act==='report') openReport();
+  if(b.dataset.act==='report') reportOpen();
   if(b.dataset.act==='block') openDim($('c4Block'));
   if(b.dataset.act==='leave') openDim($('c4Leave'));
 };
@@ -6916,9 +7092,10 @@ $('c4RepGo').onclick=()=>{ if(repSel<0) return; closeDim($('c4RepDim')); $('c4Re
 $('c4RepAsk').onclick=e=>{
   const a=e.target.dataset.act;
   if(e.target===e.currentTarget||a==='no'){ closeDim($('c4RepAsk')); openDim($('c4RepDim')); return; }
-  if(a==='ok'){ closeDim($('c4RepAsk')); $('c4RepDone').classList.toggle('crisis',repSel===0); openDim($('c4RepDone')); }
+  if(a==='ok'){ if(window.REPORT) REPORT.use(); closeDim($('c4RepAsk')); $('c4RepDone').classList.toggle('crisis',repSel===0); openDim($('c4RepDone')); }
 };
 function endRoom(how){
+  if(TG.src==='req'){ blockPerson(TG.id,TG.k,how==='reported'?'신고 후 차단':'요청에서 차단'); return TG.k; }
   const r=roomOf(RK), id=r?r.id:RK, k=r?r.k:RK;
   if(how==='left') ST.chat_rooms=ST.chat_rooms.filter(x=>x.id!==id);
   else blockPerson(id,k,how==='reported'?'신고 후 차단':'대화에서 차단');
@@ -6951,7 +7128,8 @@ function group(t,rows){ return `<div class="ct-group"><p class="ct-gt">${t}<b>${
 function listHTML(){
   const live=ST.chat_rooms.filter(r=>!isOver(r)||r.st==='peerLeft').sort((a,b)=>{
     const la=(a.msgs[a.msgs.length-1]||{t:a.start}).t, lb=(b.msgs[b.msgs.length-1]||{t:b.start}).t; return lb-la; });
-  const recv=ST.chat_recv, sent=ST.chat_sent;
+  const bl=ST.chat_blocked||[];
+  const recv=ST.chat_recv.filter(x=>!bl.includes(x.id)), sent=ST.chat_sent;   // 차단한 구슬의 요청은 오지 않음
   let h='';
   if(recv.length) h+=group('받은 요청',recv.map((x,i)=>item(x.k,NAME(x.k),x.first,`<span class="tm">${ago(x.at)}</span>`,`data-recv="${i}"`)));
   if(live.length) h+=group('대화 중',live.map(r=>{
@@ -6967,7 +7145,7 @@ function listHTML(){
 }
 function listClick(e){
   const b=e.target.closest('.ct-item'); if(!b) return;
-  if(b.dataset.recv!==undefined) showReq('recv',ST.chat_recv[+b.dataset.recv]);
+  if(b.dataset.recv!==undefined) showReq('recv',ST.chat_recv.filter(x=>!(ST.chat_blocked||[]).includes(x.id))[+b.dataset.recv]);
   else if(b.dataset.room) openRoom(b.dataset.room);
   else if(b.dataset.sent!==undefined){ const x=ST.chat_sent[+b.dataset.sent]; if(x) showReq(x.status,x); }
 }
@@ -7090,10 +7268,27 @@ function pickSent(o){
 R['04-03']=o=>{ const d=pickSent(o); d.status='wait'; showReq('wait',d); };
 R['04-04']=o=>{ const d=pickSent(o); d.status='ok'; showReq('ok',d); };
 R['04-05']=o=>{ const d=pickSent(o); d.status='gone'; d.at=now()-DAY; showReq('gone',d); };
+/* 테스트용: 대화 요청이 하나 오게 함 (시나리오 「대화 요청 받아 보기」) — 차단·숨긴 구슬, 이미 요청·대화 중인 구슬은 건너뜀 */
+const SIM_POOL=[['o0','buran'],['o25','gippeum'],['o33','pyeongon'],['o24','seollem'],['o26','hwanam'],['o15','seollem'],['o6','seulpeum'],['o5','pyeongon'],['o12','gippeum']];
+const SIM_FIRST={buran:'저도 요즘 마음이 복잡해요. 같이 이야기해요.',gippeum:'좋은 하루였나 봐요! 저도 이야기 나누고 싶어요.',pyeongon:'저도 오늘 첫눈 봤어요! 어디서 보셨어요?',seollem:'설레는 마음이 전해져요. 이야기 나눠요!',hwanam:'속상한 일이 있었군요. 이야기 들을게요.',seulpeum:'괜찮다면 이야기 나눠요.'};
+window.chatSimRecv=function(){
+  if(ST.chatReq===false){ toast('대화 요청을 안 받는 중이라 요청이 오지 않아요'); return null; }
+  const bl=ST.chat_blocked||[], hid=ST.sqHidden||[];
+  const skipped=SIM_POOL.filter(([id])=>bl.includes(id)||hid.includes(id)).length;
+  const c=SIM_POOL.find(([id])=>!bl.includes(id)&&!hid.includes(id)&&!ST.chat_recv.some(x=>x.id===id)&&!ST.chat_rooms.some(r=>r.id===id&&!isOver(r)));
+  if(!c){ toast('지금은 요청을 보낼 구슬이 없어요'); return null; }
+  const [id,k]=c; const d={id,k,q:PEER[k].q,first:SIM_FIRST[k],at:now()};
+  ST.chat_recv.unshift(d);
+  if(window.chatRender) chatRender(); if(cur==='s-chat-list') renderList();
+  toast(`${NAME(k)}에게서 대화 요청이 왔어요`+(skipped?` · 차단·숨긴 구슬 ${skipped}개는 보낼 수 없어요`:''));
+  return id;
+};
 R['04-06']=o=>{
+  if(o&&o.id&&(ST.chat_blocked||[]).includes(o.id)){ toast('차단한 구슬의 요청은 오지 않아요'); goList(); return; }
   const d=(o&&o.id&&ST.chat_recv.find(x=>x.id===o.id))||(o&&o.k&&ST.chat_recv.find(x=>x.k===o.k))
     ||(o&&o.k?{id:o.id||seedId(o.k)+'-r',k:o.k,q:o.q||PEER[o.k].q,first:o.first||'저도 오늘 그런 마음이었어요. 이야기 나눠요.',at:now()-10*MIN}
-    :(ST.chat_recv[0]||{id:'p-pyeongon-r',k:'pyeongon',q:PEER.pyeongon.q,first:'저도 오늘 첫눈 봤어요! 어디서 보셨어요?',at:now()-10*MIN}));
+    :(ST.chat_recv.find(x=>!(ST.chat_blocked||[]).includes(x.id))||{id:'p-pyeongon-r',k:'pyeongon',q:PEER.pyeongon.q,first:'저도 오늘 첫눈 봤어요! 어디서 보셨어요?',at:now()-10*MIN}));
+  if((ST.chat_blocked||[]).includes(d.id)){ toast('차단한 구슬의 요청은 오지 않아요'); goList(); return; }
   showReq('recv',d);
 };
 /* 대화방 고르기: id 가 오면 그것, 감정만 오면 그 감정의 방 */
@@ -7104,6 +7299,7 @@ R['04-08']=o=>{ const r=fresh(roomK(o)); const sh=r.start-(now()-DAY+58*MIN); r.
 R['04-09']=o=>{ const r=fresh(roomK(o)); const sh=r.start-(now()-DAY-MIN); r.start-=sh; r.msgs.forEach(m=>m.t-=sh); openRoom(r.id); };
 R['04-10']=o=>{ R['04-07'](o); setTimeout(()=>openDim($('c4MoreDim')),60); };
 R['04-11']=o=>{ R['04-07'](o); setTimeout(()=>openReport(3),60); };
+R['04-28']=o=>{ R['04-06'](o); setTimeout(()=>{ if(cur==='s-chat-req') openReqMore(); },60); };
 R['04-12']=o=>{ R['04-07'](o); setTimeout(()=>{ $('c4RepDone').classList.toggle('crisis',!!(o&&o.crisis)); openDim($('c4RepDone')); },60); };
 R['04-13']=o=>{ R['04-07'](o); setTimeout(()=>openDim($('c4Block')),60); };
 R['04-16']=()=>{ ST.chat_rooms=[]; ST.chat_recv=[]; ST.chat_sent=[]; goList(); };
@@ -7188,7 +7384,8 @@ function pickEntry(o={}){
   o=o||{}; const kind=normKind(o), k=EMO_BY(o.k)?o.k:null;
   let i=-1;
   if(o.id) i=deck.findIndex(e=>e.id===o.id);
-  if(i<0 && (k||kind)) i=deck.findIndex(e=>(!k||e.k===k)&&(!kind||e.kind===kind));
+  // 광장에서 누른 구슬(id)은 꼭 그 구슬로 — 감정·종류만 같은 다른 구슬로 바꿔 열면 숨기기·신고·차단이 엉뚱한 구슬에 걸림 (재테스트 12-30 「숨겨도 광장에 남음」)
+  if(i<0 && !o.id && (k||kind)) i=deck.findIndex(e=>(!k||e.k===k)&&(!kind||e.kind===kind));
   if(i<0 && (k||kind)){ // 덱에 없으면 새로 만들어 넣음
     const e={id:o.id||('x'+Date.now()),k:k||'gippeum',kind:kind||'chat',t:'1시간 전',who:'누구나'};
     if(hasText(e)) e.q=SAMPLE[e.k];
@@ -7260,8 +7457,19 @@ function openReport(keep){ more.classList.remove('show'); if(keep!==true) reason
 function closeSheets(){ more.classList.remove('show'); rep.classList.remove('show'); dim.classList.remove('show'); }
 $('obMoreBtn').onclick=openMore;
 dim.onclick=e=>{ if(e.target!==dim) return; if(rep.classList.contains('show')) openMore(); else closeSheets(); }; // 03-06 딤 → 03-05, 03-05 딤 → 닫기
-$('obReportBtn').onclick=openReport;
-$('obHideBtn').onclick=()=>{ const id=deck[idx].id; closeSheets(); toSquare(()=>{ if(window.sqHide) sqHide(id); else { (ST.sqHidden=ST.sqHidden||[]).push(id); toast('이 구슬을 광장에서 숨겼어요'); } }); };
+$('obReportBtn').onclick=()=>{ if(window.REPORT&&!REPORT.can()){ closeSheets(); toast(REPORT.FULL); return; } openReport(); };   // 신고 하루 5번까지
+$('obHideBtn').onclick=()=>{ const e=deck[idx], id=e.id; closeSheets(); toSquare(()=>{ if(window.sqHide) sqHide(id,e.k); else { (ST.sqHidden=ST.sqHidden||[]).push(id); toast('이 구슬을 숨겼어요'); } }); };
+/* 03-05 차단하기 → 03-13 차단 확인 → 광장 (chatBlock: 광장·대화·요청에서 빼고 06-02 차단 목록) */
+$('obBlockBtn').onclick=()=>{ const e=deck[idx]; $('obBlockT').textContent=`${EMO_BY(e.k).n} 구슬을 차단할까요?`; closeSheets(); setTimeout(()=>$('obBlock').classList.add('show'),150); };
+$('obBlock').onclick=ev=>{
+  const a=ev.target.dataset&&ev.target.dataset.act;
+  if(ev.target===ev.currentTarget||a==='no'){ $('obBlock').classList.remove('show'); return; }
+  if(a==='ok'){
+    const e=deck[idx]; $('obBlock').classList.remove('show');
+    if(window.chatBlock) chatBlock(e.id,e.k,'광장에서 차단'); else { ST.sqHidden=ST.sqHidden||[]; if(!ST.sqHidden.includes(e.id)) ST.sqHidden.push(e.id); }
+    toSquare(()=>toast(`${EMO_BY(e.k).n} 구슬을 차단했어요`));
+  }
+};
 const REASONS=['자해 · 위기가 걱정돼요','불쾌한 말이나 욕이 있어요','성적인 내용이 있어요','연락처나 SNS를 적었어요','광고나 홍보예요','개인정보가 담겨 있어요','기타'];
 let reason=null;
 function drawReasons(){
@@ -7281,6 +7489,7 @@ $('obRepAsk').onclick=e=>{
   if(e.target===e.currentTarget||a==='no'){ $('obRepAsk').classList.remove('show'); openReport(true); return; }
   if(a==='ok'){
     const id=deck[idx].id; if(!ST.orb_reported.includes(id)) ST.orb_reported.push(id);
+    if(window.REPORT) REPORT.use();
     $('obRepAsk').classList.remove('show'); $('obDone').classList.toggle('crisis',reason===0); setTimeout(()=>$('obDone').classList.add('show'),150);
   }
 };
@@ -7311,15 +7520,16 @@ $('obBgc').onclick=()=>{
 function closeOrb(){ if(hist.length) back(); else toSquare(); }
 document.querySelectorAll('.orb-scr [data-close]').forEach(b=>b.onclick=closeOrb);
 
-ON_SHOW['s-orb']=()=>{ closeSheets(); $('obDone').classList.remove('show'); $('obRepAsk').classList.remove('show'); justSent=false; draw(); };
+ON_SHOW['s-orb']=()=>{ closeSheets(); $('obDone').classList.remove('show'); $('obBlock').classList.remove('show'); $('obRepAsk').classList.remove('show'); justSent=false; draw(); };
 function openOrb(o,then){
-  pickEntry(o); justSent=false; closeSheets(); $('obDone').classList.remove('show'); $('obRepAsk').classList.remove('show');
+  pickEntry(o); justSent=false; closeSheets(); $('obDone').classList.remove('show'); $('obBlock').classList.remove('show'); $('obRepAsk').classList.remove('show');
   if(cur!=='s-orb') go('s-orb'); else draw();
   if(then) setTimeout(then,cur==='s-orb'?420:0);
 }
 
 /* ---------- 내 구슬 (s-orb-me) ---------- */
 const me=$('s-orb-me'), mDim=$('omDim'), mMore=$('omMore'), mConf=$('omConfirm');
+let forcePriv=false;
 const MY_SAMPLE='퇴근길에 첫눈이 내렸다. 내일이 괜히 기다려진다.';
 function hm(d){ const h=d.getHours(); return `${h<12?'오전':'오후'} ${(h%12)||12}:${String(d.getMinutes()).padStart(2,'0')}`; }
 function drawMe(){
@@ -7329,20 +7539,23 @@ function drawMe(){
   $('omOrbImg').src=orbSrc(k); $('omDot').src=`assets/square/dot-${k}.svg`; $('omEmoN').textContent=EMO_BY(k).n;
   // 글: 일기를 저장해 광장에 올렸으면 그 글(앞 두 문장), 감정만 골랐으면 안내, 바로 열기(상태 없음)는 피그마 예시
   const q=$('omQ'); let txt=null;
+  // 03-14 나만 보는 글: 「나만 볼게요」로 저장한 일기 — 광장에 없음, 공감 칩·받은 공감 보기·별 배지 숨김
+  const priv=!!(ST.emo && ST.diarySaved && ST.diaryShare===false && (ST.diary||'').trim()) || forcePriv;
+  me.classList.toggle('private',priv);
   if(!ST.emo) txt=MY_SAMPLE;
-  else if(ST.diarySaved && ST.diaryShare!==false && (ST.diary||'').trim()) txt=ST.diary.trim();
+  else if(ST.diarySaved && (ST.diary||'').trim()) txt=ST.diary.trim();
   if(txt){ const s=txt.match(/[^.!?。]+[.!?。]*/g)||[txt]; q.textContent='“'+s.slice(0,2).map(x=>x.trim()).join('\n')+'”'; }
   else q.textContent='오늘의 감정만 골랐어요';
   q.classList.toggle('only',!txt);
   const at=ST.home_diaryAt?'오늘 '+hm(new Date(ST.home_diaryAt)):'오늘 오후 7:42';
-  $('omTime').textContent=at+(down?' · 광장에서 내렸어요':' · 광장에 떠 있어요');
+  $('omTime').textContent=at+(priv?' · 나만 보는 글이에요':down?' · 광장에서 내렸어요':' · 광장에 떠 있어요');
   const tag=$('omTag'); tag.className='ob-tag '+(down?'down':'mine');
   $('omTagT').textContent=down?'일기는 내 기록에 그대로 있어요':'오늘 공감 3개를 받았어요';
   $('omMain').textContent=down?'광장에 다시 올리기':'받은 공감 보기';
   $('omMoreBtn').classList.toggle('inert',down); // 03-12 에선 더보기 연결 없음
 }
 function closeMeLayers(){ mMore.classList.remove('show'); mDim.classList.remove('show'); mConf.classList.remove('show'); }
-$('omMoreBtn').onclick=()=>{ if(ST.sqDown) return; mDim.classList.add('show'); requestAnimationFrame(()=>mMore.classList.add('show')); };
+$('omMoreBtn').onclick=()=>{ if(ST.sqDown) return; if(me.classList.contains('private')){ toast('나만 보는 글은 광장에 올라가지 않아요'); return; } mDim.classList.add('show'); requestAnimationFrame(()=>mMore.classList.add('show')); };
 mDim.onclick=e=>{ if(e.target===mDim) closeMeLayers(); };
 $('omDownBtn').onclick=()=>{ mMore.classList.remove('show'); mDim.classList.remove('show'); setTimeout(()=>mConf.classList.add('show'),150); };
 $('omNo').onclick=()=>closeMeLayers();      // 03-10 취소 → 03-08
@@ -7354,7 +7567,7 @@ $('omMain').onclick=()=>{
   if(ST.sqDown){ ST.sqDown=false; toSquare(()=>toast('내 구슬을 광장에 다시 올렸어요')); } // 03-12 → 02-01
   else later('07-01');                                                                     // 받은 공감 보기 → 07-01 우편함
 };
-ON_SHOW['s-orb-me']=()=>{ closeMeLayers(); drawMe(); };
+ON_SHOW['s-orb-me']=()=>{ closeMeLayers(); drawMe(); };   // (03-14 미리보기는 ROUTES 에서 forcePriv)
 function openMe(then){
   closeMeLayers();
   if(cur!=='s-orb-me') go('s-orb-me'); else drawMe();
@@ -7372,6 +7585,8 @@ ROUTES['03-08']=()=>openMe();
 ROUTES['03-09']=()=>openMe(()=>$('omMoreBtn').click());
 ROUTES['03-10']=()=>openMe(()=>mConf.classList.add('show'));
 ROUTES['03-12']=()=>{ ST.sqDown=true; openMe(); };
+ROUTES['03-13']=o=>openOrb(o||{k:'gippeum',kind:'chat'},()=>$('obBlockBtn').click());
+ROUTES['03-14']=()=>{ forcePriv=!(ST.diarySaved&&ST.diaryShare===false); openMe(); forcePriv=false; };
 window.orbOpen=openOrb; window.orbOpenMe=openMe;
 
 /* ---------- 확인용 주소 ---------- */
@@ -7872,7 +8087,7 @@ const FIG_TEXT={'2026-12-07':'비가 와서 그런지 하루 종일 마음이 �
 /* 2026년 11월은 한 달 쉰 달 (기록 없음) → 리포트 05-06 기록 없는 달 · 05-07 기록 없는 주 를 볼 수 있게 */
 const GAP=['2026-11-01','2026-11-30'];
 const START_DEMO='2026-10-01'; // 이 날부터 기록이 있음 (이전 달로는 못 감)
-const S0=()=>ST.newUser?TK():START_DEMO; // 새로 가입한 사람(ST.newUser)은 오늘부터 — 지난 날 예시 기록 없음
+const S0=()=>ST.newUser?(ST.rec_start||TK()):START_DEMO; // 새로 가입한 사람(ST.newUser)은 오늘부터 — 지난 날 예시 기록 없음
 
 /* 오늘: ?recToday=YYYY-MM-DD 또는 ?rec=demo|empty 면 피그마 날짜(12월 16일) */
 let TODAY=new Date(); TODAY.setHours(0,0,0,0);
@@ -7885,6 +8100,15 @@ const pad=n=>String(n).padStart(2,'0');
 const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parse=s=>{ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
 const TK=()=>key(TODAY);
+/* 「날짜 눌러 다음 날」(01-13): 오늘 = 실제 오늘 + ST.dayShift (base appNow). 넘기기 전 그날 기록은 ST.rec_days 에 담음 (재테스트 12-30) */
+function syncToday(){ if(forced) return; const t=new Date(window.appNow?appNow():Date.now()); t.setHours(0,0,0,0); if(+t!==+TODAY){ TODAY=t; } }
+window.recSaveDay=function(){
+  syncToday();
+  if(ST.newUser&&!ST.rec_start) ST.rec_start=TK();
+  if(!ST.emo) return;
+  ST.rec_days=ST.rec_days||{};
+  ST.rec_days[TK()]={k:ST.emo,text:ST.diarySaved?(ST.diary||''):'',at:ST.home_diaryAt||null,share:ST.diaryShare!==false};
+};
 const md=d=>`${d.getMonth()+1}월 ${d.getDate()}일`;
 const mdw=d=>`${md(d)} ${WD[d.getDay()]}요일`;
 const hhmm=t=>{ const h=t.getHours(), m=t.getMinutes(); return `${h<12?'오전':'오후'} ${h%12||12}:${pad(m)}`; };
@@ -7897,6 +8121,8 @@ function rec(k){
     const at=ST.home_diaryAt?new Date(ST.home_diaryAt):null;
     return {k:ST.emo, text:ST.diarySaved?(ST.diary||''):'', at, today:true};
   }
+  const sd=ST.rec_days&&ST.rec_days[k];   // 날짜 넘기기로 지난 날이 된 진짜 기록
+  if(sd&&k<TK()) return {k:sd.k,text:sd.text,at:sd.at?new Date(sd.at):null,share:sd.share,mine:true,s1:sd.share?3:0,s2:sd.share?1:0};
   if(k>TK()||k<S0()) return null;
   if(k>=GAP[0]&&k<=GAP[1]) return null;
   let e;
@@ -7913,6 +8139,7 @@ if(!ST.rec_ym) ST.rec_ym=TK().slice(0,7);
 if(!ST.rec_mode) ST.rec_mode='month';
 function ymDate(ym){ const [y,m]=ym.split('-').map(Number); return new Date(y,m-1,1); }
 function calRender(){
+  syncToday();
   const first=ymDate(ST.rec_ym), y=first.getFullYear(), m=first.getMonth();
   const days=new Date(y,m+1,0).getDate();
   $('rcMonth').textContent=`${y}년 ${m+1}월`;
@@ -8001,6 +8228,7 @@ const overlaps=(mk,ym)=>[...Array(7)].some((_,i)=>key(addD(parse(mk),i)).slice(0
 function count(ks){ const c={}; K.forEach(k=>c[k]=0); let n=0; ks.forEach(k=>{ const r=rec(k); if(r){ c[r.k]++; n++; } }); return {c,n}; }
 
 function reportRender(){
+  syncToday();
   const sec=$('s-rec-report'), wk=ST.rec_mode==='week';
   if(!ST.rec_rym) ST.rec_rym=TK().slice(0,7);
   if(wk&&!ST.rec_wk) ST.rec_wk=defaultWeek();
@@ -8103,6 +8331,7 @@ document.querySelectorAll('[data-rc-set]').forEach(b=>b.onclick=()=>later('06-01
 let diaryKey=null;
 function openDiary(k){ diaryKey=k; go('s-rec-diary'); }
 function diaryRender(){
+  syncToday();
   const k=diaryKey||ST.rec_sel||TK(), r=rec(k)||{k:'seollem',text:FIGMA_TEXT,at:null}, d=parse(k), isToday=k===TK();
   const e=EMO_BY(r.k);
   $('rdTitle').textContent=mdw(d);
@@ -8118,6 +8347,9 @@ function diaryRender(){
   $('rdS2').textContent=isToday?1:(r.s2??1);
   $('rdS3').textContent=isToday?'지금':'24시간';
   $('rdS3l').textContent=isToday?'광장에 떠 있어요':'광장에 떠 있었어요';
+  // 「나만 볼게요」로 저장한 일기: "나만 보는 글이에요", 공감·대화 숫자 뺌 (재테스트 12-30 · Figma 03-14 와 같은 말)
+  const priv=isToday?(ST.diarySaved&&ST.diaryShare===false):(r.share===false);
+  document.querySelector('#s-rec-diary .rd-stats').classList.toggle('private',!!priv);
 }
 
 /* ---------- 탭바 '내 기록' 연결: 00-tabbar 의 goTab 을 감쌈 ---------- */
@@ -8125,11 +8357,12 @@ const _goTab=goTab;
 goTab=function(k){
   if(k!=='record') return _goTab(k);
   if(cur==='s-rec'||cur==='s-rec-report') return;
+  syncToday();
   ST.rec_ym=TK().slice(0,7); ST.rec_sel=TK(); ST.rec_rym=null; ST.rec_wk=null; ST.rec_mode='month';
   go('s-rec',{fade:true}); hist.length=0;
 };
 
-function openRec(sel){ ST.rec_sel=sel||TK(); ST.rec_ym=ST.rec_sel.slice(0,7); if(cur==='s-rec') calRender(); else { go('s-rec',{fade:true}); } }
+function openRec(sel){ syncToday(); ST.rec_sel=sel||TK(); ST.rec_ym=ST.rec_sel.slice(0,7); if(cur==='s-rec') calRender(); else { go('s-rec',{fade:true}); } }
 ON_SHOW['s-rec']=()=>{ if(!ST.rec_sel) ST.rec_sel=TK(); calRender(); };
 ON_SHOW['s-rec-report']=()=>reportRender();
 ON_SHOW['s-rec-diary']=()=>diaryRender();
@@ -8434,12 +8667,13 @@ function blkRender(){
   const L=ST.set_blocked;
   $('s-set-block').classList.toggle('empty',!L.length);
   $('setBlkCard').innerHTML=L.map((b,i)=>(i?'<i class="set-div"></i>':'')+
-    `<div class="set-blk-row"><span class="tx"><b>${b.n}</b><span>${b.d}</span></span><button data-i="${i}">차단 풀기</button></div>`).join('');
+    `<div class="set-blk-row"><span class="tx"><b>${b.n}</b><span>${b.d}</span></span><button data-i="${i}">${/광장에서 숨김/.test(b.d||'')?'숨김 풀기':'차단 풀기'}</button></div>`).join('');
   $('setBlkCard').querySelectorAll('button').forEach(b=>b.onclick=()=>unblock(+b.dataset.i));
 }
 function unblock(i){
   const b=ST.set_blocked[i];
-  pop({kind:'alert', t:`${b.n} 차단을 풀까요?`, d:'다시 광장에서 서로 보이고<br>대화를 요청할 수 있어요.<br>지난 대화는 돌아오지 않아요.',
+  const hid=/광장에서 숨김/.test(b.d||'');   // 숨긴 구슬(02-04)은 숨김만 풂
+  pop({kind:'alert', t:hid?`${b.n} 숨김을 풀까요?`:`${b.n} 차단을 풀까요?`, d:hid?'다시 내 광장에 이 구슬이 보여요.':'다시 광장에서 서로 보이고<br>대화를 요청할 수 있어요.<br>지난 대화는 돌아오지 않아요.',
     btns:[['확인','main',()=>{ ST.set_blocked.splice(i,1);
       if(b.id){ ST.sqHidden=(ST.sqHidden||[]).filter(x=>x!==b.id); ST.chat_blocked=(ST.chat_blocked||[]).filter(x=>x!==b.id); } // 광장에 다시 보임
       closePop(); blkRender(); }]], dim:closePop});
@@ -10213,6 +10447,30 @@ function userMode(fresh,notiOn){
   try{ window.attendRender&&attendRender(); }catch(e){}
 }
 function signupDone(notiOn){ userMode(true,notiOn); }
+/* ===== 가입 상태 이어 가기 (재테스트 12-30: 주소로 열면 세션이 초기화돼서 차단한 사람이 다시 요청하는지 볼 수 없음)
+   00 가입을 마친 상태(ST.newUser)는 이 기기 localStorage 'mg.session.v1' 에 계속 저장.
+   · 주소 끝 #화면(·?c4=04-06 등)으로 열면 저장된 가입 상태 그대로 그 화면을 엶
+   · 첫 화면(주소 #없음)에선 시나리오 「가입한 상태로 이어 보기」로 오늘부터 이어 감
+   · 지우기: 처음부터 다시 보기(reset) · 주소에 ?fresh · 새로 가입하면 덮어씀 */
+const SESS_KEY='mg.session.v1';
+function sessRead(){ try{ const s=JSON.parse(localStorage.getItem(SESS_KEY)||'null'); return s&&s.ST&&s.ST.newUser?s:null; }catch(e){ return null; } }
+function sessSave(){ try{ if(ST.newUser) localStorage.setItem(SESS_KEY,JSON.stringify({at:Date.now(),ST})); }catch(e){} }
+function sessClear(){ try{ localStorage.removeItem(SESS_KEY); }catch(e){} }
+function sessSaved(){ return !!sessRead(); }
+function sessApply(){ const s=sessRead(); if(!s) return false; Object.assign(ST,s.ST); ST.newUser=true;
+  ST.dayShift=0;   // 날짜 넘기기는 한 번 연 동안만 (오늘 화면 날짜가 실제 오늘로 다시 시작하므로)
+  try{ window.chatRender&&chatRender(); }catch(e){} try{ window.attendRender&&attendRender(); }catch(e){} return true; }
+function sessResume(){ if(!sessApply()) return false; jumpTo(ST.emo&&document.getElementById('s-home')?'s-home':'s-today'); toast('가입한 상태로 이어서 볼게요'); return true; }
+setInterval(sessSave,1000); addEventListener('pagehide',sessSave); document.addEventListener('visibilitychange',sessSave);
+/* 「날짜 눌러 다음 날」: 넘기기 전에 그날 기록을 내 기록에 담고(50-record recSaveDay) 하루 더함. 10-home 의 newDay 를 감쌈 */
+(function(){
+  const nd=window.newDay; if(nd) window.newDay=function(){ try{ window.recSaveDay&&recSaveDay(); }catch(e){ console.error(e); } ST.dayShift=(ST.dayShift||0)+1; return nd.apply(this,arguments); };
+  const ns=ON_SHOW['s-newday']; if(ns) ON_SHOW['s-newday']=function(){ try{ window.recSaveDay&&recSaveDay(); }catch(e){ console.error(e); } ST.dayShift=(ST.dayShift||0)+1; return ns.apply(this,arguments); };
+})();
+(function(){ const q=new URLSearchParams(location.search);
+  if(q.has('fresh')){ sessClear(); return; }
+  if(location.hash.length>1 && cur!=='s-splash' && sessApply()) window.SESS_RESUMED=true;
+})();
 /* 기록 이어받기·다른 기기 로그인 시나리오는 예시 데이터 */
 const _gta=goTodayAwake; goTodayAwake=function(){ userMode(false); return _gta.apply(this,arguments); };
 </script>
