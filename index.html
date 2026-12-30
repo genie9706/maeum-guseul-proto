@@ -421,6 +421,7 @@ video.hm-wakescreen{position:absolute;left:0;top:0;width:100%;height:100%;object
 #s-home.ws-on,#s-today.ws-on{background:transparent!important}
 #s-home.ws-on>.glow-top,#s-home.ws-on>.glow-bottom,#s-home.ws-on>.hm-glow,#s-today.ws-on>.glow-top,#s-today.ws-on>.glow-bottom,#s-today.ws-on>#glowSleep,#s-today.ws-on>#glowColor{visibility:hidden}
 /* 01-06 마음 바꿈: 이전 감정 배경이 0.3초 동안 사라지며 아래 영상이 드러남 */
+#s-home.ws-loop>#bigOrb{opacity:0}
 #s-home.ws-fade.ws-on>.glow-top,#s-home.ws-fade.ws-on>.glow-bottom,#s-home.ws-fade.ws-on>.hm-glow{visibility:visible;animation:wsOut .3s ease forwards}
 @keyframes wsOut{to{opacity:0}}
 
@@ -5871,57 +5872,121 @@ if(hm==='plus' && location.hash==='#s-today') setTimeout(openPlus,50);
   ROUTES['01-13']=()=>newDay();
 })();
 
-/* ===== 깨어남 · 마음 바꿈: 배경까지 통째로 뽑은 화면 영상 (희진이 2026-12-30, assets/wakescreen/<k>.mp4)
-   880x1912 · 30fps · 106프레임 = 3.5초. 첫 프레임 = 01-01 잠든 화면, 끝 = 01-06 깨어난 홈 (글자·버튼 없음)
-   홈 맨 아래 층에 깔고, 재생하는 동안 홈 빛(.hm-glow)과 새 구슬은 숨김 → 끝나면 살아 있는 구슬로 바꿔 끼움.
-   방 배경을 깔았거나(ST.deco_bg) 영상을 못 불러오면 예전 방식(구슬 프레임 + 빛 투명도) 그대로 */
-const WS={};
+/* ===== 깨어남 · 마음 바꿈 · 둥둥: 배경까지 화면 전체 영상 (희진이 2026-12-30, assets/homemotion/)
+   <k>_wake.mp4 3.53초(107프레임) → 끝나면 <k>_loop.mp4(6.4초, 192프레임, 깜빡임 4.05초쯤 포함)를 반복.
+   880x1912 · 30fps · 첫 프레임 = 01-01 잠든 화면, wake 끝 = loop 처음. 글자·버튼 없음 → 화면들 아래 층에 깔고 홈 배경을 비움.
+   영상이 도는 동안 살아 있는 구슬·뒤 빛·깜빡임 타이머는 숨김/끔(영상 안에 다 있음 · 그림자 두 개 방지).
+   구슬을 누르면(45-poke) 바로 살아 있는 구슬로 바꾸고, 5초 동안 안 누르면 loop 처음부터 0.3초 겹쳐 다시 영상으로.
+   방 배경(ST.deco_bg)·?cap·?t·?oldwake 이거나 영상을 못 불러오면 예전 방식 그대로 */
+const HMV={};
 const wsHome=()=>document.getElementById('s-home'), wsToday=()=>document.getElementById('s-today');
-function wsLoad(k){
-  if(WS[k]) return WS[k];
+function hmvLoad(k,kind){
+  const key=k+'_'+kind; if(HMV[key]) return HMV[key];
   const v=document.createElement('video');
-  v.className='hm-wakescreen'; v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload='auto';
-  v.src=`assets/wakescreen/${k}.mp4`;
-  WS[k]=new Promise(res=>{
-    let done=false; const ok=()=>{ if(!done){ done=true; res(v); } }, bad=()=>{ if(!done){ done=true; res(null); delete WS[k]; } };
+  v.className='hm-wakescreen'; v.dataset.k=k; v.dataset.kind=kind;
+  v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload='auto'; if(kind==='loop') v.loop=true;
+  v.src=`assets/homemotion/${key}.mp4`;
+  HMV[key]=new Promise(res=>{
+    let done=false; const ok=()=>{ if(!done){ done=true; res(v); } }, bad=()=>{ if(!done){ done=true; res(null); delete HMV[key]; } };
     v.addEventListener('canplaythrough',ok,{once:true}); v.addEventListener('loadeddata',()=>setTimeout(ok,150),{once:true});
     v.addEventListener('error',bad,{once:true}); setTimeout(()=>v.readyState>=2?ok():bad(),4000);
     v.load();
   });
-  return WS[k];
+  return HMV[key];
 }
+const hmvOff=()=>{ const q=new URLSearchParams(location.search); return (ST.deco_bg&&ST.deco_bg!=='none')||q.has('cap')||q.has('t')||q.has('oldwake'); };
+const hmvBox=()=>wsHome().parentElement;
+let loopV=null, loopK=null, loopIdle=0;
+function hideLive(on){ const home=wsHome(); home.classList.toggle('ws-on',on); home.classList.toggle('ws-loop',on); if(on){ clearInterval(blinkTimer); blinkTimer=null; } }
+async function startLoop(k,fade){
+  if(hmvOff()) return false;
+  const v=await hmvLoad(k,'loop'); if(!v) return false;
+  if(loopV&&loopV!==v){ loopV.pause(); loopV.remove(); }
+  const box=hmvBox(), first=box.querySelector('section.screen');
+  v.style.transition='none'; v.style.opacity=fade?0:1;
+  if(v.parentElement!==box) box.insertBefore(v,first);
+  try{ v.currentTime=0; }catch(e){}
+  try{ await v.play(); }catch(e){ v.remove(); return false; }
+  loopV=v; loopK=k;
+  if(fade){ requestAnimationFrame(()=>{ v.style.transition='opacity .3s ease'; v.style.opacity=1; }); setTimeout(()=>{ if(loopV===v) hideLive(true); },300); }
+  else hideLive(true);
+  return true;
+}
+function stopLoop(){
+  if(!loopV) return;
+  hideLive(false);
+  const v=loopV; loopV=null; v.pause(); v.remove();
+  if(cur==='s-home' && !blinkTimer && typeof blink==='function') blinkTimer=setInterval(blink,10000);
+}
+// 구슬을 누르는 순간(45-poke보다 먼저) 살아 있는 구슬로 → 5초 동안 조용하면 다시 영상
+window.addEventListener('pointerdown',e=>{
+  if(!loopV||cur!=='s-home') return;
+  if(!(e.target.closest&&e.target.closest('#bigOrb'))) return;
+  stopLoop();
+},true);
+window.addEventListener('pointerdown',e=>{
+  if(cur!=='s-home'||!(e.target.closest&&e.target.closest('#bigOrb'))) return;
+  clearTimeout(loopIdle);
+  const k=ST.emo;
+  loopIdle=setTimeout(function again(){
+    if(cur!=='s-home'||loopV||ST.emo!==k) return;
+    if(orb.classList.contains('react')||!orb.classList.contains('floating')||orb.querySelector('.wakevid')){ loopIdle=setTimeout(again,1500); return; }
+    startLoop(k,true);
+  },5000);
+},true);
+// 홈이 아니면 영상 멈추고 숨김, 홈으로 오면 다시
+setInterval(()=>{
+  if(!loopV) return;
+  const on=cur==='s-home';
+  loopV.style.display=on?'':'none';
+  if(on&&loopV.paused) loopV.play().catch(()=>{}); else if(!on&&!loopV.paused) loopV.pause();
+},400);
+const hmvShow=ON_SHOW['s-home'];
+ON_SHOW['s-home']=function(){
+  const r=hmvShow&&hmvShow.apply(this,arguments);
+  const k=ST.emo;
+  if(woke && k && !loopV && !document.querySelector('video.hm-wakescreen[data-kind="wake"]') && orb.classList.contains('floating')) startLoop(k,true);
+  return r;
+};
 // 감정을 고르는 순간 미리 불러 둠
 const wsPick=window.pick;
-window.pick=function(e){ wsPick(e); if(e) wsLoad(e.k); };
+window.pick=function(e){ wsPick(e); if(e&&!hmvOff()){ hmvLoad(e.k,'wake'); hmvLoad(e.k,'loop'); } };
 const basePlayWake=window.playWake;
 window.playWake=async function(k){
   const home=wsHome(), today=wsToday();
-  const q=new URLSearchParams(location.search);
-  if((ST.deco_bg && ST.deco_bg!=='none') || q.has('cap') || q.has('t') || q.has('oldwake')) return basePlayWake(k);
-  const v=await wsLoad(k);
-  if(!v) return basePlayWake(k);
+  if(hmvOff()) { stopLoop(); return basePlayWake(k); }
+  const v=await hmvLoad(k,'wake');
+  if(!v){ stopLoop(); return basePlayWake(k); }
+  hmvLoad(k,'loop');
   clearWake();
-  const fromHome=cur==='s-home' && home.querySelector('.hm-old');   // 01-06 마음 바꿈: 이전 감정 화면에서 시작
-  const box=home.parentElement;
-  box.querySelectorAll('video.hm-wakescreen').forEach(x=>x!==v&&x.remove());
+  const prevLoop=loopV;                                             // 01-06 마음 바꿈: 이전 감정 영상 위로 0.3초 겹쳐 들어옴
+  const fromHome=cur==='s-home' && (prevLoop || home.querySelector('.hm-old'));
+  const box=hmvBox();
+  box.querySelectorAll('video.hm-wakescreen[data-kind="wake"]').forEach(x=>{ if(x!==v){ x.pause(); x.remove(); } });
   v.pause(); try{ v.currentTime=0; }catch(e){}
-  box.insertBefore(v,box.firstChild);                 // 화면들 아래 층 (오늘 → 홈 넘어가는 동안 둘 다 그 위에)
-  if(fromHome) home.classList.add('ws-fade');
+  v.style.transition='none'; v.style.opacity=(fromHome&&prevLoop)?0:1;
+  box.insertBefore(v,box.querySelector('section.screen'));          // 화면들 아래 층, loop 영상보다 위
+  if(fromHome && !prevLoop) home.classList.add('ws-fade');
   home.classList.add('ws-on'); if(!fromHome) today.classList.add('ws-on');
   [...orb.children].forEach(ch=>{ if(!ch.classList.contains('hm-old')) ch.remove(); });
   const tg=document.getElementById('glowColor'); if(tg) tg.style.opacity=1;
   try{ await v.play(); }catch(e){ v.remove(); home.classList.remove('ws-on','ws-fade'); today.classList.remove('ws-on'); return basePlayWake(k); }
   try{ SND.wake(k); }catch(e){}
+  if(fromHome&&prevLoop) requestAnimationFrame(()=>{ v.style.transition='opacity .3s ease'; v.style.opacity=1; setTimeout(()=>{ if(loopV===prevLoop){ prevLoop.pause(); prevLoop.remove(); loopV=null; } },320); });
+  let fin=false;
   const finish=async()=>{
-    if(!v.isConnected) return;
+    if(fin||!v.isConnected) return; fin=true;
+    if(!hmvOff()) home.classList.add('ws-loop');                  // 살아 있는 구슬이 한 프레임도 비치지 않게 먼저 숨김
     await wakeOrb(k,true);
     home.querySelectorAll('.hm-glow').forEach(g=>{ g.getAnimations().forEach(a=>a.cancel()); g.style.opacity=1; });
-    home.classList.remove('ws-on','ws-fade'); today.classList.remove('ws-on');
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{ v.remove(); v.pause(); }));
+    home.classList.remove('ws-fade'); today.classList.remove('ws-on');
+    const looped=await startLoop(k,false);                          // wake 끝 = loop 처음 → 같은 자리에서 바로
+    if(!looped) home.classList.remove('ws-on','ws-loop');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ v.pause(); v.remove(); }));
     if(window.afterWake) afterWake(k);
   };
   v.onended=finish;
-  wakeTimers.push(setTimeout(()=>{ if(v.isConnected && !v.ended && v.currentTime>=3.4) finish(); },4200));
+  wakeTimers.push(setTimeout(()=>{ if(v.isConnected && v.currentTime>=3.4) finish(); },4300));
 };
 
 </script>
